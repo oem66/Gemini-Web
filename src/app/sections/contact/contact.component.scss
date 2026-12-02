@@ -481,21 +481,6 @@ textarea {
   }
 }
 
-.spinner {
-  width: 1rem;
-  height: 1rem;
-  border: 2px solid currentColor;
-  border-right-color: transparent;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 /* ---------------------------------- */
 /* Sent                               */
 /* ---------------------------------- */
@@ -504,29 +489,26 @@ textarea {
   display: grid;
   justify-items: start;
   gap: 1.25rem;
-  animation: step-in 0.6s var(--ease-out) both;
 }
 
 .sent-mark {
   width: 4rem;
   height: 4rem;
   fill: none;
-  stroke: url(#sent-gradient);
+  stroke: var(--ink-faint);
   stroke-width: 2.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
 
-.sent-ring {
-  stroke-dasharray: 151;
-  stroke-dashoffset: 151;
-  animation: draw 0.9s var(--ease-out) 0.1s forwards;
+  &.is-confirmed {
+    stroke: url(#sent-gradient);
+  }
 }
 
 .sent-check {
   stroke-dasharray: 36;
   stroke-dashoffset: 36;
-  animation: draw 0.5s var(--ease-out) 0.75s forwards;
+  animation: draw 0.5s var(--ease-out) forwards;
 }
 
 @keyframes draw {
@@ -569,7 +551,6 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sent-ring,
   .sent-check {
     stroke-dashoffset: 0;
     animation: none;

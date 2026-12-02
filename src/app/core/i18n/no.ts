@@ -343,11 +343,11 @@ export const no: SiteContent = {
       continue: 'Fortsett',
       back: 'Tilbake',
       submit: 'Send forespørsel',
-      sending: 'Sender…',
+      sending: 'Vi sender forespørselen din.',
       failed: 'Vi kunne ikke bekrefte at vi har mottatt forespørselen din. Opplysningene dine ligger fortsatt her hvis du vil prøve igjen.',
       retry: 'Prøv igjen',
-      sentTitle: 'Forespørsel sendt',
-      sentCopy: 'Takk, {name}. Vi svarer til {email} innen to virkedager.',
+      thankYouTitle: 'Takk for forespørselen din',
+      sentCopy: 'Vi svarer til {email} innen to virkedager.',
       sentAgain: 'Send en ny forespørsel',
       summaryLabel: 'Forespørselen din'
     }

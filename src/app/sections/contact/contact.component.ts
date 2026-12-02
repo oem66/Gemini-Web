@@ -8,8 +8,7 @@ import { FormField, ProjectFormModel, STEP_COUNT } from './project-form.model';
 
 type Status = 'editing' | 'sending' | 'sent' | 'failed';
 
-interface SentSummary {
-  name: string;
+interface RequestSummary {
   email: string;
   services: string[];
   budget: string | null;
@@ -45,7 +44,7 @@ export class ContactComponent {
   readonly status = signal<Status>('editing');
   /** +1 moving forward, −1 going back: the next step slides in from that side. */
   readonly direction = signal<1 | -1>(1);
-  readonly sent = signal<SentSummary | null>(null);
+  readonly submitted = signal<RequestSummary | null>(null);
 
   readonly errors = this.model.visibleErrors;
 
@@ -56,29 +55,29 @@ export class ContactComponent {
   readonly countText = computed(() => format(this.form().messageCount, { count: this.model.messageLength() }));
 
   readonly sentCopy = computed(() => {
-    const sent = this.sent();
-    return sent ? format(this.form().sentCopy, { name: sent.name, email: sent.email }) : '';
+    const request = this.submitted();
+    return request ? format(this.form().sentCopy, { email: request.email }) : '';
   });
 
   readonly sentLines = computed(() => {
-    const sent = this.sent();
-    if (!sent) {
+    const request = this.submitted();
+    if (!request) {
       return [];
     }
     const form = this.form();
-    const lines = [sent.services.map((value) => labelFor(form.services, value)).join(', ')];
-    if (sent.budget) {
-      lines.push(`${form.budgetTitle}: ${labelFor(form.budgets, sent.budget)}`);
+    const lines = [request.services.map((value) => labelFor(form.services, value)).join(', ')];
+    if (request.budget) {
+      lines.push(`${form.budgetTitle}: ${labelFor(form.budgets, request.budget)}`);
     }
-    if (sent.timeline) {
-      lines.push(`${form.timelineTitle}: ${labelFor(form.timelines, sent.timeline)}`);
+    if (request.timeline) {
+      lines.push(`${form.timelineTitle}: ${labelFor(form.timelines, request.timeline)}`);
     }
     return lines;
   });
 
   /** Enter in a single-line field moves on; on the last step it sends. */
   onSubmit(): void {
-    if (this.status() === 'sending') {
+    if (this.submitted()) {
       return;
     }
 
@@ -140,7 +139,7 @@ export class ContactComponent {
   }
 
   startOver(): void {
-    this.sent.set(null);
+    this.submitted.set(null);
     this.status.set('editing');
     this.direction.set(1);
     this.focusStep();
@@ -158,33 +157,38 @@ export class ContactComponent {
     }
 
     const request = this.model.toRequest();
+    const language = this.language.lang();
     this.status.set('sending');
+    this.submitted.set({
+      email: request.email,
+      services: request.services,
+      budget: request.budget,
+      timeline: request.timeline
+    });
+    this.focus('.sent-title');
 
     try {
       // Bots fill the hidden field. They get a success screen and nothing is sent.
       if (!this.model.isLikelyBot()) {
-        await this.contact.send(request, this.language.lang());
+        await this.contact.send(request, language);
       }
 
       this.analytics.capture('contact_form_submitted', {
         services: request.services,
         budget: request.budget ?? 'not_specified',
         timeline: request.timeline ?? 'not_specified',
-        language: this.language.lang()
+        language
       });
 
-      this.sent.set({
-        name: request.name,
-        email: request.email,
-        services: request.services,
-        budget: request.budget,
-        timeline: request.timeline
-      });
       this.model.reset();
       this.status.set('sent');
-      this.focus('.sent-title');
     } catch (error) {
+      const restoreFocus = this.host.contains(this.host.ownerDocument.activeElement);
       this.status.set('failed');
+      this.submitted.set(null);
+      if (restoreFocus) {
+        this.focus('.submit', false);
+      }
       this.analytics.capture('contact_form_failed', {
         reason: error instanceof ContactError ? error.reason : 'unknown'
       });
@@ -205,11 +209,11 @@ export class ContactComponent {
 
   /* Focus moves after Angular has rendered the new step. The panel is brought
      back into view first, so a shorter step never leaves the visitor below it. */
-  private focus(selector: string): void {
+  private focus(selector: string, reposition = true): void {
     setTimeout(() => {
       const panel = this.host.querySelector<HTMLElement>('.panel');
-      const top = panel?.getBoundingClientRect().top ?? 0;
-      if (panel && top < 72) {
+      const top = panel?.getBoundingClientRect().top ?? 72;
+      if (reposition && top < 72) {
         window.scrollBy({ top: top - 96, behavior: 'smooth' });
       }
       this.host.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
