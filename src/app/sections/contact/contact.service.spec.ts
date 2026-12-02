@@ -60,11 +60,21 @@ describe('ContactService', () => {
     const [url, init] = fetchSpy.calls.mostRecent().args as [string, RequestInit];
     expect(url).toBe(ENDPOINT);
     expect(init.method).toBe('POST');
+    expect(init.keepalive).toBeTrue();
     expect((init.headers as Record<string, string>)['Content-Type']).toBe('application/json');
     expect(JSON.parse(init.body as string)).toEqual({
       ...buildPayload(REQUEST, 'en'),
       _url: `${window.location.origin}${window.location.pathname}`
     });
+  });
+
+  it('uses a standard request when the body exceeds the browser keepalive byte limit', async () => {
+    fetchSpy.and.resolveTo(jsonResponse({ success: true }));
+
+    await service.send({ ...REQUEST, message: 'ä'.repeat(32 * 1024) }, 'en');
+
+    const init = fetchSpy.calls.mostRecent().args[1] as RequestInit;
+    expect(init.keepalive).toBeFalse();
   });
 
   it('rejects when the relay answers with success "false"', async () => {

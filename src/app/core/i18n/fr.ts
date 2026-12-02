@@ -343,11 +343,11 @@ export const fr: SiteContent = {
       continue: 'Continuer',
       back: 'Retour',
       submit: 'Envoyer la demande',
-      sending: 'Envoi…',
+      sending: 'Votre demande est en cours d’envoi.',
       failed: 'Nous n’avons pas pu confirmer la réception de votre demande. Vos informations sont toujours là si vous souhaitez réessayer.',
       retry: 'Réessayer',
-      sentTitle: 'Demande envoyée',
-      sentCopy: 'Merci, {name}. Nous répondrons à {email} sous deux jours ouvrés.',
+      thankYouTitle: 'Merci pour votre demande',
+      sentCopy: 'Nous répondrons à {email} sous deux jours ouvrés.',
       sentAgain: 'Envoyer une autre demande',
       summaryLabel: 'Votre demande'
     }
