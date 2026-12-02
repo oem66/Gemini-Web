@@ -344,7 +344,7 @@ export const en: SiteContent = {
       back: 'Back',
       submit: 'Send request',
       sending: 'Sending…',
-      failed: 'Your request didn’t go through. Check your connection and try again.',
+      failed: 'We couldn’t confirm your request. Your details are still here if you’d like to try again.',
       retry: 'Try again',
       sentTitle: 'Request sent',
       sentCopy: 'Thanks, {name}. We’ll reply to {email} within two business days.',

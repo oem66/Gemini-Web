@@ -344,7 +344,7 @@ export const fr: SiteContent = {
       back: 'Retour',
       submit: 'Envoyer la demande',
       sending: 'Envoi…',
-      failed: 'Votre demande n’a pas été transmise. Vérifiez votre connexion et réessayez.',
+      failed: 'Nous n’avons pas pu confirmer la réception de votre demande. Vos informations sont toujours là si vous souhaitez réessayer.',
       retry: 'Réessayer',
       sentTitle: 'Demande envoyée',
       sentCopy: 'Merci, {name}. Nous répondrons à {email} sous deux jours ouvrés.',

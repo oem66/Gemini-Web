@@ -344,7 +344,7 @@ export const de: SiteContent = {
       back: 'Zurück',
       submit: 'Anfrage senden',
       sending: 'Wird gesendet…',
-      failed: 'Ihre Anfrage wurde nicht übermittelt. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
+      failed: 'Wir konnten den Eingang Ihrer Anfrage nicht bestätigen. Ihre Angaben bleiben erhalten, falls Sie es erneut versuchen möchten.',
       retry: 'Erneut versuchen',
       sentTitle: 'Anfrage gesendet',
       sentCopy: 'Danke, {name}. Wir antworten innerhalb von zwei Werktagen an {email}.',
