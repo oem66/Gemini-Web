@@ -3,7 +3,8 @@ import { en } from '../../core/i18n/en';
 import { ChoiceOption } from '../../core/i18n';
 import { ProjectRequest } from './project-form.model';
 
-const REQUEST_TIMEOUT_MS = 20_000;
+// The relay can take well over 20 seconds to acknowledge a submission.
+const REQUEST_TIMEOUT_MS = 90_000;
 
 export class ContactError extends Error {
   constructor(
@@ -28,7 +29,7 @@ export function buildPayload(request: ProjectRequest, language: string): Record<
 
   return {
     Name: request.name,
-    Email: request.email,
+    email: request.email,
     Company: request.company || 'Not specified',
     'Looking for': request.services.map((value) => label(form.services, value)).join(', '),
     Budget: label(form.budgets, request.budget),
@@ -56,39 +57,35 @@ export class ContactService {
       throw new ContactError('No contact endpoint is configured.', 'not_configured');
     }
 
+    const { origin, pathname } = window.location;
+    const payload = { ...buildPayload(request, language), _url: `${origin}${pathname}` };
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-    let response: Response;
     try {
-      response = await fetch(endpoint, {
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(buildPayload(request, language)),
+        body: JSON.stringify(payload),
         signal: controller.signal
       });
+      // FormSubmit also returns HTTP 200 for application-level failures and
+      // can serve JSON as text/html, so require the explicit success flag.
+      const body: { success?: string | boolean; message?: string } | null =
+        await response.json().catch(() => null);
+      if (!response.ok || (body?.success !== true && body?.success !== 'true')) {
+        throw new ContactError(body?.message || `The server answered ${response.status}.`, 'rejected');
+      }
     } catch (error) {
-      const timedOut = error instanceof DOMException && error.name === 'AbortError';
-      throw new ContactError(
-        timedOut ? 'The request timed out.' : 'The request could not be sent.',
-        timedOut ? 'timeout' : 'network'
-      );
+      if (controller.signal.aborted) {
+        throw new ContactError('The request timed out.', 'timeout');
+      }
+      if (error instanceof ContactError) {
+        throw error;
+      }
+      throw new ContactError('The request could not be sent.', 'network');
     } finally {
       clearTimeout(timer);
-    }
-
-    // FormSubmit answers 200 with `success: "false"` for problems such as an
-    // inactive form, so the body decides, not just the status.
-    let body: { success?: string | boolean; message?: string } = {};
-    try {
-      body = await response.json();
-    } catch {
-      // A non-JSON body is only acceptable alongside a successful status.
-    }
-
-    const succeeded = response.ok && body.success !== false && body.success !== 'false';
-    if (!succeeded) {
-      throw new ContactError(body.message || `The server answered ${response.status}.`, 'rejected');
     }
   }
 }

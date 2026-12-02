@@ -64,7 +64,7 @@
             >
               <button
                 type="button"
-                [disabled]="i >= model.step()"
+                [disabled]="i >= model.step() || status() === 'sending'"
                 [attr.aria-current]="i === model.step() ? 'step' : null"
                 (click)="goTo(i)"
               >
@@ -214,6 +214,7 @@
                 name="name"
                 type="text"
                 autocomplete="name"
+                [readOnly]="status() === 'sending'"
                 [value]="model.name()"
                 [class.is-invalid]="errors().name"
                 [attr.aria-invalid]="errors().name"
@@ -235,6 +236,7 @@
                 inputmode="email"
                 autocomplete="email"
                 spellcheck="false"
+                [readOnly]="status() === 'sending'"
                 [value]="model.email()"
                 [placeholder]="form().emailPlaceholder"
                 [class.is-invalid]="errors().email"
@@ -257,6 +259,7 @@
                 name="company"
                 type="text"
                 autocomplete="organization"
+                [readOnly]="status() === 'sending'"
                 [value]="model.company()"
                 (input)="model.company.set($any($event.target).value)"
               />
@@ -276,7 +279,7 @@
 
         <div class="actions">
           @if (model.step() > 0) {
-          <button type="button" class="btn btn-ghost" (click)="back()">{{ form().back }}</button>
+          <button type="button" class="btn btn-ghost" [disabled]="status() === 'sending'" (click)="back()">{{ form().back }}</button>
           }
 
           @if (model.step() < stepCount - 1) {

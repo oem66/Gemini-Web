@@ -344,7 +344,7 @@ export const it: SiteContent = {
       back: 'Indietro',
       submit: 'Invia richiesta',
       sending: 'Invio in corso…',
-      failed: 'La richiesta non è stata inviata. Controllate la connessione e riprovate.',
+      failed: 'Non abbiamo potuto confermare la ricezione della vostra richiesta. I dati inseriti sono ancora qui se volete riprovare.',
       retry: 'Riprova',
       sentTitle: 'Richiesta inviata',
       sentCopy: 'Grazie, {name}. Risponderemo a {email} entro due giorni lavorativi.',

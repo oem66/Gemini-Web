@@ -344,7 +344,7 @@ export const no: SiteContent = {
       back: 'Tilbake',
       submit: 'Send forespørsel',
       sending: 'Sender…',
-      failed: 'Forespørselen kom ikke frem. Sjekk tilkoblingen og prøv igjen.',
+      failed: 'Vi kunne ikke bekrefte at vi har mottatt forespørselen din. Opplysningene dine ligger fortsatt her hvis du vil prøve igjen.',
       retry: 'Prøv igjen',
       sentTitle: 'Forespørsel sendt',
       sentCopy: 'Takk, {name}. Vi svarer til {email} innen to virkedager.',

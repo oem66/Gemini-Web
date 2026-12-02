@@ -344,7 +344,7 @@ export const sv: SiteContent = {
       back: 'Tillbaka',
       submit: 'Skicka förfrågan',
       sending: 'Skickar…',
-      failed: 'Förfrågan gick inte fram. Kontrollera anslutningen och försök igen.',
+      failed: 'Vi kunde inte bekräfta att din förfrågan kom fram. Dina uppgifter finns kvar om du vill försöka igen.',
       retry: 'Försök igen',
       sentTitle: 'Förfrågan skickad',
       sentCopy: 'Tack, {name}. Vi svarar till {email} inom två arbetsdagar.',
