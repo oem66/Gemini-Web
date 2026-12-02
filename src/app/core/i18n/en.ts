@@ -343,11 +343,11 @@ export const en: SiteContent = {
       continue: 'Continue',
       back: 'Back',
       submit: 'Send request',
-      sending: 'Sending…',
+      sending: 'Your request is being sent.',
       failed: 'We couldn’t confirm your request. Your details are still here if you’d like to try again.',
       retry: 'Try again',
-      sentTitle: 'Request sent',
-      sentCopy: 'Thanks, {name}. We’ll reply to {email} within two business days.',
+      thankYouTitle: 'Thank you for your request',
+      sentCopy: 'We’ll reply to {email} within two business days.',
       sentAgain: 'Send another request',
       summaryLabel: 'Your request'
     }

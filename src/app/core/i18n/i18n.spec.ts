@@ -70,7 +70,6 @@ describe('translations', () => {
         expect(form.progress).toContain('{current}');
         expect(form.progress).toContain('{total}');
         expect(form.messageCount).toContain('{count}');
-        expect(form.sentCopy).toContain('{name}');
         expect(form.sentCopy).toContain('{email}');
       });
 

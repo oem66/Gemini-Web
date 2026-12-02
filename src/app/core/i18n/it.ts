@@ -343,11 +343,11 @@ export const it: SiteContent = {
       continue: 'Continua',
       back: 'Indietro',
       submit: 'Invia richiesta',
-      sending: 'Invio in corso…',
+      sending: 'Stiamo inviando la vostra richiesta.',
       failed: 'Non abbiamo potuto confermare la ricezione della vostra richiesta. I dati inseriti sono ancora qui se volete riprovare.',
       retry: 'Riprova',
-      sentTitle: 'Richiesta inviata',
-      sentCopy: 'Grazie, {name}. Risponderemo a {email} entro due giorni lavorativi.',
+      thankYouTitle: 'Grazie per la vostra richiesta',
+      sentCopy: 'Risponderemo a {email} entro due giorni lavorativi.',
       sentAgain: 'Invia un’altra richiesta',
       summaryLabel: 'La vostra richiesta'
     }

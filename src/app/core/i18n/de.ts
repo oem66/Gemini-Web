@@ -343,11 +343,11 @@ export const de: SiteContent = {
       continue: 'Weiter',
       back: 'Zurück',
       submit: 'Anfrage senden',
-      sending: 'Wird gesendet…',
+      sending: 'Ihre Anfrage wird gesendet.',
       failed: 'Wir konnten den Eingang Ihrer Anfrage nicht bestätigen. Ihre Angaben bleiben erhalten, falls Sie es erneut versuchen möchten.',
       retry: 'Erneut versuchen',
-      sentTitle: 'Anfrage gesendet',
-      sentCopy: 'Danke, {name}. Wir antworten innerhalb von zwei Werktagen an {email}.',
+      thankYouTitle: 'Vielen Dank für Ihre Anfrage',
+      sentCopy: 'Wir antworten innerhalb von zwei Werktagen an {email}.',
       sentAgain: 'Weitere Anfrage senden',
       summaryLabel: 'Ihre Anfrage'
     }

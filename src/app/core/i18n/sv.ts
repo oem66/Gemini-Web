@@ -343,11 +343,11 @@ export const sv: SiteContent = {
       continue: 'Fortsätt',
       back: 'Tillbaka',
       submit: 'Skicka förfrågan',
-      sending: 'Skickar…',
+      sending: 'Vi skickar din förfrågan.',
       failed: 'Vi kunde inte bekräfta att din förfrågan kom fram. Dina uppgifter finns kvar om du vill försöka igen.',
       retry: 'Försök igen',
-      sentTitle: 'Förfrågan skickad',
-      sentCopy: 'Tack, {name}. Vi svarar till {email} inom två arbetsdagar.',
+      thankYouTitle: 'Tack för din förfrågan',
+      sentCopy: 'Vi svarar till {email} inom två arbetsdagar.',
       sentAgain: 'Skicka en till förfrågan',
       summaryLabel: 'Din förfrågan'
     }

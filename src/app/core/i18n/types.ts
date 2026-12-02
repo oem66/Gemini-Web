@@ -169,8 +169,8 @@ export interface SiteContent {
       sending: string;
       failed: string;
       retry: string;
-      sentTitle: string;
-      /** "Thanks, {name}. We'll reply to {email} within two business days." */
+      thankYouTitle: string;
+      /** "We'll reply to {email} within two business days." */
       sentCopy: string;
       sentAgain: string;
       summaryLabel: string;

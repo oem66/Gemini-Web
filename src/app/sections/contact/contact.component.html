@@ -17,9 +17,9 @@
     </div>
 
     <div class="panel" appReveal>
-      @if (status() === 'sent' && sent()) {
-      <div class="sent" role="status">
-        <svg class="sent-mark" viewBox="0 0 52 52" aria-hidden="true">
+      @if (submitted()) {
+      <div class="sent" data-ph-no-autocapture>
+        <svg class="sent-mark" [class.is-confirmed]="status() === 'sent'" viewBox="0 0 52 52" aria-hidden="true">
           <defs>
             <linearGradient id="sent-gradient" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="var(--flow-1)" />
@@ -27,12 +27,16 @@
               <stop offset="1" stop-color="var(--flow-3)" />
             </linearGradient>
           </defs>
-          <circle class="sent-ring" cx="26" cy="26" r="24" />
+          <circle cx="26" cy="26" r="24" />
+          @if (status() === 'sent') {
           <path class="sent-check" d="M15 27.5 22.5 35 38 18.5" />
+          } @else {
+          <path d="M18 26h.1 M26 26h.1 M34 26h.1" />
+          }
         </svg>
 
-        <h3 class="sent-title" tabindex="-1">{{ form().sentTitle }}</h3>
-        <p class="sent-copy">{{ sentCopy() }}</p>
+        <h3 class="sent-title" tabindex="-1">{{ form().thankYouTitle }}</h3>
+        <p class="sent-copy" role="status" data-private>{{ status() === 'sent' ? sentCopy() : form().sending }}</p>
 
         <div class="sent-summary">
           <p class="sent-summary-label">{{ form().summaryLabel }}</p>
@@ -41,7 +45,9 @@
           }
         </div>
 
+        @if (status() === 'sent') {
         <button type="button" class="btn btn-ghost" (click)="startOver()">{{ form().sentAgain }}</button>
+        }
       </div>
       } @else {
       <form
@@ -64,7 +70,7 @@
             >
               <button
                 type="button"
-                [disabled]="i >= model.step() || status() === 'sending'"
+                [disabled]="i >= model.step()"
                 [attr.aria-current]="i === model.step() ? 'step' : null"
                 (click)="goTo(i)"
               >
@@ -214,7 +220,6 @@
                 name="name"
                 type="text"
                 autocomplete="name"
-                [readOnly]="status() === 'sending'"
                 [value]="model.name()"
                 [class.is-invalid]="errors().name"
                 [attr.aria-invalid]="errors().name"
@@ -236,7 +241,6 @@
                 inputmode="email"
                 autocomplete="email"
                 spellcheck="false"
-                [readOnly]="status() === 'sending'"
                 [value]="model.email()"
                 [placeholder]="form().emailPlaceholder"
                 [class.is-invalid]="errors().email"
@@ -259,7 +263,6 @@
                 name="company"
                 type="text"
                 autocomplete="organization"
-                [readOnly]="status() === 'sending'"
                 [value]="model.company()"
                 (input)="model.company.set($any($event.target).value)"
               />
@@ -279,20 +282,14 @@
 
         <div class="actions">
           @if (model.step() > 0) {
-          <button type="button" class="btn btn-ghost" [disabled]="status() === 'sending'" (click)="back()">{{ form().back }}</button>
+          <button type="button" class="btn btn-ghost" (click)="back()">{{ form().back }}</button>
           }
 
           @if (model.step() < stepCount - 1) {
           <button type="submit" class="btn btn-primary">{{ form().continue }}</button>
           } @else {
-          <button type="submit" class="btn btn-primary submit" [disabled]="status() === 'sending'" [attr.aria-busy]="status() === 'sending'">
-            @if (status() === 'sending') {
-            <span class="spinner" aria-hidden="true"></span>{{ form().sending }}
-            } @else if (status() === 'failed') {
-            {{ form().retry }}
-            } @else {
-            {{ form().submit }}
-            }
+          <button type="submit" class="btn btn-primary submit">
+            {{ status() === 'failed' ? form().retry : form().submit }}
           </button>
           }
         </div>

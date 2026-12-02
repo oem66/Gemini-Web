@@ -5,6 +5,7 @@ import { ProjectRequest } from './project-form.model';
 
 // The relay can take well over 20 seconds to acknowledge a submission.
 const REQUEST_TIMEOUT_MS = 90_000;
+const KEEPALIVE_MAX_BYTES = 64 * 1024;
 
 export class ContactError extends Error {
   constructor(
@@ -58,7 +59,7 @@ export class ContactService {
     }
 
     const { origin, pathname } = window.location;
-    const payload = { ...buildPayload(request, language), _url: `${origin}${pathname}` };
+    const body = JSON.stringify({ ...buildPayload(request, language), _url: `${origin}${pathname}` });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
@@ -66,15 +67,17 @@ export class ContactService {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
+        body,
+        // Let the browser finish sending after navigation when the body fits its keepalive limit.
+        keepalive: new Blob([body]).size <= KEEPALIVE_MAX_BYTES,
         signal: controller.signal
       });
       // FormSubmit also returns HTTP 200 for application-level failures and
       // can serve JSON as text/html, so require the explicit success flag.
-      const body: { success?: string | boolean; message?: string } | null =
+      const result: { success?: string | boolean; message?: string } | null =
         await response.json().catch(() => null);
-      if (!response.ok || (body?.success !== true && body?.success !== 'true')) {
-        throw new ContactError(body?.message || `The server answered ${response.status}.`, 'rejected');
+      if (!response.ok || (result?.success !== true && result?.success !== 'true')) {
+        throw new ContactError(result?.message || `The server answered ${response.status}.`, 'rejected');
       }
     } catch (error) {
       if (controller.signal.aborted) {
