@@ -58,6 +58,10 @@
   /* Faint still passes AA (4.5:1) for small text on --bg and --bg-raised. */
   --ink-faint: #8189bb;
 
+  --brand-ink: #f4f5f9;
+  --brand-metal: #a4a8b0;
+  --brand-red: #e0000b;
+
   --friction: #ff7183;
   --friction-soft: rgba(255, 113, 131, 0.14);
 
@@ -108,6 +112,9 @@
   --ink: #0b0f33;
   --ink-muted: #4b5182;
   --ink-faint: #5f6496;
+
+  --brand-ink: #191919;
+  --brand-metal: #74787e;
 
   --friction: #cf2f4b;
   --friction-soft: rgba(207, 47, 75, 0.1);
