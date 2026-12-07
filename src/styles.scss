@@ -272,6 +272,15 @@ textarea {
   padding-inline: var(--page-pad);
 }
 
+.language-flag {
+  flex: none;
+  width: 1.5rem;
+  height: 1rem;
+  object-fit: cover;
+  border-radius: 0.15rem;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
 .section {
   position: relative;
   padding-block: var(--space-section);

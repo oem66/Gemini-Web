@@ -4,14 +4,14 @@ import { LanguageCode, LanguageOption, SiteContent } from './types';
 export * from './types';
 export { en };
 
-export const LANGUAGES: LanguageOption[] = [
-  { code: 'en', name: 'English', locale: 'en-GB' },
-  { code: 'de', name: 'Deutsch', locale: 'de-DE' },
-  { code: 'no', name: 'Norsk', locale: 'nb-NO' },
-  { code: 'sv', name: 'Svenska', locale: 'sv-SE' },
-  { code: 'fr', name: 'Français', locale: 'fr-FR' },
-  { code: 'it', name: 'Italiano', locale: 'it-IT' }
-];
+export const LANGUAGES = [
+  { code: 'en', name: 'English', locale: 'en-GB', flag: 'gb' },
+  { code: 'de', name: 'Deutsch', locale: 'de-DE', flag: 'de' },
+  { code: 'no', name: 'Norsk', locale: 'nb-NO', flag: 'no' },
+  { code: 'sv', name: 'Svenska', locale: 'sv-SE', flag: 'se' },
+  { code: 'fr', name: 'Français', locale: 'fr-FR', flag: 'fr' },
+  { code: 'it', name: 'Italiano', locale: 'it-IT', flag: 'it' }
+] as const satisfies readonly LanguageOption[];
 
 /**
  * English ships in the main bundle as the fallback; every other language is

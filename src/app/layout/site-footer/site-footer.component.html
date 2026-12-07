@@ -35,18 +35,7 @@
 
       <div class="column">
         <p class="column-title">{{ t().footer.settingsLabel }}</p>
-        <div class="pills" role="group" [attr.aria-label]="t().header.languageLabel">
-          @for (option of language.languages; track option.code) {
-          <button
-            type="button"
-            [class.is-active]="language.lang() === option.code"
-            [attr.aria-pressed]="language.lang() === option.code"
-            [attr.lang]="option.code"
-            [title]="option.name"
-            (click)="language.set(option.code)"
-          >{{ option.code.toUpperCase() }}</button>
-          }
-        </div>
+        <app-language-options />
         <div class="pills" role="group" [attr.aria-label]="t().header.theme.label">
           @for (choice of themeChoices(); track choice.value) {
           <button

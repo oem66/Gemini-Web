@@ -28,14 +28,21 @@
     </nav>
 
     <div class="tools">
-      <label class="lang">
-        <span class="visually-hidden">{{ t().header.languageLabel }}</span>
-        <select [value]="language.lang()" (change)="language.set($any($event.target).value)">
-          @for (option of language.languages; track option.code) {
-          <option [value]="option.code" [selected]="option.code === language.lang()">{{ option.code.toUpperCase() }}</option>
-          }
-        </select>
-      </label>
+      <details class="lang" #languagePicker (keydown.escape)="languagePicker.open = false; languageTrigger.focus()">
+        <summary #languageTrigger [title]="language.activeLanguage().name">
+          <span class="visually-hidden">
+            {{ t().header.languageLabel }}: <span [attr.lang]="language.lang()">{{ language.activeLanguage().name }}</span>
+          </span>
+          <img class="language-flag" [src]="'assets/flags/' + language.activeLanguage().flag + '.svg'" width="24" height="16" alt="" />
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 4.5 3 3 3-3" />
+          </svg>
+        </summary>
+        <app-language-options
+          class="language-popup"
+          (chosen)="languagePicker.open = false; languageTrigger.focus()"
+        />
+      </details>
 
       <button
         type="button"
@@ -111,20 +118,9 @@
         }
       </div>
 
-      <div class="sheet-group" role="group" [attr.aria-label]="t().header.languageLabel">
+      <div class="sheet-group">
         <p class="sheet-label">{{ t().header.languageLabel }}</p>
-        <div class="segmented">
-          @for (option of language.languages; track option.code) {
-          <button
-            type="button"
-            [class.is-active]="language.lang() === option.code"
-            [attr.aria-pressed]="language.lang() === option.code"
-            [attr.lang]="option.code"
-            [title]="option.name"
-            (click)="language.set(option.code)"
-          >{{ option.code.toUpperCase() }}</button>
-          }
-        </div>
+        <app-language-options />
       </div>
 
       <div class="sheet-group" role="group" [attr.aria-label]="t().header.theme.label">

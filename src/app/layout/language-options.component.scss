@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+
+  @media (hover: hover) {
+    &:hover {
+      background: color-mix(in srgb, var(--ink) 8%, transparent);
+      border-color: var(--line-strong);
+    }
+  }
+
+  &[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--ink) 14%, transparent);
+    border-color: var(--ink-muted);
+  }
+}

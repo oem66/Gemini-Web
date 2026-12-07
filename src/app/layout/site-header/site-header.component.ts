@@ -1,8 +1,10 @@
 import {
   Component,
   DestroyRef,
+  ElementRef,
   HostListener,
   NgZone,
+  ViewChild,
   afterNextRender,
   computed,
   inject,
@@ -13,6 +15,7 @@ import { AnalyticsService } from '../../core/analytics.service';
 import { LanguageService } from '../../core/language.service';
 import { THEME_ORDER, ThemePreference, ThemeService } from '../../core/theme.service';
 import { BrandMarkComponent } from '../brand-mark.component';
+import { LanguageOptionsComponent } from '../language-options.component';
 
 /** Scroll distance after which the header becomes a solid bar, in px. */
 const SOLID_AFTER = 24;
@@ -20,7 +23,7 @@ const SOLID_AFTER = 24;
 @Component({
   selector: 'app-site-header',
   standalone: true,
-  imports: [BrandMarkComponent],
+  imports: [BrandMarkComponent, LanguageOptionsComponent],
   templateUrl: './site-header.component.html',
   styleUrl: './site-header.component.scss'
 })
@@ -30,6 +33,8 @@ export class SiteHeaderComponent {
   private readonly analytics = inject(AnalyticsService);
   readonly language = inject(LanguageService);
   readonly theme = inject(ThemeService);
+
+  @ViewChild('languagePicker') private languagePicker?: ElementRef<HTMLDetailsElement>;
 
   readonly activeSection = input('');
 
@@ -104,6 +109,17 @@ export class SiteHeaderComponent {
   onResize(): void {
     if (window.innerWidth >= 1024) {
       this.closeMenu();
+    } else if (this.languagePicker) {
+      this.languagePicker.nativeElement.open = false;
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  @HostListener('document:focusin', ['$event'])
+  onLanguagePickerFocusOrClick(event: Event): void {
+    const picker = this.languagePicker?.nativeElement;
+    if (picker?.open && !event.composedPath().includes(picker)) {
+      picker.open = false;
     }
   }
 

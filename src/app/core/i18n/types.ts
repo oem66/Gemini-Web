@@ -16,6 +16,7 @@ export interface LanguageOption {
   /** The language's own name for itself. */
   name: string;
   locale: string;
+  flag: string;
 }
 
 export interface NavItem {

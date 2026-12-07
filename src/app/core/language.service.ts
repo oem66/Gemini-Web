@@ -16,9 +16,10 @@ export class LanguageService {
   readonly lang = signal<LanguageCode>('en');
   private readonly content = signal<SiteContent>(en);
   readonly t = this.content.asReadonly();
-  readonly locale = computed(
-    () => LANGUAGES.find((language) => language.code === this.lang())?.locale ?? 'en-GB'
+  readonly activeLanguage = computed(
+    () => this.languages.find((language) => language.code === this.lang()) ?? this.languages[0]
   );
+  readonly locale = computed(() => this.activeLanguage().locale);
 
   constructor() {
     // Title, description and `lang` follow the visitor's choice, so screen

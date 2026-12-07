@@ -2,11 +2,12 @@ import { Component, computed, inject } from '@angular/core';
 import { LanguageService } from '../../core/language.service';
 import { THEME_ORDER, ThemeService } from '../../core/theme.service';
 import { BrandMarkComponent } from '../brand-mark.component';
+import { LanguageOptionsComponent } from '../language-options.component';
 
 @Component({
   selector: 'app-site-footer',
   standalone: true,
-  imports: [BrandMarkComponent],
+  imports: [BrandMarkComponent, LanguageOptionsComponent],
   templateUrl: './site-footer.component.html',
   styleUrl: './site-footer.component.scss'
 })
