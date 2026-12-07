@@ -3,15 +3,14 @@
 }
 
 .footer {
-  position: relative;
-  padding-top: clamp(4rem, 8vw, 6rem);
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
   border-top: 1px solid var(--line);
-  overflow: hidden;
 }
 
 .top {
   display: grid;
   gap: 2.5rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
 
   @media (min-width: 48rem) {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1fr);
@@ -26,17 +25,13 @@
 }
 
 .wordmark {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.7rem;
-  width: fit-content;
-  font-size: 1.5rem;
-  font-weight: 760;
-  font-stretch: 118%;
-  letter-spacing: -0.03em;
+  width: min(100%, 13rem);
+  min-height: 2.75rem;
 
   app-brand-mark {
-    color: var(--ink-muted);
+    width: 100%;
   }
 }
 
@@ -100,23 +95,7 @@
   }
 }
 
-/* The wordmark at architectural scale, in one quiet solid tone and cut off at
-   the baseline by the rule below. Gradients are reserved for value. */
-.giant {
-  margin: clamp(3rem, 7vw, 5rem) 0 -0.16em;
-  font-size: clamp(5rem, 22.5vw, 21rem);
-  font-weight: 800;
-  font-stretch: var(--width-flow);
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  text-align: center;
-  white-space: nowrap;
-  color: var(--line);
-  user-select: none;
-}
-
 .base {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

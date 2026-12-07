@@ -1,35 +1,26 @@
-import { Component, input } from '@angular/core';
+import { Component } from '@angular/core';
 
-let nextId = 0;
-
-/**
- * The Gemini monogram — the same G as the favicon, drawn with theme tokens so
- * it inverts with the page. The small square is the one spot of flow colour:
- * the outcome, set beside the name.
- */
+/** The Gemini SWE logo, traced from the supplied artwork to preserve the lettering. */
 @Component({
   selector: 'app-brand-mark',
   standalone: true,
   template: `
-    <svg viewBox="0 0 64 64" [attr.width]="size()" [attr.height]="size()" aria-hidden="true">
-      <defs>
-        <linearGradient [attr.id]="gradientId" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="var(--flow-1)" />
-          <stop offset="0.52" stop-color="var(--flow-2)" />
-          <stop offset="1" stop-color="var(--flow-3)" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="15" fill="var(--ink)" />
-      <path
-        fill="var(--bg)"
-        d="M35.350 45.825 L36.150 49.875 L41.150 49.875 L41.150 30.575 L26.150 30.575 L26.150 36.425 L34.050 36.425 Q33.700 40.175 31.575 42.150 Q29.450 44.125 25.550 44.125 Q22.900 44.125 21.050 43.100 Q19.200 42.075 18.050 40.375 Q16.900 38.675 16.375 36.550 Q15.850 34.425 15.850 32.175 Q15.850 29.825 16.375 27.625 Q16.900 25.425 18.050 23.700 Q19.200 21.975 21.050 20.950 Q22.900 19.925 25.550 19.925 Q28.400 19.925 30.400 21.425 Q32.400 22.925 33.100 25.925 L40.600 25.925 Q40.300 22.875 38.950 20.525 Q37.600 18.175 35.525 16.575 Q33.450 14.975 30.875 14.150 Q28.300 13.325 25.550 13.325 Q21.450 13.325 18.175 14.775 Q14.900 16.225 12.650 18.775 Q10.400 21.325 9.200 24.750 Q8.000 28.175 8.000 32.175 Q8.000 36.075 9.200 39.450 Q10.400 42.825 12.650 45.325 Q14.900 47.825 18.175 49.250 Q21.450 50.675 25.550 50.675 Q28.150 50.675 30.700 49.600 Q33.250 48.525 35.350 45.825 Z"
-      />
-      <rect x="48" y="42" width="9" height="9" rx="2" [attr.fill]="'url(#' + gradientId + ')'" />
+    <svg viewBox="0 0 1094 199" aria-hidden="true" focusable="false">
+      <path fill="var(--brand-ink)" d="M1 137 89 21C99 8 110 1 126 1H232L194 50H145C130 50 123 55 114 67L62 137Z" />
+      <path fill="var(--brand-metal)" d="M50 198 88 148H137C151 148 158 142 167 131L220 65H282L194 178C183 192 173 198 158 198Z" />
+      <path fill="var(--brand-red)" d="M124 79H161L158.5 116H121Z" />
+      <g fill="var(--brand-ink)">
+        <path d="M346 138.2C318.1 130.9 305.3 97.9 319.5 70 332 45.6 373.6 39 394.6 58.2 400.6 63.7 404.1 70.4 405 73.3L386.6 78C378 64 358.6 60.4 344.5 70 331.6 78.8 330.2 103.7 341.9 115.1 355 127.8 380.7 125.2 387.8 105H363V88H408V99C406.7 130.5 378.2 146.6 346 138.2Z" />
+        <path d="M423 49H490V66H442V85H487V102H442V121H491V138H423Z" />
+        <path d="M507 49H529.5L557 98 583.7 49H607V138H588V79.5L563.8 122H549.5L526 79.5V138H507Z" />
+        <path d="M625 49H644V138H625ZM764 49H783V138H764Z" />
+        <path d="M663 49H683L725.5 107V49H745V138H724.2L682 79.7V138H663Z" />
+        <path d="M847.2 138.5C833.8 135.5 826.3 127.7 823.4 116.4L833.1 113.1C839.8 135.1 877.5 135.6 879.7 115.6 880.8 106.1 876.1 102.4 856.5 97.5 833.6 91.7 826 85.3 826 72 826 44 879.7 37.8 889 68.5L879 72.4C872.5 51.9 837 54.6 837 71.7 837 80 840.7 82.6 859.1 87.5 881.2 93.4 887.7 97.8 890.1 108.7 894.7 129.3 873 144.4 847.2 138.5Z" />
+        <path d="M895 49H906.3L927.9 120.2 950.5 49H961.4L982.9 120.2 1005.4 49H1016L989.3 138H977.9L956.1 67.8 933.5 138H922Z" />
+        <path d="M1030 49H1092V59H1040V88H1087V98H1040V128.5H1092V138H1030Z" />
+      </g>
     </svg>
   `,
-  styles: [':host { display: inline-flex; }']
+  styles: [':host { display: block; }', 'svg { display: block; width: 100%; height: auto; }']
 })
-export class BrandMarkComponent {
-  readonly size = input(26);
-  readonly gradientId = `brand-mark-${nextId++}`;
-}
+export class BrandMarkComponent {}

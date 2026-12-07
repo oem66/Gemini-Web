@@ -44,18 +44,14 @@
 }
 
 .wordmark {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.6rem;
   margin-inline-end: auto;
-  font-size: 1.1875rem;
-  font-weight: 750;
-  font-stretch: 118%;
-  letter-spacing: -0.03em;
-  color: var(--ink);
+  width: clamp(9.75rem, 17vw, 11rem);
+  min-height: 2.75rem;
 
   app-brand-mark {
-    color: var(--ink-muted);
+    width: 100%;
   }
 }
 

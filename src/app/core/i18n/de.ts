@@ -2,7 +2,7 @@ import { SiteContent } from './types';
 
 export const de: SiteContent = {
   meta: {
-    title: 'Gemini — KI-natives Studio für Software und Automatisierung',
+    title: 'Gemini SWE — KI-natives Studio für Software und Automatisierung',
     description:
       'Gemini verbindet modernste KI, autonome Agenten und Automatisierung zu Systemen, die von selbst laufen — schneller umgesetzt und zu geringeren Kosten.'
   },
