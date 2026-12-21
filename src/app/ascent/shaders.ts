@@ -20,7 +20,7 @@ export const sourceFragment = `
     uniform float ring;
     uniform float edge;
     uniform float earth;
-    
+
     vec4 ringColor(vec2 pos,vec3 light){
       float tilt=ring>1.5?.17:.30;
       float z=-pos.y*sqrt(1.-tilt*tilt)/tilt;
