@@ -1,6 +1,147 @@
 import { SiteContent } from './types';
 
 export const fr: SiteContent = {
+  ascent: {
+    process: "Méthode",
+    beyond: "Dans l’espace",
+    studio: "Studio",
+    route: "Parcours",
+    climb: "Défiler pour monter",
+    explore: "Défiler pour explorer",
+    swipe: "Balayer vers le haut",
+    soundOff: "Son coupé",
+    soundOn: "Son activé",
+    noSound: "Son indisponible",
+    motion: "Réduire les animations",
+    read: "Lire les chapitres",
+    about: "Le studio",
+    small: "Petite équipe.",
+    big: "Grandes idées",
+    description: "Nous accompagnons les personnes qui ont une idée et un problème difficile à résoudre. Nous concevons et développons des applications mobiles, des produits web et les services qui les font fonctionner.",
+    people: "L’IA nous aide à comparer les designs, à écrire du code et à automatiser les tests répétitifs. Vous travaillez directement avec les personnes qui décident du produit, vérifient le code et vous livrent la première version.",
+    see: "Notre méthode",
+    copy: "Copier la demande",
+    copied: "Demande copiée.",
+    manual: "Sélectionnez le texte ci-dessous pour le copier.",
+    skip: "Aller au contenu",
+    chapters: [
+      {
+        name: "Camp de base",
+        tag: "Studio logiciel natif IA",
+        first: "Créer",
+        second: "l’impossible",
+        copy: "Nous transformons vos idées ambitieuses en logiciels fonctionnels. L’IA réduit les coûts et les délais.",
+        action: "Commencer l’ascension"
+      },
+      {
+        name: "Découverte",
+        tag: "Découverte",
+        first: "Cerner le vrai",
+        second: "problème",
+        copy: "Qu’est-ce qui vous ralentit ? L’IA repère les thèmes récurrents des entretiens. Nous testons l’hypothèse clé auprès des utilisateurs.",
+        out: "Vous obtenez une fiche produit d’une page.",
+        action: "Le prototype"
+      },
+      {
+        name: "Prototype",
+        tag: "Prototype",
+        first: "Tester avant",
+        second: "d’investir",
+        copy: "À partir d’un croquis, l’IA nous aide à créer plusieurs parcours. Observez une personne réaliser la tâche clé et choisissez la piste à développer.",
+        out: "Vous recevez un prototype cliquable et testé.",
+        action: "Le développement"
+      },
+      {
+        name: "Développement",
+        tag: "Développement",
+        first: "La première",
+        second: "version",
+        copy: "Les agents IA préparent le code courant et automatisent la configuration. Nos ingénieurs définissent l’architecture, relisent le code et relient vos outils.",
+        out: "Le logiciel fonctionne sur votre appareil.",
+        action: "Les tests"
+      },
+      {
+        name: "Tests",
+        tag: "Tests",
+        first: "Prévoir",
+        second: "les pannes",
+        copy: "L’IA transforme les cas rares en tests reproductibles. Nous vérifions sur de vrais appareils les réseaux lents, le texte agrandi et les interruptions.",
+        out: "Vous recevez une version à valider et un rapport de test.",
+        action: "Au sommet"
+      },
+      {
+        name: "Lancement",
+        tag: "Lancement",
+        first: "Mise en ligne",
+        copy: "Nous ouvrons le produit à un petit groupe. L’IA classe les retours. Nous suivons les erreurs et vérifions que chacun peut finir la tâche prévue.",
+        out: "Le produit est en ligne et les priorités sont fixées.",
+        action: "Vers l’espace"
+      },
+      {
+        name: "Terre",
+        topic: "Notre vision",
+        tag: "Dans l’espace",
+        first: "La singularité",
+        second: "de l’IA",
+        copy: "Si les machines évoluaient plus vite que nos prévisions, que changerait une seule journée de votre vie ? Découvrez six futurs possibles.",
+        action: "Explorer Mars"
+      },
+      {
+        name: "Mars",
+        topic: "Apprentissage",
+        tag: "Mars  /  Apprentissage",
+        first: "Un prof",
+        second: "de poche",
+        copy: "Vous répétez un entretien dans une nouvelle langue. L’IA joue le rôle du recruteur, repère une hésitation et en fait la leçon du lendemain.",
+        action: "Explorer Jupiter"
+      },
+      {
+        name: "Jupiter",
+        topic: "Ingénierie",
+        tag: "Jupiter  /  Ingénierie",
+        first: "Une usine",
+        second: "à l’essai",
+        copy: "Avant d’acheter une machine, un atelier pourrait décrire son objectif. Un simulateur testerait des milliers de plans pour prévoir le prochain blocage.",
+        action: "Explorer Saturne"
+      },
+      {
+        name: "Saturne",
+        topic: "Indépendants",
+        tag: "Saturne  /  Indépendants",
+        first: "Seul aux",
+        second: "commandes",
+        copy: "Une ébéniste pourrait dicter une note pour obtenir une liste de matériaux, un devis et un calendrier de livraison. Une vérification, puis retour à l’établi.",
+        action: "Explorer Uranus"
+      },
+      {
+        name: "Uranus",
+        topic: "Accessibilité",
+        tag: "Uranus  /  Accessibilité",
+        first: "Un logiciel",
+        second: "qui s’adapte",
+        copy: "Imaginez une appli qui ajuste son interface à vos besoins. Demandez des boutons agrandis, la commande vocale ou un texte simplifié sans perdre votre place.",
+        action: "Explorer Neptune"
+      },
+      {
+        name: "Neptune",
+        topic: "Nos océans",
+        tag: "Neptune  /  Nos océans",
+        first: "Écouter",
+        second: "l’océan",
+        copy: "Des chercheurs pourraient interroger des années de sons sous-marins. L’IA repérerait une migration qui change et jouerait les extraits à vérifier.",
+        action: "Explorer Pluton"
+      },
+      {
+        name: "Pluton",
+        topic: "Votre idée",
+        tag: "Pluton  /  Votre idée",
+        first: "Que créeriez-",
+        second: "vous ",
+        copy: "Vous interrogez des archives familiales. Un enregistrement de votre grand-mère vous répond de sa propre voix. Quelle idée gardez-vous pour plus tard ?",
+        action: "Lancer un projet"
+      }
+    ]
+  },
   meta: {
     title: 'Gemini SWE — Studio logiciel et d’automatisation nativement IA',
     description:

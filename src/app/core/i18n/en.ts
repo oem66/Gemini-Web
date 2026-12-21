@@ -1,6 +1,147 @@
 import { SiteContent } from './types';
 
 export const en: SiteContent = {
+  ascent: {
+    process: "Process",
+    beyond: "Beyond Earth",
+    studio: "Studio",
+    route: "Route map",
+    climb: "Scroll to climb",
+    explore: "Scroll to explore",
+    swipe: "Swipe up",
+    soundOff: "Sound off",
+    soundOn: "Sound on",
+    noSound: "Audio unavailable",
+    motion: "Reduce motion",
+    read: "Read all chapters",
+    about: "About the studio",
+    small: "Small team.",
+    big: "Big ideas",
+    description: "We’re a software studio for people with an idea and a hard problem to solve. We design and build mobile apps, web products, and the services behind them.",
+    people: "AI helps us try different designs, draft code, and automate repetitive tests. You work directly with the people who make the product decisions, check the code, and put the first release in your hands.",
+    see: "See our process",
+    copy: "Copy brief",
+    copied: "Brief copied.",
+    manual: "Select the text below to copy your brief.",
+    skip: "Skip to content",
+    chapters: [
+      {
+        name: "Base camp",
+        tag: "AI-native software studio",
+        first: "Build the",
+        second: "impossible",
+        copy: "We turn ambitious ideas into working software, using AI to cut the time and cost of building it.",
+        action: "Begin the ascent"
+      },
+      {
+        name: "Discovery",
+        tag: "Discovery",
+        first: "Find the right",
+        second: "problem",
+        copy: "Bring us the work that slows people down. We use AI to find patterns in interviews, then check the biggest assumption with real users.",
+        out: "You get a one-page product brief.",
+        action: "Explore prototyping"
+      },
+      {
+        name: "Prototype",
+        tag: "Prototyping",
+        first: "Try it before",
+        second: "you fund it",
+        copy: "We turn a rough sketch into several working flows with AI. Watch someone try the most important task and choose what deserves a full build.",
+        out: "You get a clickable, tested prototype.",
+        action: "See how we build"
+      },
+      {
+        name: "Engineering",
+        tag: "Engineering",
+        first: "Build the",
+        second: "first release",
+        copy: "AI agents draft routine code and automate setup. Our engineers design the architecture, review every change, and connect your app to the tools you use.",
+        out: "You get working software on your own device.",
+        action: "Explore testing"
+      },
+      {
+        name: "Testing",
+        tag: "Testing",
+        first: "Catch what",
+        second: "could break",
+        copy: "AI helps us turn unusual scenarios into repeatable tests. We check the product on real devices, including slow networks, large text, and interrupted tasks.",
+        out: "You get a release candidate and a test report.",
+        action: "Reach the summit"
+      },
+      {
+        name: "Launch",
+        tag: "Launch",
+        first: "Go live",
+        copy: "We release to a small audience first. AI groups incoming feedback while we watch for errors and check whether people finish the task we set out to improve.",
+        out: "You get a live product and priorities for the next release.",
+        action: "Go beyond Earth"
+      },
+      {
+        name: "Earth",
+        topic: "Our vision",
+        tag: "Beyond Earth",
+        first: "The AI",
+        second: "singularity",
+        copy: "If machines could improve themselves faster than we can predict, what would change in a single day of your life? Explore six possible futures.",
+        action: "Explore Mars"
+      },
+      {
+        name: "Mars",
+        topic: "Learning",
+        tag: "Mars  /  Learning",
+        first: "A tutor in",
+        second: "your pocket",
+        copy: "Imagine rehearsing a job interview in a new language. An AI tutor plays the interviewer, hears where you hesitate, and builds tomorrow’s lesson around that moment.",
+        action: "Explore Jupiter"
+      },
+      {
+        name: "Jupiter",
+        topic: "Engineering",
+        tag: "Jupiter  /  Engineering",
+        first: "A factory",
+        second: "you can test",
+        copy: "Before a workshop buys a new machine, its owner could describe a production goal. A simulator would try thousands of layouts and show where the next bottleneck might be.",
+        action: "Explore Saturn"
+      },
+      {
+        name: "Saturn",
+        topic: "Independent work",
+        tag: "Saturn  /  Independent work",
+        first: "A team",
+        second: "of one",
+        copy: "A furniture maker could turn a voice memo into a materials list, a quote, and a delivery plan. One review, then it’s back to the workbench.",
+        action: "Explore Uranus"
+      },
+      {
+        name: "Uranus",
+        topic: "Accessibility",
+        tag: "Uranus  /  Accessibility",
+        first: "Software that",
+        second: "adapts to you",
+        copy: "Imagine an app that can rebuild its interface around your needs. Ask for larger targets, voice controls, or a simpler reading level and keep your place in the task.",
+        action: "Explore Neptune"
+      },
+      {
+        name: "Neptune",
+        topic: "Our oceans",
+        tag: "Neptune  /  Our oceans",
+        first: "Listen to",
+        second: "an ocean",
+        copy: "A coastal research team could ask a question across years of underwater recordings. AI could find a shifting migration pattern and play the exact clips for a scientist to verify.",
+        action: "Explore Pluto"
+      },
+      {
+        name: "Pluto",
+        topic: "Your idea",
+        tag: "Pluto  /  Your idea",
+        first: "What would",
+        second: "you build",
+        copy: "Imagine asking a family archive a question and hearing the answer in a grandparent’s own recording. What idea have you been saving for someday?",
+        action: "Start a project"
+      }
+    ]
+  },
   meta: {
     title: 'Gemini SWE — AI-native software and automation studio',
     description:

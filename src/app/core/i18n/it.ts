@@ -1,6 +1,147 @@
 import { SiteContent } from './types';
 
 export const it: SiteContent = {
+  ascent: {
+    process: "Metodo",
+    beyond: "Oltre la Terra",
+    studio: "Studio",
+    route: "Mappa",
+    climb: "Scorri per salire",
+    explore: "Scorri per esplorare",
+    swipe: "Scorri in su",
+    soundOff: "Audio off",
+    soundOn: "Audio on",
+    noSound: "Audio non disponibile",
+    motion: "Riduci movimento",
+    read: "Leggi i capitoli",
+    about: "Lo studio",
+    small: "Piccolo team.",
+    big: "Grandi idee",
+    description: "Siamo uno studio software per chi ha un’idea e un problema difficile da risolvere. Progettiamo e realizziamo app mobili, prodotti web e i servizi che li fanno funzionare.",
+    people: "L’IA ci aiuta a provare design diversi, scrivere codice e automatizzare i test ripetitivi. Lavori direttamente con chi prende le decisioni sul prodotto, verifica il codice e ti consegna la prima versione.",
+    see: "Il nostro metodo",
+    copy: "Copia richiesta",
+    copied: "Richiesta copiata.",
+    manual: "Seleziona il testo qui sotto per copiarlo.",
+    skip: "Vai al contenuto",
+    chapters: [
+      {
+        name: "Campo base",
+        tag: "Studio software nativo IA",
+        first: "Creiamo",
+        second: "l’impossibile",
+        copy: "Trasformiamo idee ambiziose in software funzionante. Con l’IA riduciamo tempi e costi di sviluppo.",
+        action: "Inizia la salita"
+      },
+      {
+        name: "Analisi",
+        tag: "Analisi",
+        first: "Il problema",
+        second: "giusto",
+        copy: "Cosa rallenta il lavoro? Con l’IA cerchiamo temi ricorrenti nelle interviste e verifichiamo l’ipotesi principale con utenti reali.",
+        out: "Ricevi una scheda prodotto di una pagina.",
+        action: "Il prototipo"
+      },
+      {
+        name: "Prototipo",
+        tag: "Prototipo",
+        first: "Prova prima",
+        second: "di investire",
+        copy: "Con l’IA trasformiamo uno schizzo in percorsi alternativi. Osserva una persona alle prese con l’attività chiave e scegli cosa sviluppare.",
+        out: "Ricevi un prototipo cliccabile e testato.",
+        action: "Lo sviluppo"
+      },
+      {
+        name: "Sviluppo",
+        tag: "Sviluppo",
+        first: "La prima",
+        second: "versione",
+        copy: "Gli agenti IA scrivono il codice di routine e automatizzano la configurazione. I nostri ingegneri definiscono l’architettura, controllano le modifiche e collegano gli strumenti.",
+        out: "Il software funziona sul tuo dispositivo.",
+        action: "I test"
+      },
+      {
+        name: "Test",
+        tag: "Test",
+        first: "Prevedere",
+        second: "i problemi",
+        copy: "Con l’IA creiamo test ripetibili per casi insoliti. Su dispositivi reali proviamo reti lente, testo ingrandito e attività interrotte.",
+        out: "Ricevi la versione candidata e il rapporto dei test.",
+        action: "Verso la vetta"
+      },
+      {
+        name: "Lancio",
+        tag: "Lancio",
+        first: "Si parte",
+        copy: "Partiamo con un pubblico ristretto. L’IA raggruppa i commenti. Controlliamo gli errori e verifichiamo se le persone completano l’attività prevista.",
+        out: "Il prodotto è online e le prossime priorità sono chiare.",
+        action: "Oltre la Terra"
+      },
+      {
+        name: "Terra",
+        topic: "La visione",
+        tag: "Oltre la Terra",
+        first: "La singolarità",
+        second: "dell’IA",
+        copy: "Se le macchine migliorassero da sole più in fretta del previsto, come cambierebbe una tua giornata? Esplora sei futuri possibili.",
+        action: "Esplora Marte"
+      },
+      {
+        name: "Marte",
+        topic: "Apprendimento",
+        tag: "Marte  /  Apprendimento",
+        first: "Un tutor",
+        second: "in tasca",
+        copy: "Provi un colloquio di lavoro in una lingua nuova. Il tutor IA fa le domande, sente dove esiti e prepara la lezione di domani proprio su quel momento.",
+        action: "Esplora Giove"
+      },
+      {
+        name: "Giove",
+        topic: "Ingegneria",
+        tag: "Giove  /  Ingegneria",
+        first: "Una fabbrica",
+        second: "da provare",
+        copy: "Prima di comprare un macchinario, un’officina potrebbe indicare il traguardo di produzione. Un simulatore proverebbe migliaia di disposizioni per trovare il prossimo ostacolo.",
+        action: "Esplora Saturno"
+      },
+      {
+        name: "Saturno",
+        topic: "Lavoro autonomo",
+        tag: "Saturno  /  Lavoro autonomo",
+        first: "Un team",
+        second: "di uno",
+        copy: "Un falegname potrebbe trasformare una nota vocale in una lista di materiali, un preventivo e un piano di consegna. Un controllo e si torna al banco.",
+        action: "Esplora Urano"
+      },
+      {
+        name: "Urano",
+        topic: "Accessibilità",
+        tag: "Urano  /  Accessibilità",
+        first: "Il software",
+        second: "si adatta",
+        copy: "Immagina un’app che ridisegna l’interfaccia secondo le tue esigenze. Chiedi tasti più grandi, comandi vocali o testi semplici senza perdere il punto.",
+        action: "Esplora Nettuno"
+      },
+      {
+        name: "Nettuno",
+        topic: "Gli oceani",
+        tag: "Nettuno  /  Gli oceani",
+        first: "Ascoltare",
+        second: "l’oceano",
+        copy: "Un gruppo di ricerca potrebbe interrogare anni di registrazioni subacquee. L’IA troverebbe una rotta migratoria cambiata e farebbe ascoltare i passaggi da verificare.",
+        action: "Esplora Plutone"
+      },
+      {
+        name: "Plutone",
+        topic: "La tua idea",
+        tag: "Plutone  /  La tua idea",
+        first: "Cosa",
+        second: "creeresti",
+        copy: "Fai una domanda all’archivio di famiglia e senti la risposta in una vecchia registrazione di tuo nonno. Quale idea hai tenuto da parte per il futuro?",
+        action: "Avvia un progetto"
+      }
+    ]
+  },
   meta: {
     title: 'Gemini SWE — Studio di software e automazione nativo IA',
     description:

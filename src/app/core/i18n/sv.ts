@@ -1,6 +1,147 @@
 import { SiteContent } from './types';
 
 export const sv: SiteContent = {
+  ascent: {
+    process: "Process",
+    beyond: "Ut i rymden",
+    studio: "Studio",
+    route: "Ruttkarta",
+    climb: "Rulla för att klättra",
+    explore: "Rulla för att utforska",
+    swipe: "Svep upp",
+    soundOff: "Ljud av",
+    soundOn: "Ljud på",
+    noSound: "Inget ljud",
+    motion: "Minska rörelse",
+    read: "Läs alla kapitel",
+    about: "Om studion",
+    small: "Litet team.",
+    big: "Stora idéer",
+    description: "Vi är en mjukvarustudio för dig som har en idé och ett svårt problem att lösa. Vi utformar och bygger mobilappar, webbprodukter och tjänsterna bakom dem.",
+    people: "AI hjälper oss att prova olika designer, skriva kodutkast och automatisera återkommande tester. Du arbetar direkt med dem som fattar produktbeslut, granskar koden och levererar den första versionen.",
+    see: "Se vår process",
+    copy: "Kopiera förfrågan",
+    copied: "Förfrågan kopierad.",
+    manual: "Markera texten nedan för att kopiera den.",
+    skip: "Till innehållet",
+    chapters: [
+      {
+        name: "Basläger",
+        tag: "Mjukvarustudio med AI",
+        first: "Bygg det",
+        second: "omöjliga",
+        copy: "Vi förvandlar ambitiösa idéer till fungerande programvara. AI minskar både tiden och kostnaden för att bygga den.",
+        action: "Börja klättra"
+      },
+      {
+        name: "Kartläggning",
+        tag: "Kartläggning",
+        first: "Hitta rätt",
+        second: "problem",
+        copy: "Vad bromsar arbetet? Vi använder AI för att hitta mönster i intervjuer och testar det viktigaste antagandet med riktiga användare.",
+        out: "Du får en produktbeskrivning på en sida.",
+        action: "Se prototypen"
+      },
+      {
+        name: "Prototyp",
+        tag: "Prototyp",
+        first: "Prova innan",
+        second: "du investerar",
+        copy: "Med AI gör vi en skiss till flera fungerande flöden. Se någon prova den viktigaste uppgiften och välj vad som är värt att bygga vidare på.",
+        out: "Du får en klickbar, testad prototyp.",
+        action: "Så bygger vi"
+      },
+      {
+        name: "Utveckling",
+        tag: "Utveckling",
+        first: "Bygg första",
+        second: "versionen",
+        copy: "AI-agenter skriver rutinkod och automatiserar konfigurationen. Våra ingenjörer utformar arkitekturen, granskar varje ändring och kopplar ihop dina verktyg.",
+        out: "Du får fungerande programvara på din egen enhet.",
+        action: "Se testerna"
+      },
+      {
+        name: "Testning",
+        tag: "Testning",
+        first: "Hitta möjliga",
+        second: "fel",
+        copy: "AI hjälper oss att göra ovanliga scenarier till tester som kan upprepas. Vi testar på riktiga enheter med långsamma nät, stor text och avbrott.",
+        out: "Du får en version för godkännande och en testrapport.",
+        action: "Nå toppen"
+      },
+      {
+        name: "Lansering",
+        tag: "Lansering",
+        first: "Gå live",
+        copy: "Först släpper vi produkten till en liten grupp. AI sorterar synpunkterna medan vi letar efter fel och ser om användarna slutför uppgiften.",
+        out: "Produkten är i drift. Du får prioriteringar för nästa version.",
+        action: "Ut i rymden"
+      },
+      {
+        name: "Jorden",
+        topic: "Vår vision",
+        tag: "Ut i rymden",
+        first: "AI och",
+        second: "singulariteten",
+        copy: "Om maskiner kunde förbättra sig själva snabbare än vi kan förutse, vad skulle förändras på en dag i ditt liv? Utforska sex möjliga framtider.",
+        action: "Utforska Mars"
+      },
+      {
+        name: "Mars",
+        topic: "Lärande",
+        tag: "Mars  /  Lärande",
+        first: "En lärare",
+        second: "i fickan",
+        copy: "Du övar på en jobbintervju på ett nytt språk. En AI-lärare spelar intervjuaren, hör var du tvekar och bygger morgondagens lektion kring just det ögonblicket.",
+        action: "Utforska Jupiter"
+      },
+      {
+        name: "Jupiter",
+        topic: "Teknik",
+        tag: "Jupiter  /  Teknik",
+        first: "En fabrik",
+        second: "att testa",
+        copy: "Innan en verkstad köper en ny maskin kan ägaren beskriva ett produktionsmål. En simulator kan testa tusentals layouter och visa nästa flaskhals.",
+        action: "Utforska Saturnus"
+      },
+      {
+        name: "Saturnus",
+        topic: "Eget företag",
+        tag: "Saturnus  /  Eget företag",
+        first: "Ett team",
+        second: "på en",
+        copy: "En möbelsnickare skulle kunna göra om en röstanteckning till en materiallista, en offert och en leveransplan. En granskning, sedan tillbaka till arbetsbänken.",
+        action: "Utforska Uranus"
+      },
+      {
+        name: "Uranus",
+        topic: "Tillgänglighet",
+        tag: "Uranus  /  Tillgänglighet",
+        first: "Anpassat",
+        second: "för dig",
+        copy: "Tänk dig en app som gör om gränssnittet efter dina behov. Be om större knappar, röststyrning eller enklare språk och fortsätt där du var.",
+        action: "Utforska Neptunus"
+      },
+      {
+        name: "Neptunus",
+        topic: "Våra hav",
+        tag: "Neptunus  /  Våra hav",
+        first: "Lyssna på",
+        second: "havet",
+        copy: "Forskare kan ställa en fråga till flera års undervattensinspelningar. AI kan hitta ett förändrat vandringsmönster och spela upp exakt de klipp som behöver granskas.",
+        action: "Utforska Pluto"
+      },
+      {
+        name: "Pluto",
+        topic: "Din idé",
+        tag: "Pluto  /  Din idé",
+        first: "Vad vill",
+        second: "du bygga",
+        copy: "Tänk dig att fråga familjearkivet och få svar i en gammal inspelning med din mormors röst. Vilken idé har du sparat till en annan dag?",
+        action: "Starta ett projekt"
+      }
+    ]
+  },
   meta: {
     title: 'Gemini SWE — AI-native studio för mjukvara och automation',
     description:

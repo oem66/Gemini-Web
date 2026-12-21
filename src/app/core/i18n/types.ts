@@ -71,7 +71,43 @@ export interface MessageStarter {
   text: string;
 }
 
+export interface Chapter {
+  name: string;
+  topic?: string;
+  tag: string;
+  first: string;
+  second?: string;
+  copy: string;
+  out?: string;
+  action: string;
+}
+
 export interface SiteContent {
+  ascent: {
+    process: string;
+    beyond: string;
+    studio: string;
+    route: string;
+    climb: string;
+    explore: string;
+    swipe: string;
+    soundOff: string;
+    soundOn: string;
+    noSound: string;
+    motion: string;
+    read: string;
+    about: string;
+    small: string;
+    big: string;
+    description: string;
+    people: string;
+    see: string;
+    copy: string;
+    copied: string;
+    manual: string;
+    skip: string;
+    chapters: Chapter[];
+  };
   meta: {
     title: string;
     description: string;

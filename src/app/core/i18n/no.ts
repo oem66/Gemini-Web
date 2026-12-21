@@ -1,6 +1,147 @@
 import { SiteContent } from './types';
 
 export const no: SiteContent = {
+  ascent: {
+    process: "Prosess",
+    beyond: "Ut i rommet",
+    studio: "Studio",
+    route: "Rutekart",
+    climb: "Rull for å klatre",
+    explore: "Rull for å utforske",
+    swipe: "Sveip opp",
+    soundOff: "Lyd av",
+    soundOn: "Lyd på",
+    noSound: "Ingen lyd",
+    motion: "Reduser bevegelse",
+    read: "Les alle kapitlene",
+    about: "Om studioet",
+    small: "Lite team.",
+    big: "Store ideer",
+    description: "Vi er et programvarestudio for deg som har en idé og et vanskelig problem å løse. Vi designer og bygger mobilapper, nettprodukter og tjenestene bak.",
+    people: "KI hjelper oss å prøve ulike design, skrive kodeutkast og automatisere gjentatte tester. Du jobber direkte med dem som tar produktbeslutninger, sjekker koden og gir deg den første versjonen.",
+    see: "Se prosessen",
+    copy: "Kopier forespørsel",
+    copied: "Forespørselen er kopiert.",
+    manual: "Marker teksten nedenfor for å kopiere.",
+    skip: "Gå til innhold",
+    chapters: [
+      {
+        name: "Baseleir",
+        tag: "Programvarestudio med KI",
+        first: "Bygg det",
+        second: "umulige",
+        copy: "Vi gjør ambisiøse ideer til programvare som virker. Med KI tar det kortere tid og koster mindre.",
+        action: "Start klatringen"
+      },
+      {
+        name: "Kartlegging",
+        tag: "Kartlegging",
+        first: "Finn riktig",
+        second: "problem",
+        copy: "Hva bremser folk i arbeidet? Vi bruker KI til å finne mønstre i intervjuer og tester den viktigste antakelsen med ekte brukere.",
+        out: "Du får en produktbeskrivelse på én side.",
+        action: "Se prototypen"
+      },
+      {
+        name: "Prototype",
+        tag: "Prototype",
+        first: "Prøv før",
+        second: "du investerer",
+        copy: "Med KI gjør vi en enkel skisse til flere løsninger du kan prøve. Se noen utføre den viktigste oppgaven og velg hva vi skal bygge.",
+        out: "Du får en klikkbar, testet prototype.",
+        action: "Se utviklingen"
+      },
+      {
+        name: "Utvikling",
+        tag: "Utvikling",
+        first: "Bygg første",
+        second: "versjon",
+        copy: "KI-agenter skriver rutinekode og automatiserer oppsettet. Ingeniørene våre velger arkitektur, går gjennom alle endringer og kobler til verktøyene dine.",
+        out: "Du får fungerende programvare på din egen enhet.",
+        action: "Se testingen"
+      },
+      {
+        name: "Testing",
+        tag: "Testing",
+        first: "Finn mulige",
+        second: "feil",
+        copy: "KI hjelper oss å gjøre uvanlige situasjoner til tester vi kan gjenta. Vi prøver tregt nett, stor tekst og avbrutte oppgaver på ekte enheter.",
+        out: "Du får en versjon klar for godkjenning og en testrapport.",
+        action: "Nå toppen"
+      },
+      {
+        name: "Lansering",
+        tag: "Lansering",
+        first: "Gå live",
+        copy: "Først åpner vi for noen få. KI sorterer tilbakemeldingene mens vi ser etter feil og sjekker om folk klarer å fullføre oppgaven.",
+        out: "Produktet er i drift. Du får prioriteringer for neste versjon.",
+        action: "Ut i rommet"
+      },
+      {
+        name: "Jorden",
+        topic: "Vår visjon",
+        tag: "Ut i rommet",
+        first: "KI og",
+        second: "singulariteten",
+        copy: "Hvis maskiner kunne forbedre seg selv raskere enn vi kan forutse, hva ville endret seg på én dag i livet ditt? Utforsk seks mulige fremtider.",
+        action: "Utforsk Mars"
+      },
+      {
+        name: "Mars",
+        topic: "Læring",
+        tag: "Mars  /  Læring",
+        first: "En lærer",
+        second: "i lomma",
+        copy: "Du øver på et jobbintervju på et nytt språk. En KI-lærer spiller intervjueren, hører hvor du nøler og bygger morgendagens leksjon rundt det øyeblikket.",
+        action: "Utforsk Jupiter"
+      },
+      {
+        name: "Jupiter",
+        topic: "Teknikk",
+        tag: "Jupiter  /  Teknikk",
+        first: "En fabrikk",
+        second: "du kan teste",
+        copy: "Før et verksted kjøper en ny maskin, kan eieren beskrive et produksjonsmål. En simulator kan teste tusenvis av oppsett og vise neste flaskehals.",
+        action: "Utforsk Saturn"
+      },
+      {
+        name: "Saturn",
+        topic: "Selvstendig arbeid",
+        tag: "Saturn  /  Selvstendig arbeid",
+        first: "Et team",
+        second: "på én",
+        copy: "En møbelsnekker kan gjøre et lydnotat til materialliste, tilbud og leveringsplan. Én sjekk, så er det tilbake til arbeidsbenken.",
+        action: "Utforsk Uranus"
+      },
+      {
+        name: "Uranus",
+        topic: "Tilgjengelighet",
+        tag: "Uranus  /  Tilgjengelighet",
+        first: "Tilpasset",
+        second: "deg",
+        copy: "Tenk deg en app som bygger om grensesnittet etter dine behov. Be om større knapper, talestyring eller enklere tekst og fortsett der du var.",
+        action: "Utforsk Neptun"
+      },
+      {
+        name: "Neptun",
+        topic: "Havet",
+        tag: "Neptun  /  Havet",
+        first: "Lytt til",
+        second: "havet",
+        copy: "Et forskerteam kan stille spørsmål til årevis med undervannsopptak. KI kan finne et endret vandringsmønster og spille av de nøyaktige klippene for en forsker.",
+        action: "Utforsk Pluto"
+      },
+      {
+        name: "Pluto",
+        topic: "Din idé",
+        tag: "Pluto  /  Din idé",
+        first: "Hva vil",
+        second: "du bygge",
+        copy: "Tenk deg at du spør familiearkivet og får svar i et gammelt opptak med stemmen til bestefar. Hvilken idé har du spart til en dag i fremtiden?",
+        action: "Start et prosjekt"
+      }
+    ]
+  },
   meta: {
     title: 'Gemini SWE — AI-native studio for programvare og automatisering',
     description:

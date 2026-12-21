@@ -1,6 +1,147 @@
 import { SiteContent } from './types';
 
 export const de: SiteContent = {
+  ascent: {
+    process: "Ablauf",
+    beyond: "Im All",
+    studio: "Studio",
+    route: "Routenkarte",
+    climb: "Weiter aufsteigen",
+    explore: "Weiter scrollen",
+    swipe: "Hochwischen",
+    soundOff: "Ton aus",
+    soundOn: "Ton an",
+    noSound: "Kein Ton",
+    motion: "Bewegung reduzieren",
+    read: "Alle Kapitel lesen",
+    about: "Über das Studio",
+    small: "Kleines Team.",
+    big: "Große Ideen",
+    description: "Wir sind ein Softwarestudio für Menschen mit einer Idee und einem kniffligen Problem. Wir gestalten und entwickeln mobile Apps, Webprodukte und die Dienste dahinter.",
+    people: "KI hilft uns, Entwürfe zu testen, Code zu schreiben und wiederkehrende Tests zu automatisieren. Sie arbeiten direkt mit den Menschen, die Produktentscheidungen treffen, den Code prüfen und Ihnen die erste Version übergeben.",
+    see: "Unser Ablauf",
+    copy: "Anfrage kopieren",
+    copied: "Anfrage kopiert.",
+    manual: "Markieren Sie den Text unten zum Kopieren.",
+    skip: "Zum Inhalt",
+    chapters: [
+      {
+        name: "Basislager",
+        tag: "Softwarestudio mit KI im Kern",
+        first: "Das Unmögliche",
+        second: "bauen",
+        copy: "Wir machen aus ehrgeizigen Ideen funktionierende Software. Mit KI senken wir Entwicklungszeit und Kosten.",
+        action: "Aufstieg beginnen"
+      },
+      {
+        name: "Analyse",
+        tag: "Analyse",
+        first: "Das Problem",
+        second: "erkennen",
+        copy: "Welche Arbeit hält Sie auf? KI zeigt uns Muster in Interviews. Die wichtigste Annahme prüfen wir mit echten Nutzern.",
+        out: "Sie erhalten ein Produktkonzept auf einer Seite.",
+        action: "Zum Prototyp"
+      },
+      {
+        name: "Prototyp",
+        tag: "Prototyp",
+        first: "Erst testen,",
+        second: "dann investieren",
+        copy: "Aus einer Skizze entstehen mit KI mehrere Abläufe. Sehen Sie zu, wie jemand die zentrale Aufgabe löst, und entscheiden Sie, was wir umsetzen.",
+        out: "Sie erhalten einen getesteten, klickbaren Prototyp.",
+        action: "Zur Entwicklung"
+      },
+      {
+        name: "Entwicklung",
+        tag: "Entwicklung",
+        first: "Die erste",
+        second: "Version",
+        copy: "KI-Agenten schreiben Routinecode und richten die Umgebung ein. Wir planen die Architektur, prüfen jede Änderung und binden Ihre Systeme an.",
+        out: "Die Software läuft auf Ihrem eigenen Gerät.",
+        action: "Zu den Tests"
+      },
+      {
+        name: "Tests",
+        tag: "Tests",
+        first: "Fehler früh",
+        second: "erkennen",
+        copy: "Mit KI machen wir Sonderfälle zu wiederholbaren Tests. Auf echten Geräten prüfen wir langsame Netze, große Schrift und unterbrochene Abläufe.",
+        out: "Sie erhalten eine Testversion und einen Prüfbericht.",
+        action: "Zum Gipfel"
+      },
+      {
+        name: "Start",
+        tag: "Start",
+        first: "Online gehen",
+        copy: "Wir starten mit einer kleinen Gruppe. KI sortiert das Feedback. Wir prüfen Fehler und ob die Nutzer ihre Aufgabe abschließen.",
+        out: "Ihr Produkt ist live. Die nächsten Schritte stehen fest.",
+        action: "Ins All"
+      },
+      {
+        name: "Erde",
+        topic: "Unsere Vision",
+        tag: "Im All",
+        first: "Die KI-",
+        second: "Singularität",
+        copy: "Was würde sich an einem Tag Ihres Lebens ändern, wenn Maschinen sich schneller verbessern könnten, als wir es vorhersagen? Sechs mögliche Zukunftsbilder.",
+        action: "Zum Mars"
+      },
+      {
+        name: "Mars",
+        topic: "Lernen",
+        tag: "Mars  /  Lernen",
+        first: "Ihr mobiler",
+        second: "Sprachcoach",
+        copy: "Sie üben ein Vorstellungsgespräch in einer neuen Sprache. Die KI stellt Fragen, hört, wo Sie zögern, und plant daraus die Lektion für morgen.",
+        action: "Zum Jupiter"
+      },
+      {
+        name: "Jupiter",
+        topic: "Technik",
+        tag: "Jupiter  /  Technik",
+        first: "Die Fabrik",
+        second: "im Test",
+        copy: "Vor dem Maschinenkauf könnte eine Werkstatt ihr Produktionsziel beschreiben. Eine Simulation prüft Tausende Anordnungen und zeigt den nächsten Engpass.",
+        action: "Zum Saturn"
+      },
+      {
+        name: "Saturn",
+        topic: "Selbstständigkeit",
+        tag: "Saturn  /  Selbstständigkeit",
+        first: "Ein Team",
+        second: "für sich",
+        copy: "Ein Tischler könnte aus einer Sprachnotiz Materialliste, Angebot und Lieferplan erstellen. Einmal prüfen und zurück an die Werkbank.",
+        action: "Zum Uranus"
+      },
+      {
+        name: "Uranus",
+        topic: "Barrierefreiheit",
+        tag: "Uranus  /  Barrierefreiheit",
+        first: "Software,",
+        second: "die sich anpasst",
+        copy: "Eine App könnte sich nach Ihren Bedürfnissen richten. Größere Tasten, Sprachsteuerung oder leichtere Sprache auf Wunsch, ohne den Faden zu verlieren.",
+        action: "Zum Neptun"
+      },
+      {
+        name: "Neptun",
+        topic: "Unsere Ozeane",
+        tag: "Neptun  /  Unsere Ozeane",
+        first: "Dem Meer",
+        second: "zuhören",
+        copy: "Ein Team könnte jahrelange Unterwasseraufnahmen befragen. KI erkennt veränderte Wanderrouten und spielt die entscheidenden Stellen zur Prüfung vor.",
+        action: "Zum Pluto"
+      },
+      {
+        name: "Pluto",
+        topic: "Ihre Idee",
+        tag: "Pluto  /  Ihre Idee",
+        first: "Was würden",
+        second: "Sie bauen",
+        copy: "Sie stellen dem Familienarchiv eine Frage. Als Antwort hören Sie die Stimme Ihrer Großeltern in einer alten Aufnahme. Welche Idee wartet noch auf Sie?",
+        action: "Projekt starten"
+      }
+    ]
+  },
   meta: {
     title: 'Gemini SWE — KI-natives Studio für Software und Automatisierung',
     description:
