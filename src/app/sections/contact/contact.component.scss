@@ -3,32 +3,56 @@
 }
 
 .layout {
-  display:grid;
-  gap:1.75rem;
-  @media(min-width: 64rem){
-    grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
-    gap:3rem;
-    align-items:start;
+  display: grid;
+  gap: 1.75rem;
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 3rem;
+    align-items: start;
   }
 }
 .intro {
-  display:grid;
-  gap:1rem;
-  @media(min-width:64rem){position:sticky;top:2rem}
+  display: grid;
+  gap: 1rem;
+  @media (min-width: 64rem) {
+    position: sticky;
+    top: 2rem;
+  }
 }
-@media(max-width:63.99rem){
-  .layout{display:flex; flex-direction:column}
-  .intro{display:contents}
-  .next,.note{order:2}
-  .contact-title{font-size:clamp(1.75rem,5vw,2.4rem);padding-right:2rem}
+@media (max-width: 63.99rem) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .intro {
+    display: contents;
+  }
+  .next,
+  .note {
+    order: 2;
+  }
+  .contact-title {
+    font-size: clamp(1.75rem, 5vw, 2.4rem);
+    padding-right: 2rem;
+  }
 }
 .draft {
-  border-block:1px solid var(--line);
-  padding:.6rem 0;
-  font-size:.93rem;
-  summary{cursor:pointer;line-height:2.75rem}
-  p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 1rem;color:var(--ink-muted)}
-  span{margin-inline-start:1rem}
+  border-block: 1px solid var(--line);
+  padding: 0.6rem 0;
+  font-size: 0.93rem;
+  summary {
+    cursor: pointer;
+    line-height: 2.75rem;
+  }
+  p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0.5rem 0 1rem;
+    color: var(--ink-muted);
+  }
+  span {
+    margin-inline-start: 1rem;
+  }
 }
 .next {
   display: grid;
@@ -77,8 +101,14 @@
 /* Panel                              */
 /* ---------------------------------- */
 
-.panel {min-width:0;position:relative}
-.form {display:grid;gap:1.2rem;}
+.panel {
+  min-width: 0;
+  position: relative;
+}
+.form {
+  display: grid;
+  gap: 1.2rem;
+}
 /* ---------------------------------- */
 /* Progress                           */
 /* ---------------------------------- */
@@ -222,7 +252,7 @@
   align-items: center;
   gap: 0.6rem;
   min-height: 2.875rem;
-  padding: .45rem .9rem;
+  padding: 0.45rem 0.9rem;
   border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-control);
   font-size: var(--text-sm);
@@ -231,7 +261,9 @@
   color: var(--ink);
   cursor: pointer;
   user-select: none;
-  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out),
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
     transform var(--duration-fast) var(--ease-out);
 
   input {
@@ -260,7 +292,9 @@
   /* Selected: a flow outline — the visitor's choice is already value. */
   &.is-selected {
     border-color: transparent;
-    background: linear-gradient(var(--bg-raised), var(--bg-raised)) padding-box, var(--flow) border-box;
+    background:
+      linear-gradient(var(--bg-raised), var(--bg-raised)) padding-box,
+      var(--flow) border-box;
   }
 }
 
@@ -271,7 +305,9 @@
   height: 1.05rem;
   border: 1.5px solid var(--ink-faint);
   border-radius: 0.3rem;
-  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 
   &::after {
     content: '';
@@ -369,7 +405,9 @@ textarea {
   color: var(--ink);
   font-size: var(--text-base);
   line-height: 1.5;
-  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 
   &::placeholder {
     color: var(--ink-faint);
@@ -453,7 +491,7 @@ textarea {
   border-top: 1px solid var(--line);
 
   .btn {
-    min-width: min(7rem,100%);
+    min-width: min(7rem, 100%);
   }
 
   @media (max-width: 30rem) {
@@ -539,9 +577,49 @@ textarea {
   }
 }
 
-.progress-steps button {min-height:44px}
-.field,.field-grid,.step,.choice-group,.form,.chips {min-width:0}
-.field-grid {grid-template-columns:minmax(0,1fr)}
-@media(min-width:640px){.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.sent-copy,.step-title,.sent-title{overflow-wrap:anywhere}
-@media(max-width:520px){.actions .btn{padding-inline:.9rem}.field-meta{flex-wrap:wrap}}
+.progress-steps button {
+  min-height: 44px;
+}
+.field,
+.field-grid,
+.step,
+.choice-group,
+.form,
+.chips {
+  min-width: 0;
+}
+.field-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) {
+  .field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.sent-copy,
+.step-title,
+.sent-title {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .actions .btn {
+    padding-inline: 0.9rem;
+  }
+  .field-meta {
+    flex-wrap: wrap;
+  }
+}
+
+/* Reserve room for feedback on blur so a pointer press on Send cannot miss
+   its release target as a centered dialog changes height in WebKit. */
+.field:has(#pf-email) {
+  min-height: 8.75rem;
+}
+.field-meta {
+  min-height: 2.85rem;
+}
+@media (min-width: 64rem) {
+  .contact-title {
+    font-size: clamp(2.1rem, 2.8vw, 2.85rem);
+  }
+}

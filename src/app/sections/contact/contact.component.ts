@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, ElementRef, computed, inject, signal } from '@angular/core';
 import { AnalyticsService } from '../../core/analytics.service';
 import { ChoiceOption, MessageStarter, format } from '../../core/i18n';
 import { LanguageService } from '../../core/language.service';
@@ -30,6 +30,8 @@ const FIELD_TARGET: Record<FormField, string> = {
 })
 export class ContactComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private focusTimer = 0;
+  private readonly destroyRef = inject(DestroyRef);
   private readonly contact = inject(ContactService);
   private readonly analytics = inject(AnalyticsService);
   private readonly language = inject(LanguageService);
@@ -49,14 +51,16 @@ export class ContactComponent {
     const request = this.model.toRequest();
     const form = this.form();
     return [
-      request.services.map(value => labelFor(form.services, value)).join(', '),
+      request.services.map((value) => labelFor(form.services, value)).join(', '),
       request.budget && labelFor(form.budgets, request.budget),
       request.timeline && labelFor(form.timelines, request.timeline),
       request.message,
       request.name,
       request.company,
       request.email
-    ].filter(Boolean).join('\n');
+    ]
+      .filter(Boolean)
+      .join('\n');
   });
 
   async copyBrief(): Promise<void> {
@@ -75,7 +79,9 @@ export class ContactComponent {
     format(this.form().progress, { current: this.model.step() + 1, total: STEP_COUNT })
   );
 
-  readonly countText = computed(() => format(this.form().messageCount, { count: this.model.messageLength() }));
+  readonly countText = computed(() =>
+    format(this.form().messageCount, { count: this.model.messageLength() })
+  );
 
   readonly sentCopy = computed(() => {
     const request = this.submitted();
@@ -97,6 +103,10 @@ export class ContactComponent {
     }
     return lines;
   });
+
+  constructor() {
+    this.destroyRef.onDestroy(() => clearTimeout(this.focusTimer));
+  }
 
   /** Enter in a single-line field moves on; on the last step it sends. */
   onSubmit(): void {
@@ -143,7 +153,9 @@ export class ContactComponent {
   useStarter(starter: MessageStarter): void {
     const current = this.model.message().trim();
     const isStarter = this.form().starters.some((item) => item.text.trim() === current);
-    this.model.message.set(current.length === 0 || isStarter ? starter.text : `${current}\n\n${starter.text}`);
+    this.model.message.set(
+      current.length === 0 || isStarter ? starter.text : `${current}\n\n${starter.text}`
+    );
 
     const textarea = this.host.querySelector<HTMLTextAreaElement>('#pf-message');
     if (textarea) {
@@ -233,7 +245,8 @@ export class ContactComponent {
 
   // Only move the form's scroll container. The document drives the ascent.
   private focus(selector: string, reposition = true): void {
-    setTimeout(() => {
+    clearTimeout(this.focusTimer);
+    this.focusTimer = window.setTimeout(() => {
       const target = this.host.querySelector<HTMLElement>(selector);
       if (!target || this.host.closest('dialog:not([open])')) return;
       target.focus({ preventScroll: true });
