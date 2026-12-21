@@ -1,6 +1,6 @@
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="page layout">
-    <div class="intro" appReveal>
+    <div class="intro">
       <h2 class="section-title contact-title" id="contact-title">{{ t().contact.title }}</h2>
       <p class="section-copy">{{ t().contact.copy }}</p>
 
@@ -16,7 +16,7 @@
       <p class="note">{{ t().contact.note }}</p>
     </div>
 
-    <div class="panel" appReveal>
+    <div class="panel">
       @if (submitted()) {
       <div class="sent" data-ph-no-autocapture>
         <svg class="sent-mark" [class.is-confirmed]="status() === 'sent'" viewBox="0 0 52 52" aria-hidden="true">
@@ -51,7 +51,8 @@
       </div>
       } @else {
       <form
-        class="form"
+        class="form ph-no-capture"
+        (input)="copyState.set('idle')"
         novalidate
         data-ph-no-autocapture
         [style.--dir]="direction()"
@@ -178,7 +179,7 @@
             <label class="field-label" for="pf-message">{{ form().messageLabel }}</label>
             <textarea
               id="pf-message"
-              name="message"
+              name="message" required minlength="20"
               rows="6"
               [value]="model.message()"
               [placeholder]="form().messagePlaceholder"
@@ -217,7 +218,7 @@
               <label class="field-label" for="pf-name">{{ form().nameLabel }}</label>
               <input
                 id="pf-name"
-                name="name"
+                name="name" required
                 type="text"
                 autocomplete="name"
                 [value]="model.name()"
@@ -236,7 +237,7 @@
               <label class="field-label" for="pf-email">{{ form().emailLabel }}</label>
               <input
                 id="pf-email"
-                name="email"
+                name="email" required
                 type="email"
                 inputmode="email"
                 autocomplete="email"
@@ -269,6 +270,16 @@
             </div>
           </div>
 
+          <details class="draft" data-private>
+            <summary>{{ form().summaryLabel }}</summary>
+            @if (copyState() === 'manual') {
+              <textarea class="manual-copy" readonly [value]="brief()" [attr.aria-label]="form().summaryLabel"></textarea>
+            } @else {
+              <p>{{ brief() }}</p>
+            }
+            <button class="btn btn-ghost" type="button" (click)="copyBrief()">{{ t().ascent.copy }}</button>
+            <span role="status">{{ copyState() === 'copied' ? t().ascent.copied : copyState() === 'manual' ? t().ascent.manual : '' }}</span>
+          </details>
           <p class="privacy">{{ form().privacy }}</p>
         </div>
         }

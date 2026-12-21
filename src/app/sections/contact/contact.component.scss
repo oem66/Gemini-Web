@@ -2,35 +2,34 @@
   display: block;
 }
 
-.contact {
-  padding-bottom: clamp(5rem, 9vw, 8rem);
-}
-
 .layout {
-  display: grid;
-  gap: 3rem;
-
-  @media (min-width: 64rem) {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: clamp(3rem, 6vw, 6rem);
-    align-items: start;
+  display:grid;
+  gap:1.75rem;
+  @media(min-width: 64rem){
+    grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
+    gap:3rem;
+    align-items:start;
   }
 }
-
-/* ---------------------------------- */
-/* Intro                              */
-/* ---------------------------------- */
-
 .intro {
-  display: grid;
-  gap: 1.5rem;
-
-  @media (min-width: 64rem) {
-    position: sticky;
-    top: 7rem;
-  }
+  display:grid;
+  gap:1rem;
+  @media(min-width:64rem){position:sticky;top:2rem}
 }
-
+@media(max-width:63.99rem){
+  .layout{display:flex; flex-direction:column}
+  .intro{display:contents}
+  .next,.note{order:2}
+  .contact-title{font-size:clamp(1.75rem,5vw,2.4rem);padding-right:2rem}
+}
+.draft {
+  border-block:1px solid var(--line);
+  padding:.6rem 0;
+  font-size:.93rem;
+  summary{cursor:pointer;line-height:2.75rem}
+  p{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 1rem;color:var(--ink-muted)}
+  span{margin-inline-start:1rem}
+}
 .next {
   display: grid;
   gap: 1rem;
@@ -78,24 +77,8 @@
 /* Panel                              */
 /* ---------------------------------- */
 
-.panel {
-  position: relative;
-  padding: clamp(1.25rem, 3.5vw, 2.5rem);
-  border: 1px solid var(--line);
-  border-radius: calc(var(--radius-panel) + 0.25rem);
-  background: radial-gradient(90% 60% at 100% 0%, var(--flow-glow), transparent 70%), var(--bg-raised);
-  box-shadow: 0 3rem 8rem -4rem var(--flow-glow);
-
-  @media (min-width: 64rem) {
-    min-height: 40rem;
-  }
-}
-
-.form {
-  display: grid;
-  gap: 2rem;
-}
-
+.panel {min-width:0;position:relative}
+.form {display:grid;gap:1.2rem;}
 /* ---------------------------------- */
 /* Progress                           */
 /* ---------------------------------- */
@@ -239,7 +222,7 @@
   align-items: center;
   gap: 0.6rem;
   min-height: 2.875rem;
-  padding: 0 1.1rem;
+  padding: .45rem .9rem;
   border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-control);
   font-size: var(--text-sm);
@@ -314,7 +297,7 @@
 }
 
 .chips-compact .chip {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0 0.95rem;
   font-size: var(--text-xs);
 }
@@ -332,8 +315,7 @@
 
 .choice-row {
   display: grid;
-  gap: 1.5rem;
-  margin-top: 0.75rem;
+  gap: 1rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
 }
@@ -471,7 +453,7 @@ textarea {
   border-top: 1px solid var(--line);
 
   .btn {
-    min-width: 9rem;
+    min-width: min(7rem,100%);
   }
 
   @media (max-width: 30rem) {
@@ -556,3 +538,10 @@ textarea {
     animation: none;
   }
 }
+
+.progress-steps button {min-height:44px}
+.field,.field-grid,.step,.choice-group,.form,.chips {min-width:0}
+.field-grid {grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sent-copy,.step-title,.sent-title{overflow-wrap:anywhere}
+@media(max-width:520px){.actions .btn{padding-inline:.9rem}.field-meta{flex-wrap:wrap}}

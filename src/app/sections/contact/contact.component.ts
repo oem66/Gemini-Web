@@ -2,7 +2,6 @@ import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { AnalyticsService } from '../../core/analytics.service';
 import { ChoiceOption, MessageStarter, format } from '../../core/i18n';
 import { LanguageService } from '../../core/language.service';
-import { RevealDirective } from '../../core/reveal.directive';
 import { ContactError, ContactService } from './contact.service';
 import { FormField, ProjectFormModel, STEP_COUNT } from './project-form.model';
 
@@ -26,7 +25,6 @@ const FIELD_TARGET: Record<FormField, string> = {
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [RevealDirective],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })
@@ -45,6 +43,31 @@ export class ContactComponent {
   /** +1 moving forward, −1 going back: the next step slides in from that side. */
   readonly direction = signal<1 | -1>(1);
   readonly submitted = signal<RequestSummary | null>(null);
+
+  readonly copyState = signal<'idle' | 'copied' | 'manual'>('idle');
+  readonly brief = computed(() => {
+    const request = this.model.toRequest();
+    const form = this.form();
+    return [
+      request.services.map(value => labelFor(form.services, value)).join(', '),
+      request.budget && labelFor(form.budgets, request.budget),
+      request.timeline && labelFor(form.timelines, request.timeline),
+      request.message,
+      request.name,
+      request.company,
+      request.email
+    ].filter(Boolean).join('\n');
+  });
+
+  async copyBrief(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.brief());
+      this.copyState.set('copied');
+    } catch {
+      this.copyState.set('manual');
+      this.focus('.manual-copy');
+    }
+  }
 
   readonly errors = this.model.visibleErrors;
 
@@ -180,6 +203,7 @@ export class ContactComponent {
         language
       });
 
+      this.copyState.set('idle');
       this.model.reset();
       this.status.set('sent');
     } catch (error) {
@@ -207,16 +231,14 @@ export class ContactComponent {
     this.focus('.step-title');
   }
 
-  /* Focus moves after Angular has rendered the new step. The panel is brought
-     back into view first, so a shorter step never leaves the visitor below it. */
+  // Only move the form's scroll container. The document drives the ascent.
   private focus(selector: string, reposition = true): void {
     setTimeout(() => {
-      const panel = this.host.querySelector<HTMLElement>('.panel');
-      const top = panel?.getBoundingClientRect().top ?? 72;
-      if (reposition && top < 72) {
-        window.scrollBy({ top: top - 96, behavior: 'smooth' });
-      }
-      this.host.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
+      const target = this.host.querySelector<HTMLElement>(selector);
+      if (!target || this.host.closest('dialog:not([open])')) return;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: reposition ? 'center' : 'nearest', behavior: 'instant' });
+      if (target instanceof HTMLTextAreaElement && target.readOnly) target.select();
     });
   }
 }
