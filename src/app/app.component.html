@@ -71,12 +71,12 @@
       >
         {{ a().beyond }}
       </button>
-      <button (click)="open('studio')">{{ a().studio }}</button>
+      <button (click)="open('studio', $event)">{{ a().studio }}</button>
     </nav>
     <div class="right">
       <button
         class="language"
-        (click)="open('preferences')"
+        (click)="open('preferences', $event)"
         [attr.aria-label]="t().header.languageLabel + ' · ' + language.activeLanguage().name"
         [title]="t().footer.settingsLabel"
       >
@@ -104,11 +104,11 @@
         data-analytics-event="cta_clicked"
         data-analytics-location="header"
         data-analytics-target="contact"
-        (click)="open('contact')"
+        (click)="open('contact', $event)"
       >
         {{ t().header.cta }}
       </button>
-      <button id="menu" class="icon-button" [attr.aria-label]="t().header.menuOpen" (click)="open('route')">
+      <button id="menu" class="icon-button" [attr.aria-label]="t().header.menuOpen" (click)="open('route', $event)">
         <span></span><span></span>
       </button>
     </div>
@@ -123,7 +123,7 @@
     <button
       class="pill primary"
       id="next"
-      (click)="index() === last ? open('contact') : jump(index() + 1)"
+      (click)="index() === last ? open('contact', $event) : jump(index() + 1)"
       data-analytics-event="cta_clicked"
       data-analytics-location="journey"
       [attr.data-analytics-target]="index() === last ? 'contact' : index() + 1"
@@ -181,7 +181,7 @@
       <span class="mouse" aria-hidden="true"></span><span class="swipe">{{ a().swipe }}</span
       ><span>{{ index() > 0 && index() < 5 ? a().climb : a().explore }}</span>
     </button>
-    <button id="routeButton" (click)="open('route')">
+    <button id="routeButton" (click)="open('route', $event)">
       <svg class="icon" aria-hidden="true"><use href="#map" /></svg>{{ a().route }}
     </button>
   </footer>
@@ -194,7 +194,7 @@
   [class.wide]="studio() || panel() === 'route'"
   (cancel)="$event.preventDefault(); close()"
   (keydown)="trap($event)"
-  (click)="$event.target === modal && close()"
+  (click)="backdrop($event)"
 >
   <div class="panel">
     <button class="close icon-button" [attr.aria-label]="t().header.menuClose" (click)="close()">

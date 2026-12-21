@@ -108,7 +108,7 @@ export class AppComponent {
 
   private readonly followHash = () => {
     const id = location.hash.slice(1);
-    if (panels.includes(id)) this.open(id, false);
+    if (panels.includes(id)) this.open(id, undefined, false);
     else {
       this.close(false);
       if (id === 'top') this.jump(0);
@@ -116,11 +116,13 @@ export class AppComponent {
     }
   };
 
-  open(id: string, update = true) {
+  open(id: string, event?: Event, update = true) {
     if (!panels.includes(id)) return;
     const modal = this.modal().nativeElement;
     if (!modal.open) {
-      this.opener = document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
+      // Safari does not focus buttons clicked with a pointer.
+      const trigger = event?.currentTarget ?? document.activeElement;
+      this.opener = trigger instanceof HTMLElement ? trigger : undefined;
       this.journey?.pause(true);
     }
     if (update && location.hash !== '#' + id) {
@@ -136,6 +138,12 @@ export class AppComponent {
     if (!modal.open) modal.showModal();
     modal.scrollTop = 0;
     modal.querySelector<HTMLElement>('.close')?.focus({ preventScroll: true });
+  }
+
+  // Returning false from an Angular click binding would cancel the native
+  // behavior of every label, checkbox and summary inside the dialog.
+  backdrop(event: Event): void {
+    if (event.target === this.modal().nativeElement) this.close();
   }
 
   close(update = true) {
