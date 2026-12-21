@@ -37,9 +37,9 @@ Stable named events are also emitted for reporting and funnels:
 | Event | Meaning |
 | --- | --- |
 | `cta_clicked` | A call to action was selected (`location`, `target`) |
-| `navigation_clicked` | Header, mobile, or footer navigation was used |
-| `section_viewed` | A page section first reached the reading line |
-| `service_viewed` | A capability first became the active one in "What we build" (`service`) |
+| `navigation_clicked` | A header, route map or dialog destination was selected |
+| `section_viewed` | A section or world first became active, or a dialog page was first opened |
+| `service_viewed` | A capability was first expanded under Studio → Services (`service`) |
 | `faq_opened` | An FAQ answer was expanded (`index`) |
 | `contact_form_step_completed` | The visitor finished a step of the project form (`step`) |
 | `contact_form_validation_failed` | The visitor tried to continue with a missing or invalid field (`step`, `field`) |
@@ -49,7 +49,7 @@ Stable named events are also emitted for reporting and funnels:
 | `engaged_time_reached` | The page remained visible for 10, 30, 60, 120, or 300 seconds |
 | `language_changed` | The site's language was changed |
 | `theme_changed` | The visitor changed the theme preference |
-| `mobile_menu_opened` / `mobile_menu_closed` | Mobile navigation state changed |
+| `mobile_menu_opened` / `mobile_menu_closed` | The route map opened or closed, including on desktop |
 
 Useful first funnels are:
 

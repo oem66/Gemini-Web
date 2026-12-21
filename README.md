@@ -1,10 +1,10 @@
-# DigitalSolutions
+# Gemini — The Ascent
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.6.
+Gemini’s single-page site runs on Angular 17. Its thirteen chapters take a project from base camp to launch, then explore seven worlds. The examples in space are product ideas.
 
 ## Development server
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Install locked dependencies with `npm ci`, run `npm start` and open [the local site](http://localhost:4200/). Artwork, shaders and fonts ship with the app. No separate reference server is required.
 
 ## Code scaffolding
 
@@ -12,7 +12,9 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run `npm run build` to generate the static site under `dist/client` and the worker under `dist/server`. To inspect the built site, run `python3 -m http.server 4300 --bind 127.0.0.1 --directory dist/client` and open [the preview](http://127.0.0.1:4300/).
+
+The build uses the configured integrations. For automated checks, intercept the FormSubmit POST and analytics requests in the test browser. Use dummy data and simulate both failure and success without contacting the live inbox.
 
 ## Custom domain hosting
 
@@ -43,44 +45,36 @@ rebuild.
 
 ## Site structure
 
-The page is one argument, read top to bottom; each section is its own
-standalone component under `src/app/sections/`. There is deliberately no
-client, case-study or testimonial section until real, cleared evidence exists
-(see `PRODUCT.md`).
+`src/app/app.component` renders the journey and manages one native dialog. Visitors can scroll, use the route map or chapter controls, or press the arrow keys, Page Up, Page Down, Home and End. The map also links to a continuous reading view. Sound starts off. The scene stays dark in both themes, while the selected theme applies to dialogs.
 
-| Section | Purpose |
+| Location | Responsibility |
 | --- | --- |
-| `hero` | The promise, and the colour key. The canvas field (`resolve-field.ts`) turns friction into flow as you scroll |
-| `shift` | The specific friction that disappears, struck out as you scroll |
-| `services` | What gets built, with an example automation run beside it |
-| `approach` | The four-step delivery process |
-| `difference` | Why it is faster and cheaper than traditional delivery |
-| `faq` | Remaining objections |
-| `contact` | The three-step project form |
+| `src/app/ascent/geometry.ts` | Source-space camera frames, six anchors, Bézier trail and glow |
+| `src/app/ascent/journey.ts` | Native input, time-based motion, visibility and reduced motion outside Angular |
+| `src/app/ascent/orbits.ts` and `shaders.ts` | Stars, lit planets, rings, texture lifetime and stills on WebGL failure |
+| `src/app/ascent/soundscape.ts` | Opt-in ambience and chapter chimes |
+| `src/assets/ascent/` | Supplied ridge, planets, fallback stills, fonts, licenses and sharing artwork |
+| `src/app/sections/studio/` | Studio overview and existing `#services`, `#approach`, `#difference`, `#shift` and `#faq` links |
+| `src/app/sections/contact/` | Three-step `#contact` form, review, local copying, delivery and retry |
+| `src/app/core/i18n/` | English and five on-demand translations with structural tests |
 
-Design tokens live in `src/styles.scss`. Colour has one rule: coral (`--friction`)
-marks problems, the mint → violet gradient (`--flow`) marks value — results,
-metrics and outcomes — and nothing decorative uses either. Mona Sans is the only
-typeface; its width axis is used the same way (condensed for problems, wide for
-outcomes).
-
-Copy lives in `src/app/core/i18n/`, one file per language. English is bundled;
-the other languages are loaded on demand. `i18n.spec.ts` fails if a language is
-missing a string or drifts from the English structure.
+Keep new claims consistent with [the product brief](./PRODUCT.md). The site uses Inter and DM Mono with a navy backdrop and ember orange accents. Keep image crops and route positions tied to the same 1672 × 941 coordinate system when changing artwork.
 
 ## Website analytics
 
-PostHog analytics is integrated but remains dormant until a project token is
-configured. See [ANALYTICS.md](./ANALYTICS.md) for activation, privacy controls,
+PostHog reads its project token and host from `src/assets/analytics-config.js` after startup. See [ANALYTICS.md](./ANALYTICS.md) for activation, privacy controls,
 the complete event catalog, and suggested funnels.
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `npm test -- --watch=false --browsers=ChromeHeadless` for one pass through the Karma suite.
 
-## Running end-to-end tests
+## Browser checks before release
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+- Traverse all stops in both directions on desktop, portrait tablet, narrow phone and landscape. Rotate at the summit and in orbit. Interrupt a move and jump directly to Saturn.
+- Verify reduced motion, sound, keyboard focus, Escape, Back and restoration of the current chapter. Check the legacy links and the reading view.
+- Try a missing texture and WebGL context loss. Confirm the contact flow remains usable and inspect form validation, clipboard denial and a mocked delivery retry.
+- Profile the built app at the target display refresh rate. Check the initial network requests, summit transition and frame intervals during orbital motion.
 
 ## Further help
 
