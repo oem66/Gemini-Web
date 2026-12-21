@@ -1,59 +1,78 @@
-import { Component, DestroyRef, ElementRef, NgZone, afterNextRender, inject, signal } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  ElementRef,
+  NgZone,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+  viewChild
+} from '@angular/core';
 import { AnalyticsService } from './core/analytics.service';
 import { LanguageService } from './core/language.service';
-import { ThemeService } from './core/theme.service';
-import { SiteFooterComponent } from './layout/site-footer/site-footer.component';
-import { SiteHeaderComponent } from './layout/site-header/site-header.component';
-import { ApproachComponent } from './sections/approach/approach.component';
+import { ThemeService, THEME_ORDER } from './core/theme.service';
 import { ContactComponent } from './sections/contact/contact.component';
-import { DifferenceComponent } from './sections/difference/difference.component';
-import { FaqComponent } from './sections/faq/faq.component';
-import { HeroComponent } from './sections/hero/hero.component';
-import { ServicesComponent } from './sections/services/services.component';
-import { ShiftComponent } from './sections/shift/shift.component';
+import { StudioComponent, studioPages } from './sections/studio/studio.component';
+import { LanguageOptionsComponent } from './layout/language-options.component';
+import { earth, last, stops, worlds } from './ascent/geometry';
+import { createJourney } from './ascent/journey';
+import { Soundscape } from './ascent/soundscape';
 
-/**
- * The page reads as one argument, top to bottom:
- *
- *   hero        — the promise, and the colour key (friction → flow)
- *   shift       — the specific friction that disappears
- *   services    — what gets built to make that happen
- *   approach    — how, step by step
- *   difference  — why it is faster and cheaper
- *   faq         — the remaining objections
- *   contact     — the next step
- *
- * Client logos, case studies and testimonials come back only when there is
- * real, cleared evidence to show (PRODUCT.md → Evidence on Hand).
- */
+const panels: readonly string[] = [...studioPages, 'route', 'read', 'preferences', 'contact'];
+
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    SiteHeaderComponent,
-    HeroComponent,
-    ShiftComponent,
-    ServicesComponent,
-    ApproachComponent,
-    DifferenceComponent,
-    FaqComponent,
-    ContactComponent,
-    SiteFooterComponent
-  ],
+  imports: [LanguageOptionsComponent, ContactComponent, StudioComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrl: './app.component.scss',
+  host: { '[class.reduce]': 'reduced()', '[class.paused]': '!!panel()' }
 })
 export class AppComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly zone = inject(NgZone);
+  private readonly changes = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly analytics = inject(AnalyticsService);
-  private readonly language = inject(LanguageService);
-  private readonly theme = inject(ThemeService);
-
-  /** The section currently under the reading line, for the header's active link. */
-  readonly activeSection = signal('');
-
+  private readonly modal = viewChild.required<ElementRef<HTMLDialogElement>>('modal');
+  private journey?: ReturnType<typeof createJourney>;
+  private sound?: Soundscape;
+  private opener?: HTMLElement;
+  readonly language = inject(LanguageService);
+  readonly theme = inject(ThemeService);
+  readonly themes = THEME_ORDER;
+  readonly t = this.language.t;
+  readonly a = computed(() => this.t().ascent);
+  readonly index = signal(0);
+  readonly chapter = computed(() => this.a().chapters[this.index()]);
+  readonly headline = computed(() => [this.chapter().first, this.chapter().second].filter(Boolean).join('\n'));
+  readonly last = last;
+  readonly earth = earth;
+  readonly stops = stops;
+  readonly worlds = worlds;
+  readonly altitudes = computed(() =>
+    stops.map((s) => s.altitude.toLocaleString(this.language.locale()) + ' m')
+  );
+  readonly reduced = signal(false);
+  readonly audio = signal<'off' | 'on' | 'error'>('off');
+  readonly panel = signal('');
+  readonly studio = computed(() => studioPages.some((id) => this.panel() === id));
+  readonly dialogLabel = computed(() => {
+    switch (this.panel()) {
+      case 'route':
+        return this.a().route;
+      case 'read':
+        return this.a().read;
+      case 'preferences':
+        return this.t().footer.settingsLabel;
+      case 'contact':
+        return this.t().header.cta;
+      default:
+        return this.t().header.nav.find((i) => i.id === this.panel())?.label ?? this.a().about;
+    }
+  });
   constructor() {
     afterNextRender(() => {
       this.analytics.setContext({
@@ -62,52 +81,107 @@ export class AppComponent {
         resolved_theme: this.theme.theme()
       });
       this.analytics.startEngagementTracking();
-      this.observeSections();
-      this.trackScrollDepth();
+      this.zone.runOutsideAngular(() => {
+        this.journey = createJourney(this.host, {
+          chapter: (i) =>
+            this.zone.run(() => {
+              this.index.set(i);
+              this.sound?.chime(i);
+              this.analytics.trackSectionViewed(
+                i === 0 ? 'top' : i < earth ? 'approach' : worlds[i - earth].name
+              );
+            }),
+          depth: (scroll, total) => this.analytics.trackScrollPosition(scroll, total, 0),
+          motion: (value) => this.zone.run(() => this.reduced.set(value)),
+          visibility: () => this.sound?.visibility()
+        });
+      });
+      window.addEventListener('hashchange', this.followHash);
+      this.followHash();
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener('hashchange', this.followHash);
+        this.journey?.destroy();
+        this.sound?.destroy();
+      });
     });
   }
 
-  private observeSections(): void {
-    const sections = Array.from(this.host.querySelectorAll<HTMLElement>('section[id]'));
-    if (!('IntersectionObserver' in window)) {
-      return;
+  private readonly followHash = () => {
+    const id = location.hash.slice(1);
+    if (panels.includes(id)) this.open(id, false);
+    else {
+      this.close(false);
+      if (id === 'top') this.jump(0);
+      if (id === 'main') this.skip();
     }
+  };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            this.zone.run(() => this.activeSection.set(entry.target.id));
-            this.analytics.trackSectionViewed(entry.target.id);
-          }
-        }
-      },
-      // A thin band just above the middle of the screen is the reading line.
-      { rootMargin: '-42% 0px -56% 0px' }
-    );
-
-    this.zone.runOutsideAngular(() => sections.forEach((section) => observer.observe(section)));
-    this.destroyRef.onDestroy(() => observer.disconnect());
+  open(id: string, update = true) {
+    if (!panels.includes(id)) return;
+    const modal = this.modal().nativeElement;
+    if (!modal.open) {
+      this.opener = document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
+      this.journey?.pause(true);
+    }
+    if (update && location.hash !== '#' + id) {
+      if (modal.open) history.replaceState(history.state, '', '#' + id);
+      else history.pushState(null, '', '#' + id);
+    }
+    this.panel.set(id);
+    this.analytics.trackSectionViewed(id);
+    if (update)
+      this.analytics.capture('navigation_clicked', { location: modal.open ? 'menu' : 'header', target: id });
+    if (id === 'route') this.analytics.capture('mobile_menu_opened');
+    this.changes.detectChanges();
+    if (!modal.open) modal.showModal();
+    modal.scrollTop = 0;
+    modal.querySelector<HTMLElement>('.close')?.focus({ preventScroll: true });
   }
 
-  private trackScrollDepth(): void {
-    let queued = false;
-    const update = () => {
-      queued = false;
-      this.analytics.trackScrollPosition(
-        window.scrollY,
-        document.documentElement.scrollHeight,
-        window.innerHeight
-      );
-    };
-    const onScroll = () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(update);
-      }
-    };
+  close(update = true) {
+    const modal = this.modal().nativeElement;
+    if (!modal.open) return;
+    if (this.panel() === 'route') this.analytics.capture('mobile_menu_closed');
+    if (update && panels.includes(location.hash.slice(1)))
+      history.replaceState(null, '', location.pathname + location.search);
+    modal.close();
+    this.panel.set('');
+    this.opener?.focus({ preventScroll: true });
+    this.zone.runOutsideAngular(() => this.journey?.pause(false));
+  }
 
-    this.zone.runOutsideAngular(() => window.addEventListener('scroll', onScroll, { passive: true }));
-    this.destroyRef.onDestroy(() => window.removeEventListener('scroll', onScroll));
+  trap(event: KeyboardEvent) {
+    if (event.key !== 'Tab') return;
+    const modal = this.modal().nativeElement;
+    const focusable = Array.from(
+      modal.querySelectorAll<HTMLElement>('button:enabled,a[href],input:enabled,textarea,summary')
+    ).filter((el) => el.tabIndex >= 0 && el.getClientRects().length);
+    const first = focusable[0],
+      last = focusable[focusable.length - 1];
+    if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
+
+  jump(i: number) {
+    this.close();
+    this.zone.runOutsideAngular(() => this.journey?.jump(i));
+  }
+  skip() {
+    this.host.querySelector('main')?.focus({ preventScroll: true });
+  }
+  motion(value: boolean) {
+    this.zone.runOutsideAngular(() => this.journey?.motion(value));
+  }
+  async toggleAudio() {
+    try {
+      this.sound ??= new Soundscape();
+      const on = this.audio() !== 'on';
+      await this.sound.set(on, this.index());
+      this.audio.set(on ? 'on' : 'off');
+    } catch {
+      this.audio.set('error');
+    }
   }
 }

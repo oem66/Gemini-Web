@@ -20,7 +20,7 @@
   <link rel="canonical" href="https://geminiswe.com/">
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=gemini-swe" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/gemini-icon-32.png?v=gemini-swe">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/gemini-icon.svg?v=gemini-swe">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/ascent/gemini.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=gemini-swe">
 
   <!-- Deployment-specific settings, loaded before Angular boots. Neither file
@@ -59,13 +59,9 @@
     })();
   </script>
 
-  <!-- Mona Sans is the only typeface: one variable file with weight and width
-       axes. Width is used expressively — condensed for problems, expanded for
-       outcomes — so a single download carries the whole hierarchy. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+  <link rel="preload" as="font" type="font/woff" href="assets/ascent/Inter_700Bold.woff" crossorigin>
+  <link rel="preload" as="image" href="assets/ascent/ridge.webp" media="(max-width:800px)">
+  <link rel="preload" as="image" href="assets/ascent/ridge-4k.webp" media="(min-width:801px)">
 </head>
 <body>
   <app-root></app-root>

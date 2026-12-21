@@ -23,6 +23,7 @@ export const sv: SiteContent = {
     copy: "Kopiera förfrågan",
     copied: "Förfrågan kopierad.",
     manual: "Markera texten nedan för att kopiera den.",
+    restart: 'Till baslägret',
     skip: "Till innehållet",
     chapters: [
       {

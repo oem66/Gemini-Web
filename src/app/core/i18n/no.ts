@@ -23,6 +23,7 @@ export const no: SiteContent = {
     copy: "Kopier forespørsel",
     copied: "Forespørselen er kopiert.",
     manual: "Marker teksten nedenfor for å kopiere.",
+    restart: 'Til baseleiren',
     skip: "Gå til innhold",
     chapters: [
       {

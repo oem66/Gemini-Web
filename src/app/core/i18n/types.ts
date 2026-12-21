@@ -105,6 +105,7 @@ export interface SiteContent {
     copy: string;
     copied: string;
     manual: string;
+    restart: string;
     skip: string;
     chapters: Chapter[];
   };

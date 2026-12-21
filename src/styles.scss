@@ -1,489 +1,229 @@
-/* ==========================================================================
-   Gemini — design tokens
-
-   Friction → flow. The page is built on one idea: problems dissolve into
-   outcomes. Colour carries that idea and nothing else:
-
-   - Friction (coral) marks problems — manual work, waiting, waste.
-   - Flow (a mint → blue → violet gradient) marks value — results, metrics,
-     outcomes. If something is in the flow colour, it is something a client
-     gets. Nothing decorative is allowed to use it.
-
-   Type carries it too. Mona Sans has a width axis: problems are set condensed,
-   outcomes are set wide, so the transformation is visible in the letters.
-   ========================================================================== */
+@font-face {
+  font-family: Inter;
+  src: url(/assets/ascent/Inter_400Regular.woff) format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/assets/ascent/Inter_700Bold.woff) format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: DMMono;
+  src: url(/assets/ascent/DMMono_400Regular.woff) format('woff');
+  font-display: swap;
+}
 
 :root {
   color-scheme: dark;
-
-  /* ---------------------------------------------------------------- */
-  /* Type                                                             */
-  /* ---------------------------------------------------------------- */
-
-  --font: 'Mona Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
-    Arial, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-
+  --orange: #ff6939;
+  --accent: #ff976c;
+  --bg: #091424;
+  --bg-raised: #101f33;
+  --line: #ffffff29;
+  --line-strong: #ffffff59;
+  --ink: #fff;
+  --ink-muted: #d5ddea;
+  --ink-faint: #afbed3;
+  --flow-1: #ff9c61;
+  --flow-2: #ff9368;
+  --flow-3: var(--orange);
+  --flow: linear-gradient(120deg, var(--flow-1), var(--flow-3));
+  --flow-glow: #ff693924;
+  --on-flow: #140e0b;
+  --friction: #ff909a;
+  --friction-soft: #ff71831f;
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
-  --text-xl: clamp(1.3125rem, 1.15rem + 0.75vw, 1.75rem);
-  --text-2xl: clamp(1.625rem, 1.3rem + 1.5vw, 2.5rem);
-  --text-3xl: clamp(2.125rem, 1.45rem + 3.1vw, 4rem);
-  --text-display: clamp(2.5rem, 0.95rem + 7vw, 7.75rem);
-
-  /* The width axis, named by what it means on this page. */
-  --width-friction: 75%;
-  --width-body: 100%;
-  --width-heading: 112%;
-  --width-flow: 125%;
-
-  --leading-display: 0.94;
-  --leading-heading: 1.04;
-  --leading-body: 1.6;
-
-  /* ---------------------------------------------------------------- */
-  /* Colour — dark is the native scheme                               */
-  /* ---------------------------------------------------------------- */
-
-  --bg: #0a0d2c;
-  --bg-raised: #11153f;
-  --bg-sunken: #070922;
-  --line: rgba(150, 160, 255, 0.16);
-  --line-strong: rgba(170, 180, 255, 0.32);
-
-  --ink: #eceeff;
-  --ink-muted: #a6acd9;
-  /* Faint still passes AA (4.5:1) for small text on --bg and --bg-raised. */
-  --ink-faint: #8189bb;
-
-  --brand-ink: #f4f5f9;
-  --brand-metal: #a4a8b0;
-  --brand-red: #e0000b;
-
-  --friction: #ff7183;
-  --friction-soft: rgba(255, 113, 131, 0.14);
-
-  --flow-1: #5df2cf;
-  --flow-2: #72a6ff;
-  --flow-3: #b691ff;
-  --on-flow: #0a0d2c;
-  --flow-glow: rgba(114, 166, 255, 0.28);
-
-  --glass: rgba(17, 21, 63, 0.72);
-  --scrim: rgba(4, 6, 24, 0.7);
-
-  --flow: linear-gradient(100deg, var(--flow-1) 0%, var(--flow-2) 52%, var(--flow-3) 100%);
-
-  /* ---------------------------------------------------------------- */
-  /* Space + shape                                                    */
-  /* ---------------------------------------------------------------- */
-
-  --page-max: 82rem;
-  --page-pad: clamp(1rem, 4.2vw, 3.5rem);
-  --space-section: clamp(5rem, 10vw, 10rem);
-
-  /* Radius follows hierarchy: controls are round, panels are soft, the page is square. */
+  --text-base: 1rem;
+  --text-lg: 1.075rem;
+  --text-2xl: clamp(1.5rem, 2.8vw, 2.125rem);
+  --text-3xl: clamp(2rem, 3.35vw, 3.2rem);
+  --width-heading: 100%;
+  --width-flow: 100%;
   --radius-control: 999px;
-  --radius-field: 0.875rem;
-  --radius-panel: 1.5rem;
-
-  /* ---------------------------------------------------------------- */
-  /* Motion                                                           */
-  /* ---------------------------------------------------------------- */
-
+  --radius-field: 12px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --duration-fast: 160ms;
-  --duration-base: 360ms;
-  --duration-slow: 900ms;
+  --duration-base: 320ms;
+  --duration-slow: 600ms;
 }
-
-@mixin light-scheme {
-  color-scheme: light;
-
-  --bg: #f3f4fb;
-  --bg-raised: #ffffff;
-  --bg-sunken: #e8eaf6;
-  --line: rgba(18, 24, 80, 0.12);
-  --line-strong: rgba(18, 24, 80, 0.26);
-
-  --ink: #0b0f33;
-  --ink-muted: #4b5182;
-  --ink-faint: #5f6496;
-
-  --brand-ink: #191919;
-  --brand-metal: #74787e;
-
-  --friction: #cf2f4b;
-  --friction-soft: rgba(207, 47, 75, 0.1);
-
-  /* Deeper stops so flow text keeps its contrast on a light page. */
-  --flow-1: #04806a;
-  --flow-2: #2d5be6;
-  --flow-3: #7a3ce0;
-  --on-flow: #ffffff;
-  --flow-glow: rgba(45, 91, 230, 0.18);
-
-  --glass: rgba(255, 255, 255, 0.78);
-  --scrim: rgba(11, 15, 51, 0.35);
-}
-
 :root[data-theme='light'] {
-  @include light-scheme;
+  --accent: #a93412;
+  --ink: #0c1729;
+  --ink-muted: #344861;
+  --ink-faint: #4a5b74;
+  --bg: #f7f8fc;
+  --bg-raised: #fff;
+  --line: #12275030;
+  --line-strong: #12275060;
+  --flow-2: #a93412;
+  --friction: #a61636;
 }
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    @include light-scheme;
-  }
-}
-
-/* Changing scheme is a change of light, not of design, so colours cross-fade.
-   The class is only present for the length of the fade. */
-:root.theme-fade,
-:root.theme-fade *,
-:root.theme-fade *::before,
-:root.theme-fade *::after {
-  transition: background-color var(--duration-base) var(--ease-out),
-    border-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out),
-    fill var(--duration-base) var(--ease-out) !important;
-}
-
-/* ==========================================================================
-   Base
-   ========================================================================== */
-
 *,
-*::before,
-*::after {
+*:before,
+*:after {
   box-sizing: border-box;
 }
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+[hidden] {
+  display: none !important;
 }
-
 html,
 body {
   margin: 0;
-  min-height: 100%;
-  background: var(--bg);
-}
-
-body {
-  font-family: var(--font);
-  font-size: var(--text-base);
-  font-weight: 400;
-  font-stretch: var(--width-body);
-  line-height: var(--leading-body);
-  color: var(--ink);
-  font-synthesis: none;
-  font-optical-sizing: auto;
+  background: #081223;
+  font-family: Inter, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
 }
-
-body.nav-open {
+html:has(app-root #view) {
+  scrollbar-width: none;
+  overscroll-behavior: none;
+}
+html:has(app-root #view)::-webkit-scrollbar {
+  display: none;
+}
+html:has(app-root dialog[open]) {
   overflow: hidden;
 }
-
-::selection {
-  background: var(--flow-2);
-  color: var(--on-flow);
+app-root #planetStage > canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
 }
-
+app-root #planetStage > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1536px;
+  height: 1536px;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+::selection {
+  background: var(--orange);
+  color: #140e0b;
+}
+a,
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  text-decoration: none;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  letter-spacing: -0.02em;
+}
+button,
+a,
+summary,
+label {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 2px solid var(--flow-2);
+  outline-offset: 4px;
+}
 h1,
 h2,
 h3,
-h4,
 p,
-figure,
-blockquote,
-dl,
-dd {
-  margin: 0;
-}
-
 ul,
 ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  padding: 0;
-  background: none;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-}
-
-img,
-svg,
-canvas {
-  display: block;
-  max-width: 100%;
-}
-
-a,
-button,
-input,
-textarea,
-select {
-  font: inherit;
-  letter-spacing: inherit;
-}
-
-a,
-button,
-select,
-label,
-input,
-textarea {
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-:focus-visible {
-  outline: 2px solid var(--flow-2);
-  outline-offset: 3px;
-}
-
-/* ==========================================================================
-   Shared primitives — used by more than one section
-   ========================================================================== */
-
-.page {
-  width: 100%;
-  max-width: var(--page-max);
-  margin-inline: auto;
-  padding-inline: var(--page-pad);
-}
-
-.language-flag {
-  flex: none;
-  width: 1.5rem;
-  height: 1rem;
-  object-fit: cover;
-  border-radius: 0.15rem;
-  box-shadow: 0 0 0 1px var(--line-strong);
-}
-
-.section {
-  position: relative;
-  padding-block: var(--space-section);
-}
-
-.section-head {
-  display: grid;
-  gap: 1.25rem;
-  max-width: 46rem;
-  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
-}
-
-.section-title {
-  font-size: var(--text-3xl);
-  font-weight: 760;
-  font-stretch: var(--width-heading);
-  line-height: var(--leading-heading);
-  letter-spacing: -0.032em;
-  text-wrap: balance;
-}
-
-.section-copy {
-  max-width: 38rem;
-  font-size: var(--text-lg);
-  line-height: 1.55;
-  color: var(--ink-muted);
-  text-wrap: pretty;
-}
-
-/* Value text: anything a client gets. */
-.flow-text {
-  background: var(--flow);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-
 .tnum {
   font-variant-numeric: tabular-nums;
 }
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+.section-title {
+  font-size: var(--text-3xl);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
 }
-
-/* ---------------------------------- */
-/* Buttons                            */
-/* ---------------------------------- */
-
+.section-copy {
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+.section-head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
 .btn {
-  position: relative;
   display: inline-flex;
-  align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-height: 3.25rem;
-  padding: 0 1.6rem;
-  border-radius: var(--radius-control);
-  border: 1px solid transparent;
-  font-size: var(--text-sm);
-  font-weight: 620;
-  font-stretch: 108%;
-  letter-spacing: -0.005em;
-  white-space: nowrap;
-  isolation: isolate;
-  transition: transform var(--duration-fast) var(--ease-out), color var(--duration-base) var(--ease-out),
-    background-color var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out);
-
-  &:active {
-    transform: scale(0.97);
-    transition-duration: 80ms;
-  }
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.55;
-  }
+  align-items: center;
+  min-height: 48px;
+  border-radius: 999px;
+  line-height: 1.25;
+  padding: 0.5rem 1.42rem;
+  text-align: center;
+  font-size: 0.93rem;
+  font-weight: 700;
+  transition:
+    transform 0.22s,
+    background-color 0.22s;
 }
-
-/* The primary action becomes flow on hover: pressing it is the first step
-   from friction to outcome. */
+.btn:hover {
+  transform: translateY(-2px);
+}
 .btn-primary {
-  background: var(--ink);
-  color: var(--bg);
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: var(--flow);
-    opacity: 0;
-    transition: opacity var(--duration-base) var(--ease-out);
-  }
-
-  @media (hover: hover) {
-    &:hover:not(:disabled) {
-      color: var(--on-flow);
-      box-shadow: 0 0.75rem 2.5rem -0.75rem var(--flow-glow);
-
-      &::before {
-        opacity: 1;
-      }
-    }
-  }
+  background: var(--orange);
+  color: var(--on-flow);
 }
-
+.btn-primary:hover {
+  background: #ff996f;
+}
 .btn-ghost {
-  border-color: var(--line-strong);
-  color: var(--ink);
-
-  @media (hover: hover) {
-    &:hover:not(:disabled) {
-      background: var(--bg-raised);
-      border-color: var(--ink-faint);
-    }
-  }
+  border: 1px solid var(--line-strong);
 }
-
-.btn-sm {
-  min-height: 2.5rem;
-  padding: 0 1.1rem;
-  font-size: var(--text-xs);
+.btn-ghost:hover {
+  border-color: var(--ink);
 }
-
-/* ---------------------------------- */
-/* Scroll reveal                      */
-/* ---------------------------------- */
-
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 1.25rem, 0);
-  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out);
-  transition-delay: var(--reveal-delay, 0ms);
-
-  &.is-in {
-    opacity: 1;
-    transform: none;
-  }
+.language-flag {
+  display: block;
+  width: 1.35rem;
+  height: 0.9rem;
+  object-fit: cover;
+  border-radius: 0.12rem;
+  box-shadow: 0 0 0 1px var(--line-strong);
 }
-
-/* ==========================================================================
-   Accessibility preferences
-   ========================================================================== */
-
+app-root.reduce *,
+app-root.reduce *:before,
+app-root.reduce *:after {
+  animation: none !important;
+  transition: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --duration-fast: 1ms;
-    --duration-base: 1ms;
-    --duration-slow: 1ms;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-
   *,
-  *::before,
-  *::after {
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
   }
 }
-
 @media (prefers-contrast: more) {
   :root {
     --ink-muted: var(--ink);
     --ink-faint: var(--ink);
-    --line: var(--line-strong);
+    --line-strong: var(--ink);
   }
-
-  :focus-visible {
-    outline-width: 3px;
-  }
-}
-
-::-webkit-scrollbar {
-  width: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--line-strong);
-  border: 4px solid var(--bg);
-  border-radius: 999px;
 }

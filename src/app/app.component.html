@@ -1,13 +1,285 @@
-<app-site-header [activeSection]="activeSection()" />
-
-<main id="main">
-  <app-hero />
-  <app-shift />
-  <app-services />
-  <app-approach />
-  <app-difference />
-  <app-faq />
-  <app-contact />
-</main>
-
-<app-site-footer />
+<svg aria-hidden="true" width="0" height="0" style="position: absolute">
+  <defs>
+    <symbol id="brand" viewBox="0 0 49 36">
+      <path
+        fill="currentColor"
+        d="M0 34 19.1 1h9.5L9.5 34H0Zm15.1 0L31.8 5.2 48.5 34H39L31.8 21.5 24.6 34Z"
+      />
+    </symbol>
+    <symbol id="mountains" viewBox="0 0 24 24">
+      <path d="m2 19 7.5-13 4.3 7.4M10.4 19 16 9l6 10H2m5.1-8.7L9.6 12l2.1-1.8" />
+    </symbol>
+    <symbol id="map" viewBox="0 0 24 24">
+      <path d="m2 5 6.7-2 6.6 2L22 3v16l-6.7 2-6.6-2L2 21zm6.7-2v16m6.6 2V5" />
+    </symbol>
+    <symbol id="world" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.1" />
+      <path
+        d="M4.4 10.2c-2 1.9-3.1 3.7-2.5 4.9.9 2.1 6.2 1.8 11.6-.6 5.6-2.4 9.4-6 8.5-8-.6-1.3-2.7-1.6-5.6-1.1"
+      />
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" /></symbol>
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="2" y="4.5" width="20" height="15" rx="3" />
+      <path d="m3.5 6 8.5 7 8.5-7" />
+    </symbol>
+  </defs>
+</svg>
+<div id="view" [attr.data-chapter]="index()">
+  <div id="cosmos" aria-hidden="true">
+    <div id="nebula"></div>
+    <canvas id="stars"></canvas>
+    <div id="planetStage"></div>
+  </div>
+  <div id="land" aria-hidden="true">
+    <div id="camera">
+      <picture
+        ><source media="(max-width:800px)" srcset="assets/ascent/ridge.webp" />
+        <img src="assets/ascent/ridge-4k.webp" width="1672" height="941" fetchpriority="high" alt=""
+      /></picture>
+      <canvas id="path"></canvas>
+      <div id="lights">
+        @for (n of [0, 1, 2, 3, 4]; track n) {
+          <i class="spark"></i>
+        }
+      </div>
+    </div>
+    <div id="atmosphere"></div>
+  </div>
+  <div id="shading" aria-hidden="true"></div>
+  <button class="skip" (click)="skip()">{{ a().skip }}</button>
+  <header id="top">
+    <button class="logo" [attr.aria-label]="'Gemini · ' + a().chapters[0].name" (click)="jump(0)">
+      <svg aria-hidden="true"><use href="#brand" /></svg>gemini
+    </button>
+    <nav [attr.aria-label]="t().footer.exploreLabel">
+      <button
+        (click)="jump(1)"
+        data-analytics-event="navigation_clicked"
+        data-analytics-location="header"
+        data-analytics-target="approach"
+        [attr.aria-current]="index() > 0 && index() < earth ? 'step' : null"
+      >
+        {{ a().process }}
+      </button>
+      <button
+        (click)="jump(earth)"
+        data-analytics-event="navigation_clicked"
+        data-analytics-location="header"
+        data-analytics-target="earth"
+        [attr.aria-current]="index() >= earth ? 'step' : null"
+      >
+        {{ a().beyond }}
+      </button>
+      <button (click)="open('studio')">{{ a().studio }}</button>
+    </nav>
+    <div class="right">
+      <button
+        class="language"
+        (click)="open('preferences')"
+        [attr.aria-label]="t().header.languageLabel + ' · ' + language.activeLanguage().name"
+        [title]="t().footer.settingsLabel"
+      >
+        <img
+          class="language-flag"
+          [src]="'assets/flags/' + language.activeLanguage().flag + '.svg'"
+          alt=""
+          width="24"
+          height="16"
+        />
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.4"
+          aria-hidden="true"
+        >
+          <path d="m3 4.5 3 3 3-3" />
+        </svg>
+      </button>
+      <button
+        class="pill project"
+        data-analytics-event="cta_clicked"
+        data-analytics-location="header"
+        data-analytics-target="contact"
+        (click)="open('contact')"
+      >
+        {{ t().header.cta }}
+      </button>
+      <button id="menu" class="icon-button" [attr.aria-label]="t().header.menuOpen" (click)="open('route')">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="chapter" aria-live="polite" aria-atomic="true">
+      <div class="eyebrow" id="kicker">{{ chapter().tag }}</div>
+      <h1 id="headline">{{ headline() }}<span class="period">{{ index() === last ? '?' : '.' }}</span></h1>
+      <p id="intro">{{ chapter().copy }}</p>
+      <div id="outcome" [hidden]="!chapter().out">{{ chapter().out }}</div>
+    </section>
+    <button
+      class="pill primary"
+      id="next"
+      (click)="index() === last ? open('contact') : jump(index() + 1)"
+      data-analytics-event="cta_clicked"
+      data-analytics-location="journey"
+      [attr.data-analytics-target]="index() === last ? 'contact' : index() + 1"
+    >
+      <svg class="icon" aria-hidden="true">
+        <use [attr.href]="index() === last ? '#mail' : index() < 5 ? '#mountains' : '#world'" />
+      </svg>
+      <span>{{ chapter().action }}</span>
+    </button>
+    <button class="text-link" id="restart" [hidden]="index() !== last" (click)="jump(0)">
+      {{ a().restart }}
+    </button>
+  </main>
+  <div
+    id="beacons"
+    role="navigation"
+    [attr.aria-label]="a().process"
+    [hidden]="index() >= earth"
+    [inert]="index() >= earth"
+  >
+    @for (stop of stops; track i; let i = $index) {
+      <button
+        class="stop"
+        [attr.data-index]="i"
+        [class.active]="i === index()"
+        [attr.aria-current]="i === index() ? 'step' : null"
+        (click)="jump(i)"
+      >
+        <span class="dot"></span
+        ><span class="marker"
+          ><b>{{ a().chapters[i].name }}</b
+          ><small>{{ altitudes()[i] }}</small></span
+        >
+      </button>
+    }
+  </div>
+  <div id="orbit-nav" role="navigation" [attr.aria-label]="a().beyond" [hidden]="index() < earth">
+    @for (world of worlds; track world.name; let i = $index) {
+      <button
+        [style.--world]="world.color"
+        [attr.aria-label]="a().chapters[i + earth].name"
+        [attr.aria-current]="index() === i + earth ? 'step' : null"
+        (click)="jump(i + earth)"
+      >
+        <span>{{ a().chapters[i + earth].name }}</span>
+      </button>
+    }
+  </div>
+  <footer>
+    <button id="audio" [attr.aria-pressed]="audio() === 'on'" (click)="toggleAudio()">
+      <span id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span>{{ audio() === 'off' ? a().soundOff : audio() === 'on' ? a().soundOn : a().noSound }}</span>
+    </button>
+    <button id="scrollCue" [hidden]="index() === last" (click)="jump(index() + 1)">
+      <span class="mouse" aria-hidden="true"></span><span class="swipe">{{ a().swipe }}</span
+      ><span>{{ index() > 0 && index() < 5 ? a().climb : a().explore }}</span>
+    </button>
+    <button id="routeButton" (click)="open('route')">
+      <svg class="icon" aria-hidden="true"><use href="#map" /></svg>{{ a().route }}
+    </button>
+  </footer>
+</div>
+<div id="scroll" aria-hidden="true"></div>
+<dialog
+  #modal
+  [attr.data-page]="panel()"
+  [attr.aria-label]="dialogLabel()"
+  [class.wide]="studio() || panel() === 'route'"
+  (cancel)="$event.preventDefault(); close()"
+  (keydown)="trap($event)"
+  (click)="$event.target === modal && close()"
+>
+  <div class="panel">
+    <button class="close icon-button" [attr.aria-label]="t().header.menuClose" (click)="close()">
+      <svg class="icon" aria-hidden="true"><use href="#close" /></svg>
+    </button>
+    <section id="route" [hidden]="panel() !== 'route'">
+      <h2>{{ a().route }}<span class="period">.</span></h2>
+      <div class="quick">
+        <button (click)="open('studio')">{{ a().studio }}</button>
+        @for (link of t().header.nav; track link.id) {
+          <a [href]="'#' + link.id" (click)="$event.preventDefault(); open(link.id)">{{ link.label }}</a>
+        }
+        <button class="flag" (click)="open('preferences')">
+          <img
+            class="language-flag"
+            [src]="'assets/flags/' + language.activeLanguage().flag + '.svg'"
+            alt=""
+          />{{ t().header.languageLabel }}
+        </button>
+      </div>
+      <div id="routes">
+        @for (group of [0, 1]; track group) {
+          <section>
+            <h3 class="eyebrow">{{ group === 0 ? a().process : a().beyond }}</h3>
+            <div>
+              @for (c of a().chapters; track i; let i = $index) {
+                @if (i < earth === (group === 0)) {
+                  <button (click)="jump(i)" [attr.aria-current]="i === index() ? 'step' : null">
+                    <span>{{ c.name }}</span><small>{{ c.topic || altitudes()[i] }}</small>
+                  </button>
+                }
+              }
+            </div>
+          </section>
+        }
+      </div>
+      <div class="panel-foot">
+        <button class="text-link" (click)="open('read')">{{ a().read }}</button>
+        <label class="switch"
+          ><input
+            type="checkbox"
+            #toggle
+            [checked]="reduced()"
+            (change)="motion(toggle.checked)"
+          /><span></span>{{ a().motion }}</label
+        >
+      </div>
+    </section>
+    <section id="read" [hidden]="panel() !== 'read'">
+      <button class="text-link" (click)="open('route')">← {{ a().route }}</button>
+      <h2>{{ a().read }}<span class="period">.</span></h2>
+      @for (c of a().chapters; track i; let i = $index) {
+        <article>
+          <button class="eyebrow" (click)="jump(i)">{{ c.name }} ↗</button>
+          <h3>{{ c.first }} {{ c.second }}{{ i === last ? '?' : '.' }}</h3>
+          <p>{{ c.copy }}</p>
+          @if (c.out) {
+            <p>{{ c.out }}</p>
+          }
+        </article>
+      }
+      <button class="btn btn-primary" (click)="open('contact')">{{ t().header.cta }}</button>
+    </section>
+    <section id="preferences" [hidden]="panel() !== 'preferences'">
+      <h2>{{ t().footer.settingsLabel }}<span class="period">.</span></h2>
+      <h3>{{ t().header.languageLabel }}</h3>
+      <app-language-options />
+      <h3>{{ t().header.theme.label }}</h3>
+      <div class="choices">
+        @for (key of themes; track key) {
+          <button
+            class="btn btn-ghost"
+            [attr.aria-pressed]="theme.preference() === key"
+            (click)="theme.set(key)"
+          >
+            {{ t().header.theme[key] }}
+          </button>
+        }
+      </div>
+      <label class="switch"
+        ><input type="checkbox" #pref [checked]="reduced()" (change)="motion(pref.checked)" /><span></span
+        >{{ a().motion }}</label
+      >
+    </section>
+    <app-studio [hidden]="!studio()" [page]="panel()" (navigate)="open($event)" (process)="jump(1)" />
+    <app-contact [hidden]="panel() !== 'contact'" />
+  </div>
+</dialog>

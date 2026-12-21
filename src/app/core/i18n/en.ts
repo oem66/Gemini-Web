@@ -23,6 +23,7 @@ export const en: SiteContent = {
     copy: "Copy brief",
     copied: "Brief copied.",
     manual: "Select the text below to copy your brief.",
+    restart: 'Back to base camp',
     skip: "Skip to content",
     chapters: [
       {

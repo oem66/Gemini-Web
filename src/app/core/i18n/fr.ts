@@ -23,6 +23,7 @@ export const fr: SiteContent = {
     copy: "Copier la demande",
     copied: "Demande copiée.",
     manual: "Sélectionnez le texte ci-dessous pour le copier.",
+    restart: 'Camp de base',
     skip: "Aller au contenu",
     chapters: [
       {
