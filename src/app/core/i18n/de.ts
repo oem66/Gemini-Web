@@ -29,7 +29,7 @@ export const de: SiteContent = {
       {
         name: "Basislager",
         tag: "Softwarestudio mit KI im Kern",
-        first: "Das Unmögliche",
+        first: "Unmögliches",
         second: "bauen",
         copy: "Wir machen aus ehrgeizigen Ideen funktionierende Software. Mit KI senken wir Entwicklungszeit und Kosten.",
         action: "Aufstieg beginnen"
@@ -47,7 +47,7 @@ export const de: SiteContent = {
         name: "Prototyp",
         tag: "Prototyp",
         first: "Erst testen,",
-        second: "dann investieren",
+        second: "dann bauen",
         copy: "Aus einer Skizze entstehen mit KI mehrere Abläufe. Sehen Sie zu, wie jemand die zentrale Aufgabe löst, und entscheiden Sie, was wir umsetzen.",
         out: "Sie erhalten einen getesteten, klickbaren Prototyp.",
         action: "Zur Entwicklung"
@@ -118,8 +118,8 @@ export const de: SiteContent = {
         name: "Uranus",
         topic: "Barrierefreiheit",
         tag: "Uranus  /  Barrierefreiheit",
-        first: "Software,",
-        second: "die sich anpasst",
+        first: "Software",
+        second: "für Sie",
         copy: "Eine App könnte sich nach Ihren Bedürfnissen richten. Größere Tasten, Sprachsteuerung oder leichtere Sprache auf Wunsch, ohne den Faden zu verlieren.",
         action: "Zum Neptun"
       },

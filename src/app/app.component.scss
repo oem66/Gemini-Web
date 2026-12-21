@@ -1414,3 +1414,93 @@ dialog .quick :hover {
     width: 44px;
   }
 }
+
+/* Keep the primary action above the trail and leave a clear lane for the planet. */
+main {
+  z-index: 1;
+}
+footer {
+  z-index: 2;
+}
+@media (max-aspect-ratio: 1/1) {
+  #view:not([data-chapter='0']) main {
+    top: calc(var(--trim) + clamp(64px, 9svh, 104px));
+  }
+  header {
+    top: max(env(safe-area-inset-top), var(--trim));
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 735px) {
+  #view:not([data-chapter='0']) main {
+    top: max(12svh, calc(52px + env(safe-area-inset-top)));
+  }
+  #view:not([data-chapter='0']) #intro {
+    font-size: clamp(0.92rem, 2.38svh, 1rem);
+  }
+  #orbit-nav {
+    bottom: max(10.5%, calc(env(safe-area-inset-bottom) + 41px));
+  }
+}
+@media (max-width: 355px) {
+  #scrollCue .swipe {
+    display: none;
+  }
+  #scrollCue:after {
+    content: '↑';
+    font-size: 1.2rem;
+  }
+  #scrollCue {
+    width: 44px;
+  }
+  #view:not([data-chapter='0']) #intro {
+    line-height: 1.27;
+    font-size: 0.9rem;
+  }
+  #view:not([data-chapter='0']) h1 {
+    font-size: 5.25svh;
+  }
+  .logo {
+    font-size: 1.3rem;
+  }
+  .project {
+    font-size: 0.76rem;
+  }
+  #next,
+  #restart {
+    font-size: 0.8rem;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 590px) {
+  #orbit-nav {
+    bottom: 13%;
+  }
+  .project,
+  main .primary {
+    min-height: 44px;
+  }
+  #view:not([data-chapter='0']) main {
+    max-width: 48vw;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 400px) {
+  #view:not([data-chapter='0']) #intro {
+    font-size: 0.9rem;
+    line-height: 1.26;
+    max-width: 48vw;
+  }
+  #view:not([data-chapter='0']) h1 {
+    font-size: 8.5svh;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .stop.flip .marker {
+    left: auto;
+    right: calc(50% + 44px);
+    text-align: right;
+  }
+  .stop.flip .marker:before {
+    left: auto;
+    right: -28px;
+    width: 21px;
+  }
+}

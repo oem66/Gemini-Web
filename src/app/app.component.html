@@ -27,7 +27,7 @@
 </svg>
 <div id="view" [attr.data-chapter]="index()">
   <div id="cosmos" aria-hidden="true">
-    <div id="nebula"></div>
+    <div id="nebula" [style.--tint]="index() >= earth ? worlds[index() - earth].tint : worlds[0].tint"></div>
     <canvas id="stars"></canvas>
     <div id="planetStage"></div>
   </div>

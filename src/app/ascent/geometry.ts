@@ -48,6 +48,8 @@ export function cameraFrames(W: number, H: number) {
           ? H - sy * 941
           : Math.min(0, 0.168 * H - 144 * sy)
         : (portrait ? H * 0.69 : H * c.anchor) - c.y * sy;
+    // Leave the base marker above the footer on wide, short screens.
+    if (!portrait && i === 0 && H < 591) y = Math.min(y, H * 0.81 - c.y * sy);
     x = clamp(x, W - z * 1672, 0);
     y = clamp(y, H - sy * 941, portrait ? H : 0);
     return { x, y, z, sy };

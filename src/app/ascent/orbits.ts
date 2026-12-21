@@ -244,7 +244,10 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
     if (index !== center) cache(index);
     dirty = true;
     stars.style.transform = 'translate3d(' + -px * 14 + 'px,' + ((p - 8.5) * H * 0.021 - py * 10) + 'px,0)';
-    const base = mobile ? Math.min(0.275 * W, 0.133 * H) : Math.min(0.208 * W, 0.299 * H);
+    // Keep a gap above the selector, including in landscape on phones.
+    const base = mobile
+      ? Math.min(0.275 * W, (H < 740 ? 0.117 : 0.13) * H)
+      : Math.min(0.208 * W, (H < 591 ? 0.245 : 0.299) * H);
     const cx = (mobile ? 0.5 : 0.72) * W + px * 18,
       cy = (mobile ? (H < 740 ? 0.687 : 0.672) : 0.463) * H + py * 17;
     items.length = 0;
