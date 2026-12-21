@@ -336,5 +336,5 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
       radius / halfWidth +
       ')';
   }
-  return { resize, position, render, clear, prepare, animated: () => !!renderer };
+  return { resize, position, render, clear, prepare, sized: () => W > 0, animated: () => !!renderer };
 }

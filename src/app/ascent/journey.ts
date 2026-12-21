@@ -129,7 +129,8 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
   function warmRenderer() {
     warmup = 0;
     if (current >= 2 && !paused && !document.hidden && !trip && progress === target) {
-      prepareRenderer();
+      if (!orbits) prepareRenderer();
+      else orbits.resize(W, H);
     }
   }
 
@@ -140,7 +141,7 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
     if (p >= summit - 1) {
       prepareRenderer();
       orbits?.resize(W, H);
-      if (p <= summit) orbits?.prepare(0);
+      if (p <= summit) void orbits?.prepare(0);
     }
     land.style.visibility = p < earth ? 'visible' : 'hidden';
     sky.style.visibility = p > summit ? 'visible' : 'hidden';
@@ -226,7 +227,8 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
     if (Math.abs(px - mouseX) < 0.0005) px = mouseX;
     if (Math.abs(py - mouseY) < 0.0005) py = mouseY;
     if (old !== progress || ox !== px || oy !== py) refresh();
-    if (!orbits && !warmup && current >= 2 && !trip && progress === target) {
+    // Allocate the orbital canvas and draw stars in a separate idle slot.
+    if (!warmup && current >= 2 && !trip && progress === target && !orbits?.sized()) {
       warmup =
         typeof window.requestIdleCallback === 'function'
           ? window.requestIdleCallback(warmRenderer)
