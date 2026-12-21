@@ -123,6 +123,7 @@ function createRenderer(canvas: HTMLCanvasElement) {
 
 export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake: () => void) {
   const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
   let renderer = createRenderer(canvas);
   const images = new Map<number, HTMLImageElement | null>();
   const pool = data.map((_, i) => ({ i, x: 0, y: 0, r: 0, opacity: 0, drift: 0 }));
@@ -205,7 +206,7 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
       canvas.width = Math.round(W * ratio);
       canvas.height = Math.round(H * ratio);
     }
-    let seed = 4322453;
+    let seed = 85423;
     function rnd() {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       return seed / 4294967296;
@@ -220,7 +221,6 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
     const c = stars.getContext('2d');
     if (!c) return;
     c.scale(dpr, dpr);
-    seed = 85423;
     for (let i = 0; i < (W * H) / 940; i++) {
       const x = W * 1.16 * rnd(),
         y = H * 1.25 * rnd(),

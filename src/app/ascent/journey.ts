@@ -67,6 +67,12 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
     px = 0,
     py = 0,
     paused = false;
+  let warmup = 0;
+  let release = 0;
+  let textAnimation: Animation | undefined;
+  let actionAnimation: Animation | undefined;
+  const stars = one<HTMLCanvasElement>('#stars');
+  const stage = one('#planetStage');
   const restoration = history.scrollRestoration;
   history.scrollRestoration = 'manual';
 
@@ -78,7 +84,7 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
     stride = strideFor(H);
     scrollRange.style.height = stride * last + H + 'px';
     frames = cameraFrames(W, H);
-    orbits?.resize(W, H);
+    if (progress >= summit - 1) orbits?.resize(W, H);
     window.scrollTo(0, Math.round(target * stride));
     refresh();
     wake();
@@ -88,17 +94,41 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
     if (index === current) return;
     const prev = current;
     current = index;
+    clearTimeout(release);
+    if (index === 0 && orbits) {
+      // A quick reversal stays instant. At rest, return the orbital GPU
+      // buffers and decoded images to the browser.
+      release = window.setTimeout(() => {
+        orbits?.clear();
+        orbits = undefined;
+        stars.width = stars.height = 1;
+      }, 10000);
+    }
     callbacks.chapter(index);
     if (!reduced && prev !== -1) {
-      chapter.getAnimations().forEach((a) => a.cancel());
-      chapter.animate(
+      textAnimation?.cancel();
+      actionAnimation?.cancel();
+      textAnimation = chapter.animate(
         [
           { opacity: 0, transform: 'translateY(' + (index > prev ? 15 : -15) + 'px)' },
           { opacity: 1, transform: 'translateY(0)' }
         ],
         { duration: 380, easing: 'cubic-bezier(.17,.7,.23,1)' }
       );
-      next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360 });
+      actionAnimation = next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 360 });
+    }
+  }
+
+  function prepareRenderer() {
+    orbits ??= createOrbits(stage, stars, wake);
+  }
+
+  // Context creation and shader linking can block for several frames. Warm
+  // the tiny, texture-free renderer between moves, not during the climb.
+  function warmRenderer() {
+    warmup = 0;
+    if (current >= 2 && !paused && !document.hidden && !trip && progress === target) {
+      prepareRenderer();
     }
   }
 
@@ -106,10 +136,10 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
     const p = sceneProgress(progress, reduced),
       idx = Math.round(p);
     setChapter(idx);
-    if (p >= summit - 1 && !orbits) {
-      orbits = createOrbits(one('#planetStage'), one<HTMLCanvasElement>('#stars'), wake);
-      orbits.resize(W, H);
-      if (p <= summit) orbits.prepare(0);
+    if (p >= summit - 1) {
+      prepareRenderer();
+      orbits?.resize(W, H);
+      if (p <= summit) orbits?.prepare(0);
     }
     land.style.visibility = p < earth ? 'visible' : 'hidden';
     sky.style.visibility = p > summit ? 'visible' : 'hidden';
@@ -195,6 +225,12 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
     if (Math.abs(px - mouseX) < 0.0005) px = mouseX;
     if (Math.abs(py - mouseY) < 0.0005) py = mouseY;
     if (old !== progress || ox !== px || oy !== py) refresh();
+    if (!orbits && !warmup && current >= 2 && !trip && progress === target) {
+      warmup =
+        typeof window.requestIdleCallback === 'function'
+          ? window.requestIdleCallback(warmRenderer)
+          : window.setTimeout(warmRenderer, 0);
+    }
     if (progress < earth && !reduced) glimmers();
     if (progress > summit) orbits?.render(clock, reduced);
     if (
@@ -313,6 +349,13 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
     destroy() {
       events.abort();
       cancelAnimationFrame(request);
+      if (warmup) {
+        if (typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(warmup);
+        else clearTimeout(warmup);
+      }
+      clearTimeout(release);
+      actionAnimation?.cancel();
+      textAnimation?.cancel();
       orbits?.clear();
       history.scrollRestoration = restoration;
     }
