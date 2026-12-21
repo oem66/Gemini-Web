@@ -96,6 +96,15 @@ app-root #planetStage > canvas {
   width: 100%;
   height: 100%;
 }
+app-root .planet-preview {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  transform-origin: 0 0;
+  border-radius: 50%;
+  background-image: radial-gradient(circle at 21% 20%, #ffffff54, transparent 29%, #020613f5 68%, #060f1c);
+  box-shadow: inset 2px 2px 5px #b8e1ff9c, -4px -3px 14px #7ab5ff33;
+}
 app-root #planetStage > img {
   position: absolute;
   top: 0;

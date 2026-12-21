@@ -80,17 +80,25 @@ function createRenderer(canvas: HTMLCanvasElement) {
     return {
       dispose,
       release,
-      upload(i: number, img: HTMLImageElement) {
-        const texture = gl.createTexture();
+      upload(i: number, img?: HTMLImageElement) {
+        const texture = textures.get(i) ?? gl.createTexture();
         if (!texture) throw Error();
-        textures.set(i, texture);
         gl.bindTexture(gl.TEXTURE_2D, texture);
+        if (img) {
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          if (gl.getError() !== gl.NO_ERROR) throw Error();
+          return;
+        }
+        // Give the shader a one-pixel surface until the real albedo arrives.
+        // Lighting, scale, shadows and rings work even on a cold jump.
+        textures.set(i, texture);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-        if (gl.getError() !== gl.NO_ERROR) throw Error();
+        const rgb = parseInt(worlds[i].tint.slice(1), 16);
+        const pixel = new Uint8Array([rgb >> 16, rgb >> 8, rgb, 255]);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
       },
       draw(items: Body[], clock: number, W: number, H: number) {
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -125,6 +133,8 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 1;
   let renderer = createRenderer(canvas);
+  const preview = document.createElement('div');
+  preview.className = 'planet-preview';
   const images = new Map<number, HTMLImageElement | null>();
   const pool = data.map((_, i) => ({ i, x: 0, y: 0, r: 0, opacity: 0, drift: 0 }));
   const items: Body[] = [];
@@ -146,6 +156,7 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
     images.clear();
     canvas.removeEventListener('webglcontextlost', fallback);
     canvas.remove();
+    preview.remove();
     renderer?.dispose();
     renderer = null;
   }
@@ -158,10 +169,17 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
   }
   function prepare(i: number) {
     if (!worlds[i] || images.has(i)) return;
+    try {
+      renderer?.upload(i);
+    } catch {
+      fallback();
+      return;
+    }
     const img = new Image();
     images.set(i, img);
     img.alt = '';
     img.decoding = 'async';
+    img.fetchPriority = i === center ? 'high' : 'low';
     img.onload = () => {
       if (images.get(i) !== img) return;
       if (renderer) {
@@ -286,16 +304,31 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
       renderer.draw(items, reduce ? 0 : clock, W, H);
       return;
     }
+    // An offline or pending still should never leave an empty stage.
+    const body = pool[center];
+    if (items.includes(body) && !images.get(center)?.parentNode) {
+      if (!preview.parentNode) layer.append(preview);
+      preview.style.backgroundColor = worlds[center].tint;
+      place(preview, body, body.r, 128);
+    } else preview.remove();
     for (const [id, img] of images) {
-      if (!img) continue;
+      if (!img || !img.parentNode) continue;
       const item = pool[id];
       img.hidden = !items.includes(item);
       if (img.hidden) continue;
-      const radius = item.r * extent(id);
-      img.style.opacity = String(item.opacity);
-      img.style.transform =
-        'translate3d(' + (item.x - radius) + 'px,' + (item.y - radius) + 'px,0) scale(' + radius / 768 + ')';
+      place(img, item, item.r * extent(id), 768);
     }
+  }
+  function place(el: HTMLElement, item: Body, radius: number, halfWidth: number) {
+    el.style.opacity = String(item.opacity);
+    el.style.transform =
+      'translate3d(' +
+      (item.x - radius) +
+      'px,' +
+      (item.y - radius) +
+      'px,0) scale(' +
+      radius / halfWidth +
+      ')';
   }
   return { resize, position, render, clear, prepare, animated: () => !!renderer };
 }
