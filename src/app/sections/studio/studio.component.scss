@@ -1,0 +1,168 @@
+:host {
+  display: block;
+}
+nav,
+.studio-actions,
+footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+}
+nav {
+  font-size: 0.94rem;
+  padding-right: 2.25rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2rem;
+}
+nav a,
+button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+nav a {
+  border-bottom: 2px solid transparent;
+}
+nav a[aria-current] {
+  border-color: var(--orange);
+}
+nav a:hover,
+nav a[aria-current],
+h2 span,
+.more,
+.accent,
+button:hover,
+.compare p + p small {
+  color: var(--accent);
+}
+h2 {
+  font-size: clamp(2.15rem, 4.1vw, 3.7rem);
+  line-height: 1.02;
+  letter-spacing: -0.064em;
+  text-wrap: balance;
+}
+h3,
+summary {
+  font-size: 1.18rem;
+  letter-spacing: -0.025em;
+  line-height: 1.32;
+}
+h3 {
+  margin: 1.55rem 0 0.6rem;
+}
+p,
+ul {
+  color: var(--ink-muted);
+  margin: 1rem 0;
+  letter-spacing: -0.015em;
+}
+details,
+.compare {
+  border-bottom: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: '+';
+  color: var(--accent);
+}
+details[open] summary:after {
+  content: '−';
+}
+details p {
+  margin: 0;
+}
+ul {
+  list-style: disc;
+  padding-left: 1.3rem;
+}
+.example {
+  background: #050e1e;
+  color: #e2e6ed;
+  border-radius: 14px;
+  padding: 1.4rem;
+  margin: 1rem 0;
+  font: 0.9rem/1.5 var(--mono);
+}
+.example strong {
+  color: #ff9569;
+  font-weight: 400;
+}
+.example li {
+  margin: 0.6rem 0;
+  animation: appear 0.32s ease both;
+  animation-delay: calc(var(--line-number) * 0.16s);
+}
+.example li:before {
+  content: '✓ ';
+  color: #ff9569;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.example small {
+  display: block;
+  color: #adbdd1;
+  margin-top: 0.85rem;
+}
+.steps li {
+  border-left: 2px solid var(--orange);
+  padding-left: 1.25rem;
+}
+.steps p {
+  margin: 0.35rem 0;
+}
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.compare p + p {
+  color: var(--ink);
+}
+.compare small {
+  display: block;
+  font: 0.78rem var(--mono);
+  margin-bottom: 0.45rem;
+}
+.studio-actions {
+  justify-content: space-between;
+  margin: 1.6rem 0;
+}
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+  justify-content: space-between;
+}
+footer p {
+  width: 100%;
+  margin-bottom: 0;
+}
+@media (max-width: 520px) {
+  nav {
+    gap: 0 1rem;
+    font-size: 0.85rem;
+    margin-bottom: 1.4rem;
+  }
+  .compare {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .compare p + p {
+    margin-top: 0;
+  }
+}

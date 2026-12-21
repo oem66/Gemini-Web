@@ -6,16 +6,7 @@
   display: grid;
   gap: 1rem;
 
-  @media (min-width: 64rem) {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: clamp(3rem, 6vw, 6rem);
-    align-items: start;
 
-    .section-head {
-      position: sticky;
-      top: 7rem;
-    }
-  }
 }
 
 .items {

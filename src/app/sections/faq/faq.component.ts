@@ -1,12 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { AnalyticsService } from '../../core/analytics.service';
 import { LanguageService } from '../../core/language.service';
-import { RevealDirective } from '../../core/reveal.directive';
 
 @Component({
   selector: 'app-faq',
   standalone: true,
-  imports: [RevealDirective],
   templateUrl: './faq.component.html',
   styleUrl: './faq.component.scss'
 })
