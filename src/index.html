@@ -5,24 +5,44 @@
   <title>Gemini SWE — AI-native software and automation studio</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Gemini combines frontier AI, autonomous agents and automation to turn hard problems into systems that run themselves — delivered faster and at lower cost.">
+  <meta name="description" content="Gemini designs and builds web and mobile products, AI agents, and automation for existing systems. Follow the process from discovery to launch.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://geminiswe.com/">
   <meta property="og:title" content="Gemini SWE — AI-native software and automation studio">
-  <meta property="og:description" content="We make hard problems disappear. AI agents, automation and intelligent products — delivered in weeks, not quarters.">
-  <meta property="og:image" content="https://geminiswe.com/assets/og.png?v=gemini-swe">
-  <meta property="og:image:alt" content="Gemini SWE — We make hard problems disappear.">
+  <meta property="og:description" content="Gemini designs and builds web and mobile products, AI agents, and automation for existing systems. Follow the process from discovery to launch.">
+  <meta property="og:image" content="https://geminiswe.com/assets/ascent/share.jpg">
+  <meta property="og:image:alt" content="Gemini — Build the impossible. A glowing trail winds up a mountain at dusk.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Gemini Software Engineering">
+  <meta name="twitter:image" content="https://geminiswe.com/assets/ascent/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Gemini SWE — AI-native software and automation studio">
-  <meta name="twitter:description" content="We make hard problems disappear. AI agents, automation and intelligent products — delivered in weeks, not quarters.">
+  <meta name="twitter:description" content="Gemini designs and builds web and mobile products, AI agents, and automation for existing systems. Follow the process from discovery to launch.">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0a0d2c">
+  <meta name="theme-color" content="#081223">
   <link rel="canonical" href="https://geminiswe.com/">
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=gemini-swe" sizes="16x16 32x32 48x48 64x64">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/gemini-icon-32.png?v=gemini-swe">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=ascent" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/gemini-icon-32.png?v=ascent">
   <link rel="icon" type="image/svg+xml" sizes="any" href="assets/ascent/gemini.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=gemini-swe">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=ascent">
 
+  <link rel="preload" as="font" type="font/woff" href="assets/ascent/Inter_700Bold.woff" crossorigin>
+  <link rel="preload" as="image" fetchpriority="high" href="assets/ascent/ridge.webp" media="(max-width:800px)">
+  <link rel="preload" as="image" fetchpriority="high" href="assets/ascent/ridge-4k.webp" media="(min-width:801px)">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Gemini Software Engineering",
+      "alternateName": "Gemini SWE",
+      "url": "https://geminiswe.com/",
+      "logo": "https://geminiswe.com/assets/ascent/gemini.svg",
+      "image": "https://geminiswe.com/assets/ascent/share.jpg",
+      "description": "AI-native software studio building mobile apps, web products, AI agents, process automation and integrations."
+    }
+  </script>
   <!-- Deployment-specific settings, loaded before Angular boots. Neither file
        holds a secret: a public PostHog project token and the public endpoint
        the project form posts to. -->
@@ -54,19 +74,22 @@
 
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
-        meta.setAttribute('content', dark ? '#0a0d2c' : '#f3f4fb');
+        meta.setAttribute('content', dark ? '#081223' : '#f7f8fc');
       }
     })();
   </script>
 
-  <link rel="preload" as="font" type="font/woff" href="assets/ascent/Inter_700Bold.woff" crossorigin>
-  <link rel="preload" as="image" href="assets/ascent/ridge.webp" media="(max-width:800px)">
-  <link rel="preload" as="image" href="assets/ascent/ridge-4k.webp" media="(min-width:801px)">
 </head>
 <body>
-  <app-root></app-root>
-  <noscript>
-    <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
-  </noscript>
+  <app-root>
+    <noscript>
+      <main style="color:white;max-width:42rem;margin:10vh auto;padding:1.5rem;line-height:1.6">
+        <h1>Gemini Software Engineering</h1>
+        <p>We build web and mobile products, AI assistants, automation and integrations.
+           Our engineers guide each project from discovery and a tested prototype through launch.</p>
+        <p>Enable JavaScript to explore our process and send a project request.</p>
+      </main>
+    </noscript>
+  </app-root>
 </body>
 </html>

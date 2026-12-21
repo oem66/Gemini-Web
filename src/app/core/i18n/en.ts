@@ -146,7 +146,7 @@ export const en: SiteContent = {
   meta: {
     title: 'Gemini SWE — AI-native software and automation studio',
     description:
-      'Gemini combines frontier AI, autonomous agents and automation to turn hard problems into systems that run themselves — delivered faster and at lower cost.'
+      'Gemini designs and builds web and mobile products, AI agents, and automation for existing systems. Follow the process from discovery to launch.'
   },
   header: {
     nav: [
