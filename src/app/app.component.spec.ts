@@ -1,3 +1,4 @@
+import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { LanguageService } from './core/language.service';
@@ -35,7 +36,7 @@ describe('AppComponent', () => {
 
   it('renders the hero headline, with a real space between its lines', () => {
     const { element } = render();
-    const expected = en.hero.title.join(' ');
+    const expected = 'Build the impossible.';
     expect(element.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim()).toBe(expected);
   });
 
@@ -45,12 +46,12 @@ describe('AppComponent', () => {
 
     await language.set('de');
     fixture.detectChanges();
-    expect(element.querySelector('h1')?.textContent).toContain('Probleme verschwinden.');
+    expect(element.querySelector('h1')?.textContent).toContain('Unmögliches');
     expect(document.documentElement.lang).toBe('de');
 
     await language.set('fr');
     fixture.detectChanges();
-    expect(element.querySelector('h1')?.textContent).toContain('les problèmes complexes.');
+    expect(element.querySelector('h1')?.textContent).toContain('l’impossible.');
   });
 
   it('keeps the latest choice when languages are switched quickly', async () => {
@@ -60,7 +61,7 @@ describe('AppComponent', () => {
     await Promise.all([language.set('sv'), language.set('it')]);
     fixture.detectChanges();
     expect(language.lang()).toBe('it');
-    expect(element.querySelector('h1')?.textContent).toContain('i problemi difficili.');
+    expect(element.querySelector('h1')?.textContent).toContain('l’impossibile.');
   });
 
   it('shows no phone number, email address or location anywhere on the page', () => {
@@ -78,6 +79,31 @@ describe('AppComponent', () => {
     const { element } = render();
     expect(element.textContent).not.toMatch(/Siemens|Bosch|Telekom|ICA Banken|Department of Justice/);
     expect(element.textContent).not.toMatch(/\d+\s?%/);
+  });
+
+  it('offers the entire route in reading order, including every outcome', () => {
+    const { element } = render();
+    expect(element.querySelectorAll('#routes button').length).toBe(13);
+    const articles = Array.from(element.querySelectorAll('#read article'));
+    expect(articles.length).toBe(13);
+    en.ascent.chapters.forEach((c, i) => {
+      expect(articles[i].textContent).toContain(c.copy);
+      if (c.out) expect(articles[i].textContent).toContain(c.out);
+    });
+  });
+
+  it('removes all mountain focus targets on a direct jump to space', () => {
+    const { fixture, element } = render();
+    TestBed.inject(ApplicationRef).tick();
+    fixture.componentInstance.jump(9);
+    fixture.detectChanges();
+    expect(element.querySelector<HTMLElement>('#beacons')?.inert).toBeTrue();
+    expect(element.querySelector<HTMLElement>('#beacons')?.hidden).toBeTrue();
+    expect(element.querySelector('#orbit-nav [aria-current]')?.textContent).toContain('Saturn');
+    fixture.componentInstance.jump(0);
+    fixture.detectChanges();
+    expect(element.querySelector<HTMLElement>('#beacons')?.hidden).toBeFalse();
+    expect(element.querySelector<HTMLElement>('#orbit-nav')?.hidden).toBeTrue();
   });
 
   it('offers the project form', () => {
