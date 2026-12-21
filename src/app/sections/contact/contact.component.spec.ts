@@ -37,6 +37,22 @@ describe('ContactComponent', () => {
     fixture.detectChanges();
   }
 
+  it('keeps a brief local and selectable when clipboard access is denied', fakeAsync(() => {
+    const clipboard = spyOn(navigator.clipboard, 'writeText').and.rejectWith(new Error('Denied'));
+    element.querySelector<HTMLElement>('.draft summary')!.click();
+    element.querySelector<HTMLButtonElement>('.draft button')!.click();
+    flushMicrotasks();
+    fixture.detectChanges();
+    tick();
+    const manual = element.querySelector<HTMLTextAreaElement>('.manual-copy')!;
+    expect(manual.readOnly).toBeTrue();
+    expect(manual.value).toContain('ada@example.com');
+    expect(manual.value).toContain(fixture.componentInstance.model.message());
+    expect(clipboard).toHaveBeenCalledWith(manual.value);
+    expect(send).not.toHaveBeenCalled();
+    expect(capture).not.toHaveBeenCalled();
+  }));
+
   it('thanks the visitor immediately and records delivery only after confirmation', fakeAsync(() => {
     let confirm!: () => void;
     send.and.returnValue(new Promise<void>(resolve => { confirm = resolve; }));

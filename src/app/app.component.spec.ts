@@ -106,6 +106,35 @@ describe('AppComponent', () => {
     expect(element.querySelector<HTMLElement>('#orbit-nav')?.hidden).toBeTrue();
   });
 
+  it('toggles motion through the native label and shares the setting between dialogs', () => {
+    const { fixture, element } = render();
+    TestBed.inject(ApplicationRef).tick();
+    const app = fixture.componentInstance;
+    const before = app.reduced();
+    app.open('route', undefined, false);
+    element.querySelector<HTMLLabelElement>('#route .switch')!.click();
+    fixture.detectChanges();
+    expect(app.reduced()).toBe(!before);
+    expect(element.querySelector<HTMLInputElement>('#route input')!.checked).toBe(!before);
+    app.open('preferences', undefined, false);
+    expect(element.querySelector<HTMLInputElement>('#preferences input')!.checked).toBe(!before);
+    app.close(false);
+    localStorage.removeItem('geminiMotion');
+  });
+
+  it('returns focus and leaves the chapter alone while a dialog handles keys', () => {
+    const { fixture, element } = render();
+    TestBed.inject(ApplicationRef).tick();
+    const button = element.querySelector<HTMLButtonElement>('#routeButton')!;
+    button.focus();
+    fixture.componentInstance.open('route', undefined, false);
+    expect(document.activeElement).toBe(element.querySelector('.close'));
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'End' }));
+    fixture.componentInstance.close(false);
+    expect(document.activeElement).toBe(button);
+    expect(fixture.componentInstance.index()).toBe(0);
+  });
+
   it('offers the project form', () => {
     const { element } = render();
     expect(element.querySelector('#contact form')).not.toBeNull();
