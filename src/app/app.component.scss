@@ -1000,6 +1000,9 @@ dialog.wide {
     font-size: 1rem;
     min-height: 44px;
   }
+  dialog[data-page='route'] {
+    scroll-padding-bottom: 7rem;
+  }
   #route .panel-foot {
     position: sticky;
     bottom: 0;
@@ -1209,7 +1212,7 @@ dialog.wide {
       );
   }
 }
-#nebula {
+#view:has(#orbit-nav:not([hidden])) #nebula {
   animation: shimmer 12s ease-in-out infinite alternate;
 }
 @keyframes shimmer {

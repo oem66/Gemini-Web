@@ -45,10 +45,11 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
   const events = new AbortController();
   const { signal } = events;
   const prefer = matchMedia('(prefers-reduced-motion: reduce)');
-  let reduced = prefer.matches;
+  let manualReduction = false;
   try {
-    reduced = prefer.matches || localStorage.getItem('geminiMotion') === 'reduce';
+    manualReduction = localStorage.getItem('geminiMotion') === 'reduce';
   } catch {}
+  let reduced = prefer.matches || manualReduction;
   let W = 0,
     H = 0,
     portrait = false,
@@ -265,6 +266,7 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
   function motion(value: boolean, persist = true) {
     reduced = value;
     if (persist) {
+      manualReduction = value;
       try {
         localStorage.setItem('geminiMotion', reduced ? 'reduce' : 'full');
       } catch {}
@@ -336,7 +338,7 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
     },
     { signal }
   );
-  prefer.addEventListener('change', () => motion(prefer.matches, false), { signal });
+  prefer.addEventListener('change', () => motion(prefer.matches || manualReduction, false), { signal });
   callbacks.motion(reduced);
   layout();
   return {
