@@ -18,7 +18,7 @@
 
     <div class="panel">
       @if (submitted()) {
-      <div class="sent" data-ph-no-autocapture>
+      <div class="sent ph-no-capture" data-ph-no-autocapture>
         <svg class="sent-mark" [class.is-confirmed]="status() === 'sent'" viewBox="0 0 52 52" aria-hidden="true">
           <defs>
             <linearGradient id="sent-gradient" x1="0" y1="0" x2="1" y2="1">
