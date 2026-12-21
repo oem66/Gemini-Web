@@ -660,6 +660,7 @@ dialog {
   margin: auto;
   padding: 0;
   overscroll-behavior: contain;
+  scroll-padding-block: 66px 1rem;
   scrollbar-width: thin;
   scrollbar-color: #576271 transparent;
 }
@@ -683,6 +684,12 @@ dialog[open] {
   padding: clamp(24px, 3.4vw, 58px);
   position: relative;
   background: radial-gradient(ellipse at top right, #25374f67, transparent 60%);
+}
+.dialog-tools {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 4;
 }
 .close {
   position: absolute;
@@ -740,7 +747,7 @@ dialog.wide {
   align-items: center;
   justify-content: space-between;
   text-align: left;
-  min-height: clamp(43px, 5.6svh, 58px);
+  min-height: clamp(44px, 5.6svh, 58px);
   font-size: 1.03rem;
   border-bottom: 1px solid var(--line);
 }
@@ -991,7 +998,7 @@ dialog.wide {
   }
   #routes section div button {
     font-size: 1rem;
-    min-height: 43px;
+    min-height: 44px;
   }
   #route .panel-foot {
     position: sticky;
@@ -1442,8 +1449,14 @@ footer {
   }
 }
 @media (max-width: 355px) {
+  #route h2 {
+    font-size: 1.9rem;
+  }
   #scrollCue .swipe {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
   }
   #scrollCue:after {
     content: '↑';

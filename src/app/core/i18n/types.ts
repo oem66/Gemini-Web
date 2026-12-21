@@ -84,6 +84,8 @@ export interface Chapter {
 
 export interface SiteContent {
   ascent: {
+    climbTitle: string;
+    close: string;
     process: string;
     beyond: string;
     studio: string;

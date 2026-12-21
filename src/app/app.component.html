@@ -71,11 +71,12 @@
       >
         {{ a().beyond }}
       </button>
-      <button (click)="open('studio', $event)">{{ a().studio }}</button>
+      <button aria-haspopup="dialog" (click)="open('studio', $event)">{{ a().studio }}</button>
     </nav>
     <div class="right">
       <button
         class="language"
+        aria-haspopup="dialog"
         (click)="open('preferences', $event)"
         [attr.aria-label]="t().header.languageLabel + ' · ' + language.activeLanguage().name"
         [title]="t().footer.settingsLabel"
@@ -101,6 +102,7 @@
       </button>
       <button
         class="pill project"
+        aria-haspopup="dialog"
         data-analytics-event="cta_clicked"
         data-analytics-location="header"
         data-analytics-target="contact"
@@ -108,7 +110,7 @@
       >
         {{ t().header.cta }}
       </button>
-      <button id="menu" class="icon-button" [attr.aria-label]="t().header.menuOpen" (click)="open('route', $event)">
+      <button id="menu" aria-haspopup="dialog" class="icon-button" [attr.aria-label]="t().header.menuOpen" (click)="open('route', $event)">
         <span></span><span></span>
       </button>
     </div>
@@ -181,7 +183,7 @@
       <span class="mouse" aria-hidden="true"></span><span class="swipe">{{ a().swipe }}</span
       ><span>{{ index() > 0 && index() < 5 ? a().climb : a().explore }}</span>
     </button>
-    <button id="routeButton" (click)="open('route', $event)">
+    <button id="routeButton" aria-haspopup="dialog" (click)="open('route', $event)">
       <svg class="icon" aria-hidden="true"><use href="#map" /></svg>{{ a().route }}
     </button>
   </footer>
@@ -196,10 +198,12 @@
   (keydown)="trap($event)"
   (click)="backdrop($event)"
 >
-  <div class="panel">
-    <button class="close icon-button" [attr.aria-label]="t().header.menuClose" (click)="close()">
+  <div class="dialog-tools">
+    <button class="close icon-button" [attr.aria-label]="a().close" (click)="close()">
       <svg class="icon" aria-hidden="true"><use href="#close" /></svg>
     </button>
+  </div>
+  <div class="panel">
     <section id="route" [hidden]="panel() !== 'route'">
       <h2>{{ a().route }}<span class="period">.</span></h2>
       <div class="quick">
@@ -218,7 +222,7 @@
       <div id="routes">
         @for (group of [0, 1]; track group) {
           <section>
-            <h3 class="eyebrow">{{ group === 0 ? a().process : a().beyond }}</h3>
+            <h3 class="eyebrow">{{ group === 0 ? a().climbTitle : a().beyond }}</h3>
             <div>
               @for (c of a().chapters; track i; let i = $index) {
                 @if (i < earth === (group === 0)) {

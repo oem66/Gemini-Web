@@ -2,6 +2,8 @@ import { SiteContent } from './types';
 
 export const de: SiteContent = {
   ascent: {
+    climbTitle: "Der Aufstieg",
+    close: "Schließen",
     process: "Ablauf",
     beyond: "Im All",
     studio: "Studio",
