@@ -127,7 +127,13 @@ export class AppComponent {
     }
     if (update && location.hash !== '#' + id) {
       if (modal.open) history.replaceState(history.state, '', '#' + id);
-      else history.pushState(null, '', '#' + id);
+      else {
+        // Returning from the map must not replay a previous skip or home link.
+        if (location.hash === '#top' || location.hash === '#main') {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+        history.pushState({ geminiDialog: true }, '', '#' + id);
+      }
     }
     this.panel.set(id);
     this.analytics.trackSectionViewed(id);
@@ -150,8 +156,12 @@ export class AppComponent {
     const modal = this.modal().nativeElement;
     if (!modal.open) return;
     if (this.panel() === 'route') this.analytics.capture('mobile_menu_closed');
-    if (update && panels.includes(location.hash.slice(1)))
-      history.replaceState(null, '', location.pathname + location.search);
+    if (update && panels.includes(location.hash.slice(1))) {
+      // A panel opened here has one entry. An incoming deep link has no
+      // such entry, so closing it must keep the visitor on this site.
+      if (history.state?.geminiDialog) history.back();
+      else history.replaceState(null, '', location.pathname + location.search);
+    }
     modal.close();
     this.panel.set('');
     this.opener?.focus({ preventScroll: true });
@@ -166,6 +176,7 @@ export class AppComponent {
     ).filter((el) => el.tabIndex >= 0 && el.getClientRects().length);
     const first = focusable[0],
       last = focusable[focusable.length - 1];
+    if (!first || !last) return;
     if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
       event.preventDefault();
       (event.shiftKey ? last : first).focus();
