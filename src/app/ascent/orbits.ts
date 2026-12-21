@@ -80,7 +80,7 @@ function createRenderer(canvas: HTMLCanvasElement) {
     return {
       dispose,
       release,
-      upload(i: number, img?: HTMLImageElement) {
+      upload(i: number, img?: ImageBitmap) {
         const texture = textures.get(i) ?? gl.createTexture();
         if (!texture) throw Error();
         gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -132,10 +132,10 @@ function createRenderer(canvas: HTMLCanvasElement) {
 export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake: () => void) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 1;
-  let renderer = createRenderer(canvas);
+  let renderer = typeof createImageBitmap === 'function' ? createRenderer(canvas) : null;
   const preview = document.createElement('div');
   preview.className = 'planet-preview';
-  const images = new Map<number, HTMLImageElement | null>();
+  const images = new Map<number, { request?: AbortController; still?: HTMLImageElement }>();
   const pool = data.map((_, i) => ({ i, x: 0, y: 0, r: 0, opacity: 0, drift: 0 }));
   const items: Body[] = [];
   let W = 0,
@@ -146,14 +146,18 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
     layer.append(canvas);
     canvas.addEventListener('webglcontextlost', fallback);
   }
-  function clear() {
-    for (const img of images.values()) {
-      if (img) {
-        img.onload = img.onerror = null;
-        img.remove();
-      }
+  function evict(i: number) {
+    const entry = images.get(i);
+    entry?.request?.abort();
+    if (entry?.still) {
+      if (!entry.still.complete) entry.still.removeAttribute('src');
+      entry.still.remove();
     }
-    images.clear();
+    renderer?.release(i);
+    images.delete(i);
+  }
+  function clear() {
+    for (const id of images.keys()) evict(id);
     canvas.removeEventListener('webglcontextlost', fallback);
     canvas.remove();
     preview.remove();
@@ -167,53 +171,54 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
     dirty = true;
     wake();
   }
-  function prepare(i: number) {
+  async function prepare(i: number) {
     if (!worlds[i] || images.has(i)) return;
-    try {
-      renderer?.upload(i);
-    } catch {
-      fallback();
-      return;
-    }
-    const img = new Image();
-    images.set(i, img);
-    img.alt = '';
-    img.decoding = 'async';
-    img.fetchPriority = i === center ? 'high' : 'low';
-    img.onload = () => {
-      if (images.get(i) !== img) return;
-      if (renderer) {
-        try {
-          renderer.upload(i, img);
-          images.set(i, null); // release the CPU-side bitmap after upload
-        } catch {
-          fallback();
-          return;
-        }
-      } else {
-        img.hidden = true;
-        layer.append(img);
+    const file = worlds[i].name + '.webp';
+    if (renderer) {
+      const request = new AbortController();
+      images.set(i, { request });
+      let bitmap: ImageBitmap | undefined;
+      try {
+        renderer.upload(i);
+        // Decode the compressed texture once, outside the render loop.
+        const response = await fetch('assets/ascent/' + file, { signal: request.signal });
+        if (!response.ok) throw Error();
+        bitmap = await createImageBitmap(await response.blob());
+        if (request.signal.aborted) return;
+        renderer.upload(i, bitmap);
+      } catch {
+        if (!request.signal.aborted) fallback();
+        return;
+      } finally {
+        bitmap?.close();
       }
-      dirty = true;
-      wake();
-    };
-    if (renderer) img.onerror = fallback;
-    img.src = 'assets/ascent/' + (renderer ? '' : 'gl-') + worlds[i].name + '.webp';
+    } else {
+      const still = new Image();
+      images.set(i, { still });
+      still.alt = '';
+      still.hidden = true;
+      still.decoding = 'async';
+      still.fetchPriority = i === center ? 'high' : 'low';
+      still.src = 'assets/ascent/gl-' + file;
+      try {
+        await still.decode();
+      } catch {
+        return; // Keep the lit placeholder when the still is unavailable.
+      }
+      if (images.get(i)?.still !== still) return;
+      layer.append(still);
+    }
+    dirty = true;
+    wake();
   }
   function cache(index: number) {
     center = index;
-    for (const [id, img] of images) {
-      if (Math.abs(id - index) <= 1) continue;
-      if (img) {
-        img.onload = img.onerror = null;
-        img.remove();
-      }
-      renderer?.release(id);
-      images.delete(id);
+    for (const id of images.keys()) {
+      if (Math.abs(id - index) > 1) evict(id);
     }
-    prepare(index);
-    prepare(index + 1);
-    prepare(index - 1);
+    void prepare(index);
+    void prepare(index + 1);
+    void prepare(index - 1);
   }
   function resize(width: number, height: number) {
     if (W === width && H === height) return;
@@ -306,13 +311,14 @@ export function createOrbits(layer: HTMLElement, stars: HTMLCanvasElement, wake:
     }
     // An offline or pending still should never leave an empty stage.
     const body = pool[center];
-    if (items.includes(body) && !images.get(center)?.parentNode) {
+    if (items.includes(body) && !images.get(center)?.still?.parentNode) {
       if (!preview.parentNode) layer.append(preview);
       preview.style.backgroundColor = worlds[center].tint;
       place(preview, body, body.r, 128);
     } else preview.remove();
-    for (const [id, img] of images) {
-      if (!img || !img.parentNode) continue;
+    for (const [id, entry] of images) {
+      const img = entry.still;
+      if (!img?.parentNode) continue;
       const item = pool[id];
       img.hidden = !items.includes(item);
       if (img.hidden) continue;
