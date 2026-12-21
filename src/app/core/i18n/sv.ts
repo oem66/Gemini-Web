@@ -31,7 +31,7 @@ export const sv: SiteContent = {
         tag: "Mjukvarustudio med AI",
         first: "Bygg det",
         second: "omöjliga",
-        copy: "Vi förvandlar ambitiösa idéer till fungerande programvara. AI minskar både tiden och kostnaden för att bygga den.",
+        copy: "Vi gör ambitiösa idéer till fungerande mjukvara. Med AI går det snabbare och kostar mindre.",
         action: "Börja klättra"
       },
       {

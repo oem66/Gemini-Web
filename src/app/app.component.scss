@@ -1472,7 +1472,7 @@ footer {
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 590px) {
   #orbit-nav {
-    bottom: 13%;
+    bottom: max(14%, 50px);
   }
   .project,
   main .primary {
@@ -1503,4 +1503,9 @@ footer {
     right: -28px;
     width: 21px;
   }
+}
+
+@media(max-width:355px) and (orientation:portrait) {
+  #view[data-chapter='0'] #intro{font-size:.93rem}
+  #view:not([data-chapter='0']) h1{margin-block:.12em .21em}
 }

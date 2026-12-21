@@ -31,7 +31,7 @@ export const de: SiteContent = {
         tag: "Softwarestudio mit KI im Kern",
         first: "Unmögliches",
         second: "bauen",
-        copy: "Wir machen aus ehrgeizigen Ideen funktionierende Software. Mit KI senken wir Entwicklungszeit und Kosten.",
+        copy: "Wir machen aus großen Ideen funktionierende Software. KI spart dabei Zeit und Kosten.",
         action: "Aufstieg beginnen"
       },
       {

@@ -140,7 +140,7 @@ export function createJourney(host: HTMLElement, callbacks: Callbacks) {
         sx > 0 &&
         sx < W &&
         ey > H * 0.095 &&
-        (portrait || sx < W * 0.76 || ey > 0.045 * H + 65) &&
+        (portrait || sx < W * 0.68 || ey > 0.045 * H + 65) &&
         ey < H * 0.91 &&
         (!portrait || ey > H * (p < 0.45 ? 0.405 : 0.51));
       if (b.hidden === visible) b.hidden = !visible;
