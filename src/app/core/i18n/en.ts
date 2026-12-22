@@ -1,6 +1,51 @@
 import { SiteContent } from './types';
 
 export const en: SiteContent = {
+  studio: {
+    impact: 'Impact',
+    descend: 'Explore the surface',
+    back: 'Back to orbit',
+    fiction: 'Imagined life',
+    orbit: 'One orbit',
+    days: 'Earth days',
+    next: 'Next world',
+    studio: {
+      title: 'How we build with AI',
+      first: 'We start with someone doing the work. Show us a recent order, support ticket or awkward spreadsheet. We trace the decisions, the time spent waiting and the places where a mistake costs money.',
+      second: 'You work with the engineers who make the product decisions. AI helps them map the codebase, compare interface ideas, draft changes and generate tests. They review the changes and show you a working flow while it is still inexpensive to change direction.',
+      life: 'Above the falls, translucent rays ride warm air rising between the islands.'
+    },
+    services: {
+      title: 'Where a model earns its place',
+      first: 'Consider a supplier invoice. A model can find a purchase order number even when each supplier uses a different layout. Ordinary code can check the currency, totals and duplicate records at much lower cost.',
+      second: 'We separate these jobs. Unclear matches go to a reviewer with the source document beside the proposed entry. You can add suppliers without rebuilding the approval system or paying a model to do arithmetic.',
+      life: 'Fan-crested grazers wade between crimson trees, following the last light.'
+    },
+    approach: {
+      title: 'What we test before you invest',
+      first: 'Bring a few representative examples, including one that went wrong. We turn them into acceptance tests together. For an invoice pilot, a duplicate must stop, a missing order must reach a person and a valid match must show its source.',
+      second: 'We test a small working flow with sample data before connecting live systems. AI drafts adapters and variations of the tests in parallel. An engineer checks permissions, failure paths and rollback, and your team decides whether to expand the pilot.',
+      life: 'Glass bells pulse through the reef, trailing threads of light through the current.'
+    },
+    difference: {
+      title: 'Where the budget goes',
+      first: 'We split the estimate into the first usable release, optional extensions and ongoing costs. Existing authentication, data and billing tools can often stay in place. Reusing them cuts integration work and avoids a second migration.',
+      second: 'For an AI feature we compare small and large models on the same examples. We count model calls, retries, hosting and the time people spend fixing errors. A cheaper call can still cost more per completed task.',
+      life: 'Copper sails catch the last of the sun as a runner crosses the volcanic ridge.'
+    },
+    shift: {
+      title: 'How we measure the difference',
+      first: 'Before the pilot, record how many invoices arrive, how long each takes and how many need correction. Separate time in the queue from hands-on work. A short task can still delay payment for days.',
+      second: 'After launch, compare similar batches. Subtract review time, corrections and operating costs from the savings. If approvals still take too long, change the routing before spending more on extraction.',
+      life: 'On the blue ice, a silver pup learns to recognise its parent by touch.'
+    },
+    faq: {
+      title: 'What to bring to a first call',
+      first: 'A description of the bottleneck, who owns it and one example with sensitive details removed are enough. Tell us which tools must stay, where data may be processed and what a useful first release would let someone do.',
+      second: 'Ask us which assumption could change the price, what we would cut to ship earlier and what happens if the model fails. Those answers help you compare proposals and decide whether to proceed.',
+      life: 'A jewel-winged moth carries golden pollen between night-blooming flowers.'
+    }
+  },
   ascent: {
     climbTitle: "The ascent",
     close: "Close",

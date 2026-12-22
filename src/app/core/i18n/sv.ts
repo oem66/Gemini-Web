@@ -1,6 +1,51 @@
 import { SiteContent } from './types';
 
 export const sv: SiteContent = {
+  studio: {
+    impact: 'Effekt',
+    descend: 'Utforska ytan',
+    back: 'Tillbaka i omlopp',
+    fiction: 'Påhittat liv',
+    orbit: 'Ett varv',
+    days: 'jorddygn',
+    next: 'Nästa värld',
+    studio: {
+      title: 'Så utvecklar vi med AI',
+      first: 'Visa en beställning, ett supportärende eller ett krångligt kalkylark. Vi följer arbetet för att se vem som fattar besluten, var väntetid uppstår och vilka fel som kostar pengar.',
+      second: 'Du arbetar med utvecklarna som fattar produktbesluten. AI hjälper dem att kartlägga koden, jämföra gränssnitt och skriva utkast till ändringar och tester. De granskar ändringarna och visar ett fungerande flöde medan det fortfarande är billigt att byta riktning.',
+      life: 'Ovanför fallen glider genomskinliga rockor på varm luft mellan öarna.'
+    },
+    services: {
+      title: 'När en modell lönar sig',
+      first: 'En modell kan hitta ett ordernummer även om leverantörerna utformar sina fakturor olika. Vanlig kod kontrollerar valuta, summor och dubbletter till lägre kostnad.',
+      second: 'Vi delar upp arbetet. Vid osäkerhet ser en granskare dokumentet bredvid förslaget. Ni kan lägga till leverantörer utan att bygga om attestflödet eller betala en modell för att räkna.',
+      life: 'Under röda trädkronor vadar en hjord med solfjäderformade kammar mot det sista ljuset.'
+    },
+    approach: {
+      title: 'Vad vi testar innan ni investerar',
+      first: 'Ta med typiska exempel och ett fall som gick fel. Vi gör om dem till acceptanstester tillsammans. En dubblett ska stoppas, en saknad order ska gå till en människa och varje matchning ska visa sin källa.',
+      second: 'Vi provar ett litet flöde med exempeldata innan vi kopplar in era system. AI tar fram förslag på kopplingar och testvarianter parallellt. En utvecklare kontrollerar behörigheter, fel och återställning. Ni bestämmer om piloten ska utökas.',
+      life: 'Glasmaneter svävar genom revet med lysande trådar i strömmen.'
+    },
+    difference: {
+      title: 'Vad budgeten går till',
+      first: 'Vi delar upp kostnaden i en första användbar version, möjliga tillägg och löpande drift. Befintlig inloggning, datalagring och fakturering kan ofta behållas. Det sparar integrationsarbete och en extra flytt.',
+      second: 'Vi jämför små och stora modeller på samma exempel. Vi räknar anrop, nya försök, drift och tid för rättningar. Ett billigare anrop kan bli dyrare per slutförd uppgift.',
+      life: 'Kopparfärgade segel fångar det sista solljuset på vulkanryggen.'
+    },
+    shift: {
+      title: 'Så mäter vi skillnaden',
+      first: 'Före piloten räknar ni fakturor, tidsåtgång och rättningar. Separera kötid från arbetstid. Även ett kort moment kan försena betalningen i flera dagar.',
+      second: 'Jämför liknande grupper efter lanseringen. Dra av granskning, rättningar och drift från besparingen. Om attesteringen tar för lång tid ändrar vi först vem som får uppgiften innan vi lägger mer på att läsa ut data.',
+      life: 'På den blå isen lär sig en silvergrå unge att känna igen sin förälder genom beröring.'
+    },
+    faq: {
+      title: 'Inför första samtalet',
+      first: 'Beskriv flaskhalsen, vem som ansvarar för arbetet och ett anonymiserat exempel. Berätta vilka verktyg ni behöver behålla, var data får behandlas och vad den första versionen ska göra möjligt.',
+      second: 'Fråga vad som kan ändra priset, vad vi skulle stryka för att leverera tidigare och vad som händer om modellen gör fel. Svaren hjälper er att jämföra förslag.',
+      life: 'En skimrande nattfjäril bär gyllene pollen mellan nattblommorna.'
+    }
+  },
   ascent: {
     climbTitle: "Uppstigningen",
     close: "Stäng",

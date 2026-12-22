@@ -82,7 +82,29 @@ export interface Chapter {
   action: string;
 }
 
+interface StudioStory {
+  title: string;
+  first: string;
+  second: string;
+  life: string;
+}
+
 export interface SiteContent {
+  studio: {
+    impact: string;
+    descend: string;
+    back: string;
+    fiction: string;
+    orbit: string;
+    days: string;
+    next: string;
+    studio: StudioStory;
+    services: StudioStory;
+    approach: StudioStory;
+    difference: StudioStory;
+    shift: StudioStory;
+    faq: StudioStory;
+  };
   ascent: {
     climbTitle: string;
     close: string;

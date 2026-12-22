@@ -1,6 +1,51 @@
 import { SiteContent } from './types';
 
 export const it: SiteContent = {
+  studio: {
+    impact: 'Impatto',
+    descend: 'Esplora la superficie',
+    back: 'Torna in orbita',
+    fiction: 'Vita immaginaria',
+    orbit: 'Un’orbita',
+    days: 'giorni terrestri',
+    next: 'Prossimo mondo',
+    studio: {
+      title: 'Come sviluppiamo con l’IA',
+      first: 'Mostraci un ordine recente, una richiesta di assistenza o un foglio di calcolo complicato. Seguiamo il lavoro per capire chi decide, quanto si aspetta e dove un errore costa denaro.',
+      second: 'Lavori con gli ingegneri che prendono le decisioni sul prodotto. L’IA li aiuta a esplorare il codice, confrontare interfacce e preparare modifiche e test. Verificano il codice e ti mostrano un flusso funzionante quando cambiare direzione costa ancora poco.',
+      life: 'Sopra le cascate, mante traslucide planano sulle correnti calde tra le isole.'
+    },
+    services: {
+      title: 'Quando serve un modello',
+      first: 'Un modello può trovare il numero d’ordine su fatture con impaginazioni diverse. Il codice tradizionale verifica valuta, totali e duplicati a un costo inferiore.',
+      second: 'Separiamo i compiti. Nei casi dubbi, una persona confronta il documento con la registrazione proposta. Puoi aggiungere fornitori senza rifare le approvazioni o pagare un modello per le somme.',
+      life: 'Sotto le chiome cremisi, una mandria dalle creste a ventaglio segue l’ultima luce.'
+    },
+    approach: {
+      title: 'Cosa testiamo prima di investire',
+      first: 'Porta esempi tipici e un caso problematico. Insieme li trasformiamo in test di accettazione. Una fattura doppia va bloccata, un ordine mancante va segnalato a una persona e ogni corrispondenza deve indicare la fonte.',
+      second: 'Proviamo un flusso con dati di esempio prima di collegarlo ai sistemi reali. L’IA prepara in parallelo connettori e varianti dei test. Un ingegnere verifica permessi, errori e ripristino. Il tuo team decide se estendere il progetto.',
+      life: 'Meduse di vetro attraversano la barriera lasciando filamenti luminosi nella corrente.'
+    },
+    difference: {
+      title: 'Come si divide il budget',
+      first: 'Distinguiamo il costo della prima versione utilizzabile, delle estensioni e della gestione. Mantenere gli strumenti di accesso, dati e fatturazione riduce il lavoro di integrazione ed evita una seconda migrazione.',
+      second: 'Confrontiamo modelli piccoli e grandi sugli stessi esempi. Contiamo chiamate, tentativi, hosting e tempo di correzione. Una chiamata meno cara può costare di più per attività completata.',
+      life: 'Sulla cresta vulcanica, le vele color rame di un corridore catturano l’ultimo sole.'
+    },
+    shift: {
+      title: 'Come misuriamo il risultato',
+      first: 'Prima del progetto pilota registra il numero di fatture, i tempi e le correzioni. Separa l’attesa dal lavoro effettivo. Anche una procedura breve può ritardare un pagamento di giorni.',
+      second: 'Dopo il lancio confronta gruppi simili. Sottrai i costi di controllo, correzione e gestione dal risparmio. Se le approvazioni sono ancora lente, cambia il percorso prima di spendere di più per l’estrazione.',
+      life: 'Sul ghiaccio azzurro, un piccolo dal pelo argentato impara a riconoscere il genitore al tatto.'
+    },
+    faq: {
+      title: 'Preparare il primo incontro',
+      first: 'Bastano il problema, la persona responsabile e un esempio anonimo. Dicci quali strumenti conservare, dove si possono elaborare i dati e cosa deve permettere di fare la prima versione.',
+      second: 'Chiedici quale ipotesi può cambiare il prezzo, cosa taglieremmo per consegnare prima e cosa succede se il modello sbaglia. Potrai confrontare meglio le proposte.',
+      life: 'Una falena dalle ali iridescenti trasporta polline dorato fra i fiori notturni.'
+    }
+  },
   ascent: {
     climbTitle: "La salita",
     close: "Chiudi",

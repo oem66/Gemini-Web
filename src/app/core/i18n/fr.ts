@@ -1,6 +1,51 @@
 import { SiteContent } from './types';
 
 export const fr: SiteContent = {
+  studio: {
+    impact: 'Impact',
+    descend: 'Explorer la surface',
+    back: 'Retour en orbite',
+    fiction: 'Vie imaginaire',
+    orbit: 'Une orbite',
+    days: 'jours terrestres',
+    next: 'Monde suivant',
+    studio: {
+      title: 'Comment nous développons avec l’IA',
+      first: 'Montrez-nous une commande récente, un ticket ou un tableur complexe. Nous suivons le travail de votre équipe pour repérer les décisions, les temps d’attente et les erreurs coûteuses.',
+      second: 'Vous travaillez avec les ingénieurs qui prennent les décisions produit. L’IA les aide à explorer le code, à comparer les interfaces et à préparer les modifications et les tests. Ils vérifient chaque changement et vous montrent un parcours fonctionnel quand il est encore peu coûteux de changer de cap.',
+      life: 'Au-dessus des cascades, des raies translucides glissent dans l’air chaud entre les îles.'
+    },
+    services: {
+      title: 'Quand un modèle est utile',
+      first: 'Un modèle peut repérer le numéro de commande sur des factures aux formats variés. Du code classique vérifie à moindre coût la devise, les totaux et les doublons.',
+      second: 'Nous séparons ces tâches. En cas de doute, une personne compare le document au résultat proposé. Vous pouvez ajouter des fournisseurs sans refaire le circuit de validation ni payer un modèle pour calculer des sommes.',
+      life: 'Sous les arbres rouges, un troupeau aux crêtes en éventail suit les derniers rayons de lumière.'
+    },
+    approach: {
+      title: 'Ce que nous testons avant d’investir',
+      first: 'Apportez des exemples typiques et un cas qui a échoué. Nous en tirons des tests de validation. Un doublon doit être bloqué, une commande manquante signalée à une personne et chaque correspondance justifiée par sa source.',
+      second: 'Nous testons un parcours avec des données fictives avant de le connecter à vos systèmes. L’IA prépare en parallèle les interfaces et les variantes de tests. Un ingénieur vérifie les droits, les échecs et le retour en arrière. Votre équipe décide de la suite.',
+      life: 'Des méduses de verre traversent le récif en laissant des filaments lumineux dans le courant.'
+    },
+    difference: {
+      title: 'Où va le budget',
+      first: 'Le devis distingue première version utilisable, extensions possibles et coûts récurrents. Garder vos outils de connexion, de données et de facturation réduit le travail d’intégration et évite une seconde migration.',
+      second: 'Nous comparons petits et grands modèles sur les mêmes exemples. Nous comptons les appels, les nouvelles tentatives, l’hébergement et les corrections humaines. Un appel moins cher peut revenir plus cher par tâche terminée.',
+      life: 'Sur la crête volcanique, les voiles cuivrées d’un coureur captent le dernier soleil.'
+    },
+    shift: {
+      title: 'Mesurer les gains',
+      first: 'Avant le pilote, relevez le volume de factures, le temps de traitement et les corrections. Distinguez attente et travail effectif. Une tâche rapide peut retarder le paiement de plusieurs jours.',
+      second: 'Après le lancement, comparez des lots similaires. Déduisez le contrôle, les corrections et les frais de fonctionnement des économies. Si la validation reste lente, revoyez le circuit avant d’investir dans l’extraction.',
+      life: 'Sur la glace bleue, un petit au pelage argenté apprend à reconnaître son parent au toucher.'
+    },
+    faq: {
+      title: 'Préparer le premier échange',
+      first: 'Décrivez le blocage, qui en est responsable et un exemple anonymisé. Précisez les outils à conserver, les lieux de traitement autorisés et ce que la première version doit permettre de faire.',
+      second: 'Demandez quelle hypothèse pourrait modifier le prix, ce que nous retirerions pour livrer plus tôt et comment réagir si le modèle échoue. Vous pourrez mieux comparer les offres.',
+      life: 'Un papillon aux ailes irisées transporte du pollen doré entre les fleurs nocturnes.'
+    }
+  },
   ascent: {
     climbTitle: "L’ascension",
     close: "Fermer",

@@ -1,6 +1,51 @@
 import { SiteContent } from './types';
 
 export const no: SiteContent = {
+  studio: {
+    impact: 'Effekt',
+    descend: 'Utforsk overflaten',
+    back: 'Tilbake i bane',
+    fiction: 'Tenkt liv',
+    orbit: 'Ett omløp',
+    days: 'jorddøgn',
+    next: 'Neste verden',
+    studio: {
+      title: 'Slik utvikler vi med KI',
+      first: 'Vis oss en bestilling, en supportsak eller et krevende regneark. Vi følger arbeidet for å se hvem som tar beslutningene, hvor folk venter og hvilke feil som koster penger.',
+      second: 'Du jobber med utviklerne som tar produktbeslutningene. KI hjelper dem med å kartlegge kode, sammenligne grensesnitt og lage utkast til endringer og tester. De går gjennom endringene og viser deg en fungerende løsning mens det ennå er billig å endre kurs.',
+      life: 'Over fossene svever gjennomsiktige skater i varm luft mellom øyene.'
+    },
+    services: {
+      title: 'Når en modell lønner seg',
+      first: 'En modell kan finne bestillingsnummeret selv om leverandørene utformer fakturaene ulikt. Vanlig kode kan kontrollere valuta, summer og duplikater til en lavere kostnad.',
+      second: 'Vi skiller oppgavene. Ved tvil ser en saksbehandler dokumentet ved siden av forslaget. Du kan legge til leverandører uten å bygge om godkjenningen eller betale en modell for å regne.',
+      life: 'Under røde trekroner vasser en flokk med vifteformede kammer mot det siste lyset.'
+    },
+    approach: {
+      title: 'Hva vi tester før du investerer',
+      first: 'Ta med typiske eksempler og en sak som gikk galt. Sammen gjør vi dem om til akseptansetester. En dobbeltfaktura skal stoppes, en manglende bestilling skal varsles til en person, og koblingen skal vise kilden.',
+      second: 'Vi prøver en avgrenset arbeidsflyt med eksempeldata før vi kobler til systemene. KI lager utkast til integrasjoner og testvarianter parallelt. En utvikler kontrollerer tilganger, feil og tilbakeføring. Dere avgjør om piloten skal utvides.',
+      life: 'Glassmaneter svever gjennom revet med lysende tråder i strømmen.'
+    },
+    difference: {
+      title: 'Hva budsjettet går til',
+      first: 'Vi deler anslaget i første brukbare versjon, mulige utvidelser og drift. Ofte kan dere beholde innloggingen, datakildene og fakturasystemet. Det gir mindre integrasjonsarbeid og sparer en ekstra flytting.',
+      second: 'Vi sammenligner små og store modeller på de samme eksemplene. Vi regner med kall, nye forsøk, drift og tiden folk bruker på retting. Et billigere kall kan koste mer per fullførte oppgave.',
+      life: 'Kobberfargede seil fanger siste solstråle på vulkanryggen.'
+    },
+    shift: {
+      title: 'Slik måler vi effekten',
+      first: 'Før piloten teller dere fakturaer, tidsbruk og antall rettelser. Skill ventetid fra arbeidstid. En kort oppgave kan forsinke betalingen i flere dager.',
+      second: 'Sammenlign lignende grupper etter lansering. Trekk kontroll, rettelser og drift fra besparelsen. Hvis godkjenningen fortsatt tar tid, endrer vi hvem som får oppgaven før vi bruker mer på å hente ut data.',
+      life: 'På blå is lærer en sølvgrå unge å kjenne igjen forelderen ved berøring.'
+    },
+    faq: {
+      title: 'Til første samtale',
+      first: 'Beskriv flaskehalsen, hvem som eier prosessen og et anonymisert eksempel. Fortell hvilke verktøy dere må beholde, hvor data kan behandles og hva den første versjonen må gjøre mulig.',
+      second: 'Spør hva som kan endre prisen, hva vi ville kuttet for å levere før og hva som skjer hvis modellen feiler. Svarene gjør det enklere å sammenligne tilbud.',
+      life: 'En nattsvermer med skimrende vinger bærer gyllent pollen mellom nattblomstene.'
+    }
+  },
   ascent: {
     climbTitle: "Oppstigningen",
     close: "Lukk",

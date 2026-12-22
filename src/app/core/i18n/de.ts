@@ -1,6 +1,51 @@
 import { SiteContent } from './types';
 
 export const de: SiteContent = {
+  studio: {
+    impact: 'Wirkung',
+    descend: 'Oberfläche erkunden',
+    back: 'Zurück in die Umlaufbahn',
+    fiction: 'Erdachtes Leben',
+    orbit: 'Ein Umlauf',
+    days: 'Erdtage',
+    next: 'Nächste Welt',
+    studio: {
+      title: 'So entwickeln wir mit KI',
+      first: 'Zeigen Sie uns einen aktuellen Auftrag, ein Support-Ticket oder eine komplizierte Tabelle. Gemeinsam verfolgen wir die Entscheidungen und Wartezeiten und klären, wo Fehler Geld kosten.',
+      second: 'Sie arbeiten direkt mit den Entwicklern, die über das Produkt entscheiden. KI hilft ihnen, bestehenden Code zu verstehen, Entwürfe zu vergleichen und Änderungen und Tests vorzubereiten. Sie prüfen den Code und zeigen Ihnen früh einen funktionierenden Ablauf, solange Änderungen wenig kosten.',
+      life: 'Über den Wasserfällen gleiten durchscheinende Rochen in der warmen Luft zwischen den Inseln.'
+    },
+    services: {
+      title: 'Wann sich ein Modell lohnt',
+      first: 'Bei einer Lieferantenrechnung kann ein Modell die Bestellnummer trotz wechselnder Layouts erkennen. Währung, Summen und doppelte Einträge prüft herkömmlicher Code günstiger.',
+      second: 'Wir trennen diese Aufgaben. Bei unklarer Zuordnung sieht ein Prüfer den Beleg neben dem vorgeschlagenen Eintrag. Neue Lieferanten lassen sich aufnehmen, ohne die Freigabe neu zu bauen oder ein Modell für Rechenaufgaben zu bezahlen.',
+      life: 'Unter roten Baumkronen watet eine Herde mit fächerförmigem Kopfschmuck dem letzten Licht nach.'
+    },
+    approach: {
+      title: 'Was wir vor der Investition testen',
+      first: 'Bringen Sie typische Beispiele und einen Fehlerfall mit. Daraus entwickeln wir gemeinsam Abnahmetests. Eine doppelte Rechnung muss gestoppt werden, eine fehlende Bestellung geht an einen Menschen und jede Zuordnung braucht einen Beleg.',
+      second: 'Wir testen einen kleinen Ablauf mit Beispieldaten vor der Anbindung an Live-Systeme. KI entwirft parallel Schnittstellen und Testfälle. Ein Entwickler prüft Zugriffsrechte, Fehlerfälle und die Rückkehr zur alten Version. Sie entscheiden über den Ausbau.',
+      life: 'Gläserne Quallen treiben durch das Riff und ziehen leuchtende Fäden hinter sich her.'
+    },
+    difference: {
+      title: 'Wofür Sie bezahlen',
+      first: 'Wir trennen die erste nutzbare Version, optionale Erweiterungen und laufende Kosten. Bestehende Systeme für Anmeldung, Daten und Abrechnung bleiben oft erhalten. Das spart Integrationsaufwand und vermeidet eine zweite Migration.',
+      second: 'Wir vergleichen kleine und große Modelle anhand derselben Beispiele. Wir zählen Aufrufe, Wiederholungen, Hosting und Korrekturzeit. Ein günstigerer Aufruf kann pro erledigter Aufgabe mehr kosten.',
+      life: 'Auf dem Vulkanrücken fangen kupferne Segel die letzten Sonnenstrahlen ein.'
+    },
+    shift: {
+      title: 'So messen wir den Nutzen',
+      first: 'Erfassen Sie vor dem Pilotprojekt Rechnungsvolumen, Bearbeitungszeit und Korrekturen. Trennen Sie Wartezeit von Arbeitszeit. Auch eine kurze Aufgabe kann eine Zahlung um Tage verzögern.',
+      second: 'Vergleichen Sie nach dem Start ähnliche Gruppen. Ziehen Sie Prüfaufwand, Korrekturen und Betriebskosten von der Ersparnis ab. Dauern Freigaben weiter zu lange, ändern wir zuerst die Zuweisung.',
+      life: 'Auf dem blauen Eis lernt ein silbernes Jungtier, seine Mutter durch Berührung zu erkennen.'
+    },
+    faq: {
+      title: 'Das erste Gespräch',
+      first: 'Ein Engpass, eine zuständige Person und ein anonymisiertes Beispiel reichen. Welche Systeme müssen bleiben, wo dürfen Daten verarbeitet werden und was soll die erste Version ermöglichen?',
+      second: 'Fragen Sie uns, welche Annahme den Preis beeinflusst, was wir für einen früheren Start weglassen und was bei Modellausfällen passiert. So können Sie Angebote besser vergleichen.',
+      life: 'Ein schillernder Falter trägt goldenen Pollen von einer Nachtblüte zur nächsten.'
+    }
+  },
   ascent: {
     climbTitle: "Der Aufstieg",
     close: "Schließen",
