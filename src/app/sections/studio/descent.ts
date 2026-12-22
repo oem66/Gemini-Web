@@ -1,6 +1,6 @@
 import { clamp, smooth } from '../../ascent/geometry';
 
-// One viewport of native scroll takes the visitor from orbit to the surface.
+// Scrolling past the introduction takes the visitor from orbit to the surface.
 // A brief overlap hides the seam between the globe and its habitat.
 export function descent(progress: number, reduced: boolean) {
   if (reduced) {
@@ -34,11 +34,20 @@ export function createDescent(
   let frame = 0;
   let current = -1;
   let height = 0;
+  let width = 0;
+  let lastY = 0;
 
   function draw() {
     frame = 0;
     if (!height) return;
+    // A shorter document can clamp scrollTop before ResizeObserver runs.
+    // Keep the last reading position until the new offsets are available.
+    if (width !== viewport.clientWidth || height !== viewport.clientHeight) {
+      measure();
+      return;
+    }
     const y = viewport.scrollTop;
+    lastY = y;
     let index = scenes.length - 1;
     while (index > 0 && scenes[index].top > y + height * 0.42) index--;
     if (index >= 0 && index !== current) {
@@ -70,13 +79,31 @@ export function createDescent(
   }
 
   function measure() {
+    // Rotation reflows every preceding story. Anchor the current orbit or
+    // reading position to its new size without moving it on disclosure toggles.
+    const active = scenes[current];
+    const resized = height !== viewport.clientHeight || width !== viewport.clientWidth;
+    width = viewport.clientWidth;
     height = viewport.clientHeight;
     if (!height) return;
+    let crossing = 0;
+    let reading = 0;
+    if (active && resized) {
+      const previous = lastY - active.top;
+      // Smooth scrolling can finish a few CSS pixels short during rotation.
+      const offset = Math.abs(previous - active.crossing) < 6 ? active.crossing : previous;
+      crossing = Math.min(1, offset / active.crossing);
+      reading = Math.max(0, offset - active.crossing) / (active.height - active.crossing);
+    }
     for (const scene of scenes) {
       scene.top = scene.world.offsetTop;
       scene.height = scene.world.offsetHeight;
       scene.crossing = scene.hero.offsetHeight;
       scene.progress = -1;
+    }
+    if (active && resized) {
+      const top = active.top + crossing * active.crossing + reading * (active.height - active.crossing);
+      viewport.scrollTo({ top, behavior: 'instant' });
     }
     requestDraw();
   }
@@ -88,6 +115,7 @@ export function createDescent(
 
   return {
     enter(index: number) {
+      current = -1;
       measure();
       current = index;
       viewport.scrollTo({ top: scenes[index].top, behavior: 'instant' });

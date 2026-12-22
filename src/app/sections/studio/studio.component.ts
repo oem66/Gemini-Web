@@ -4,6 +4,7 @@ import {
   ElementRef,
   NgZone,
   computed,
+  effect,
   inject,
   input,
   output,
@@ -66,6 +67,10 @@ export class StudioComponent {
   });
 
   constructor() {
+    effect(() => {
+      this.reduced();
+      this.zone.runOutsideAngular(() => this.director?.measure());
+    });
     inject(DestroyRef).onDestroy(() => this.stop());
   }
 
