@@ -334,3 +334,117 @@ footer p {
   width: 100%;
   margin-bottom: 0;
 }
+
+@media (max-width: 1050px), (max-height: 540px) {
+  .mast {
+    padding-left: var(--gutter);
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .wordmark { min-height: 64px; }
+  .project {
+    margin-left: auto;
+    max-width: 48%;
+    padding-inline: 1rem;
+    font-size: .85rem;
+  }
+  nav {
+    order: 1;
+    flex: 0 0 calc(100% + max(2.5vw, env(safe-area-inset-right), 14px) + 60px);
+    padding-right: var(--gutter);
+    gap: 1.45rem;
+  }
+  nav a {height: 44px;}
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .mast {
+    flex-wrap: nowrap;
+    padding-left: 1rem;
+  }
+  .project {display:none;}
+  nav {flex: 1; padding-right: 0;}
+  .orbit {padding-block: 1.25rem;}
+  .globe {width: min(44vw, 65cqh);top:36%;}
+  .planet-label {bottom: 3cqh;}
+  h2 {font-size: clamp(2rem, 8cqh, 3.4rem);}
+  .descend {margin-top: .8rem;}
+}
+@media (max-width: 670px) and (orientation: portrait) {
+  .mast {gap: 0 .6rem;}
+  .wordmark {font-size: clamp(1.25rem, 6.2vw, 1.7rem);}
+  .project {padding-inline: .6rem; font-size: .8rem;}
+}
+@media (max-aspect-ratio: 10/11), (max-width: 670px) and (orientation: portrait) {
+  .world { --disc: clamp(10rem, min(73vw, 39cqh), 32rem); }
+  .space {
+    background-position: center, 50% -27cqh, center;
+    background-repeat: repeat, no-repeat, no-repeat;
+  }
+  .globe {
+    left: 50%;
+    width: var(--disc);
+    top: calc(var(--disc) / 2 + 1cqh);
+    transform-origin: 50% 42%;
+  }
+  .planet-label {
+    width: 100%;
+    left: 0;
+    top: calc(var(--disc) + 1cqh);
+    bottom: auto;
+    transform: none;
+  }
+  .planet-label span {
+    font-size: clamp(.7rem, 3.05vw, .9rem);
+    margin-top: .12rem;
+  }
+  .orbit {
+    padding: calc(var(--disc) + 5rem) 0 5cqh;
+  }
+  .opening {
+    width: 100%;
+    padding-inline: var(--gutter);
+    position: relative;
+    isolation: isolate;
+  }
+  .opening::before {
+    content: '';
+    position: absolute;
+    inset: -3rem 0;
+    z-index: -1;
+    background: linear-gradient(transparent, #040b16e8 3rem calc(100% - 3rem), transparent);
+    opacity: calc(1 - var(--label, 1));
+  }
+  .eyeline {font-size: .77rem;}
+  h2 {
+    font-size: clamp(2.25rem, min(11vw, 7.4cqh), 5rem);
+    margin-block: .2em .32em;
+  }
+  .intro {font-size: clamp(1rem, 2.5vw, 1.2rem); line-height: 1.45;}
+  .descend {margin-top: 1.1rem;}
+  .habitat picture {inset: 0 0 auto; height: 63cqh;}
+  .mist {
+    background: linear-gradient(transparent 35%, #040b16b3 47%, var(--bg) 63%);
+  }
+  .surface {
+    display: block;
+    padding: 45cqh 0 0;
+  }
+  aside {
+    position: relative;
+    top: auto;
+    padding: 1rem var(--gutter) 2rem;
+    max-width: none;
+    font-size: .95rem;
+    text-shadow: 0 1px 4px #040b16;
+    background: linear-gradient(transparent, var(--bg));
+  }
+  .details {padding: 1rem var(--gutter) max(2rem,env(safe-area-inset-bottom)); background: var(--bg);}
+  h3 {font-size: clamp(2rem, 6vw, 3rem);}
+}
+@media (max-width: 520px) {
+  .compare {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .compare p + p {margin-top: 0;}
+}
