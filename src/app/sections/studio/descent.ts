@@ -24,6 +24,7 @@ export function createDescent(
   const scenes = Array.from(viewport.querySelectorAll<HTMLElement>('.world'), (world) => ({
     world,
     hero: world.querySelector<HTMLElement>('.orbit')!,
+    caption: world.querySelector<HTMLElement>('aside')!,
     stage: world.querySelector<HTMLElement>('.scene')!,
     top: 0,
     height: 0,
@@ -50,7 +51,13 @@ export function createDescent(
       const progress = clamp(offset / scene.crossing);
       if (scene.progress === progress) continue;
       scene.progress = progress;
-      const { scale, planet, life } = descent(progress, reduced());
+      const staticView = reduced();
+      const { scale, planet, life } = descent(progress, staticView);
+      // Fade the orbital data before it would cross the illuminated limb.
+      const label = staticView ? Number(progress < 0.15) : 1 - smooth(clamp(progress / 0.19));
+      scene.hero.style.setProperty('--label', String(label));
+      scene.hero.classList.toggle('departed', !label);
+      scene.caption.style.opacity = String(staticView ? life : smooth(clamp((progress - 0.7) / 0.2)));
       const style = scene.stage.style;
       style.setProperty('--zoom', String(scale));
       style.setProperty('--orbital', String(planet));
