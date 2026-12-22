@@ -119,7 +119,7 @@ nav a[aria-current],
   background:
     url('/assets/studio/starlight.webp') center / 1440px auto,
     radial-gradient(
-      ellipse 46% 77% at 73% 44%,
+      ellipse 46% 77% at var(--center, 73% 44%),
       color-mix(in srgb, var(--tint) 52%, transparent),
       transparent 83%
     ),
@@ -198,6 +198,12 @@ h3 {
   white-space: pre-line;
   overflow-wrap: anywhere;
   margin: 0.26em 0;
+}
+// These headings receive programmatic focus for screen readers. Keep the
+// focus ring on interactive controls and out of the opening composition.
+h2[tabindex='-1']:focus,
+h3[tabindex='-1']:focus {
+  outline: none;
 }
 h2 span,
 h3 span {
@@ -426,7 +432,7 @@ footer p {
     order: 1;
     flex: 0 0 calc(100% + max(2.5vw, env(safe-area-inset-right), 14px) + 60px);
     padding-right: var(--gutter);
-    gap: 1rem;
+    gap: clamp(0.62rem, 2.6vw, 1rem);
     font-size: 0.86rem;
   }
   nav a {
@@ -493,11 +499,7 @@ footer p {
     --disc: clamp(10rem, min(73vw, 39cqh), 32rem);
   }
   .space {
-    background-position:
-      center,
-      -23cqw -23cqh,
-      center;
-    background-repeat: repeat, no-repeat, no-repeat;
+    --center: 50% calc(var(--disc) / 2 + 1cqh);
   }
   .globe {
     left: 50%;
