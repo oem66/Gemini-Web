@@ -193,7 +193,8 @@
   #modal
   [attr.data-page]="panel()"
   [attr.aria-label]="dialogLabel()"
-  [class.wide]="studio() || panel() === 'route'"
+  [class.expedition]="studio()"
+  [class.wide]="panel() === 'route'"
   (cancel)="$event.preventDefault(); close()"
   (keydown)="trap($event)"
   (click)="backdrop($event)"
@@ -283,7 +284,14 @@
         >{{ a().motion }}</label
       >
     </section>
-    <app-studio [hidden]="!studio()" [page]="panel()" (navigate)="open($event)" (process)="jump(1)" />
+    <app-studio
+      [hidden]="!studio()"
+      [page]="panel()"
+      [reduced]="reduced()"
+      (scrolled)="studioScrolled($event)"
+      (navigate)="open($event)"
+      (process)="jump(1)"
+    />
     <app-contact [hidden]="panel() !== 'contact'" />
   </div>
 </dialog>

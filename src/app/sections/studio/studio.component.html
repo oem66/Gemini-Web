@@ -1,114 +1,206 @@
-<nav [attr.aria-label]="t().footer.exploreLabel">
-  @for (link of links(); track link.id) {
-    <a
-      [href]="'#' + link.id"
-      [attr.aria-current]="page() === link.id ? 'page' : null"
-      (click)="$event.preventDefault(); navigate.emit(link.id)"
-      >{{ link.label }}</a
-    >
-  }
-</nav>
-<section id="studio" [hidden]="page() !== 'studio'">
-  <h2>{{ t().ascent.small }}<br />{{ t().ascent.big }}<span>.</span></h2>
-  <p>{{ t().ascent.description }}</p>
-  <p>{{ t().ascent.people }}</p>
-  <button class="more" (click)="navigate.emit('services')">{{ t().services.title }} ↗</button>
-</section>
-
-<section id="services" [hidden]="page() !== 'services'">
-  <h2>{{ t().services.title }}<span>.</span></h2>
-  <p>{{ t().services.copy }}</p>
-  @for (service of t().services.items; track service.key) {
-    <details (toggle)="viewed($event, service.key)">
-      <summary>{{ service.name }}</summary>
-      <p>{{ service.summary }}</p>
-      <ul>
-        @for (point of service.points; track $index) {
-          <li>{{ point }}</li>
-        }
-      </ul>
-      <div class="example">
-        <strong>{{ t().services.consoleLabel }}</strong>
-        <ol>
-          @for (line of service.log; track $index) {
-            <li [style.--line-number]="$index">{{ line }}</li>
-          }
-        </ol>
-        <strong>{{ service.result }}</strong>
-        <small>{{ t().services.consoleNote }}</small>
-      </div>
-    </details>
-  }
-</section>
-
-<section id="approach" [hidden]="page() !== 'approach'">
-  <h2>{{ t().approach.title }}<span>.</span></h2>
-  <p>{{ t().approach.copy }}</p>
-  <ol class="steps">
-    @for (step of t().approach.steps; track $index) {
-      <li>
-        <h3>{{ step.name }}</h3>
-        <p>{{ step.description }}</p>
-        <p class="accent">{{ t().approach.deliverableLabel }} · {{ step.deliverable }}</p>
-      </li>
+<header class="mast">
+  <button class="wordmark" (click)="navigate.emit('studio')" [attr.aria-label]="t().ascent.about">
+    <svg viewBox="0 0 49 36" aria-hidden="true"><use href="#brand" /></svg>gemini
+  </button>
+  <nav #nav [attr.aria-label]="t().footer.exploreLabel">
+    @for (world of worlds(); track world.id) {
+      <a
+        [href]="'#' + world.id"
+        [attr.aria-current]="page() === world.id ? 'location' : null"
+        (click)="$event.preventDefault(); navigate.emit(world.id)"
+        >{{ world.label }}</a
+      >
     }
-  </ol>
-</section>
-
-<section id="difference" [hidden]="page() !== 'difference'">
-  <h2>{{ t().difference.title }}<span>.</span></h2>
-  <p>{{ t().difference.copy }}</p>
-  <button class="more" (click)="navigate.emit('shift')">{{ t().shift.title }} ↗</button>
-  @for (row of t().difference.rows; track $index) {
-    <h3>{{ row.aspect }}</h3>
-    <div class="compare">
-      <p>
-        <small>{{ t().difference.traditionalLabel }}</small
-        >{{ row.traditional }}
-      </p>
-      <p>
-        <small>{{ t().difference.geminiLabel }}</small
-        >{{ row.gemini }}
-      </p>
-    </div>
-  }
-</section>
-
-<section id="shift" [hidden]="page() !== 'shift'">
-  <h2>{{ t().hero.title.join(' ') }}</h2>
-  <p>{{ t().hero.lead }}</p>
-  <h3>{{ t().shift.title }}</h3>
-  <p>{{ t().shift.copy }}</p>
-  @for (row of t().shift.rows; track $index) {
-    <div class="compare">
-      <p>
-        <small>{{ t().shift.problemLabel }}</small
-        >{{ row.problem }}
-      </p>
-      <p>
-        <small>{{ t().shift.outcomeLabel }}</small
-        >{{ row.outcome }}
-      </p>
-    </div>
-  }
-</section>
-
-<app-faq [hidden]="page() !== 'faq'" />
-<div class="studio-actions">
-  <a
-    href="#contact"
-    class="btn btn-primary"
-    (click)="$event.preventDefault(); navigate.emit('contact')"
+  </nav>
+  <button
+    class="project btn"
+    (click)="navigate.emit('contact')"
     data-analytics-event="cta_clicked"
-    [attr.data-analytics-location]="page()"
+    data-analytics-location="studio"
     data-analytics-target="contact"
   >
-    {{ page() === 'difference' ? t().difference.cta : t().header.cta }}</a
-  >
-  <button (click)="process.emit()">{{ t().ascent.see }}</button>
+    {{ t().header.cta }}
+  </button>
+</header>
+<div class="voyage" #viewport tabindex="0" role="region" [attr.aria-label]="t().ascent.about">
+  @for (world of worlds(); track world.id; let i = $index; let last = $last) {
+    <section
+      class="world"
+      [id]="world.id"
+      [attr.aria-labelledby]="'title-' + world.id"
+      [style.--tint]="world.glow"
+      [style.--focus]="world.focus"
+    >
+      <div class="scene" aria-hidden="true">
+        @if (active() >= 0 && i >= active() - 1 && i <= active() + 1) {
+          <div class="space">
+            <div class="globe">
+              <img
+                [src]="world.asset + '.webp'"
+                alt=""
+                decoding="async"
+                [attr.fetchpriority]="active() === i ? 'high' : 'low'"
+              />
+            </div>
+          </div>
+          <div class="habitat">
+            <picture>
+              <source media="(max-width: 640px)" [srcset]="world.asset + '-life-sm.webp'" />
+              <img [src]="world.asset + '-life.webp'" alt="" decoding="async" fetchpriority="low" />
+            </picture>
+            <div class="mist"></div>
+          </div>
+        }
+      </div>
+      <div class="content">
+        <div class="orbit">
+          <div class="opening">
+            <p class="eyeline">
+              <span>0{{ i + 1 }} / 0{{ worlds().length }}</span
+              >{{ world.label }}
+            </p>
+            <h2 tabindex="-1" [id]="'title-' + world.id">{{ world.title }}<span>.</span></h2>
+            <p class="intro">{{ world.intro }}</p>
+            <button class="btn btn-primary descend" (click)="move(i, true)">
+              <svg
+                viewBox="0 0 24 24"
+                width="19"
+                height="19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M12 3v17m-7-7 7 7 7-7" /></svg
+              >{{ t().studio.descend }}
+            </button>
+          </div>
+          <div class="planet-label">
+            <strong>{{ world.name }}</strong>
+            <span
+              >{{ t().studio.orbit }} · {{ world.period }} {{ t().studio.days }}
+              <a
+                [href]="world.source"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'NASA · ' + world.name"
+                >NASA ↗</a
+              >
+            </span>
+          </div>
+        </div>
+        <div class="surface">
+          <aside>
+            <div class="eyeline">{{ t().studio.fiction }} · {{ world.name }}</div>
+            <p>{{ world.story.life }}</p>
+          </aside>
+          <div class="details">
+            <div class="eyeline">{{ world.label }}</div>
+            <h3 class="field-notes" tabindex="-1">{{ world.story.title }}<span>.</span></h3>
+            <p>{{ world.story.first }}</p>
+            <p>{{ world.story.second }}</p>
+            @switch (world.id) {
+              @case ('studio') {
+                <button class="more" (click)="navigate.emit('services')">{{ t().services.title }} ↗</button>
+              }
+              @case ('services') {
+                @for (service of t().services.items; track service.key) {
+                  <details (toggle)="viewed($event, service.key)">
+                    <summary>{{ service.name }}</summary>
+                    <p>{{ service.summary }}</p>
+                    <ul>
+                      @for (point of service.points; track $index) {
+                        <li>{{ point }}</li>
+                      }
+                    </ul>
+                    <div class="example">
+                      <strong>{{ t().services.consoleLabel }}</strong>
+                      <ol>
+                        @for (line of service.log; track $index) {
+                          <li [style.--line-number]="$index">{{ line }}</li>
+                        }
+                      </ol>
+                      <strong>{{ service.result }}</strong>
+                      <small>{{ t().services.consoleNote }}</small>
+                    </div>
+                  </details>
+                }
+              }
+              @case ('approach') {
+                <ol class="steps">
+                  @for (step of t().approach.steps; track $index) {
+                    <li>
+                      <h4>{{ step.name }}</h4>
+                      <p>{{ step.description }}</p>
+                      <p class="accent">{{ t().approach.deliverableLabel }} · {{ step.deliverable }}</p>
+                    </li>
+                  }
+                </ol>
+              }
+              @case ('difference') {
+                <button class="more" (click)="navigate.emit('shift')">{{ t().shift.title }} ↗</button>
+                @for (row of t().difference.rows; track $index) {
+                  <h4>{{ row.aspect }}</h4>
+                  <div class="compare">
+                    <p>
+                      <small>{{ t().difference.traditionalLabel }}</small
+                      >{{ row.traditional }}
+                    </p>
+                    <p>
+                      <small>{{ t().difference.geminiLabel }}</small
+                      >{{ row.gemini }}
+                    </p>
+                  </div>
+                }
+              }
+              @case ('shift') {
+                <h4>{{ t().shift.title }}</h4>
+                @for (row of t().shift.rows; track $index) {
+                  <div class="compare">
+                    <p>
+                      <small>{{ t().shift.problemLabel }}</small
+                      >{{ row.problem }}
+                    </p>
+                    <p>
+                      <small>{{ t().shift.outcomeLabel }}</small
+                      >{{ row.outcome }}
+                    </p>
+                  </div>
+                }
+              }
+              @case ('faq') {
+                <app-faq />
+              }
+            }
+            <div class="studio-actions">
+              <a
+                href="#contact"
+                class="btn btn-primary"
+                (click)="$event.preventDefault(); navigate.emit('contact')"
+                data-analytics-event="cta_clicked"
+                [attr.data-analytics-location]="world.id"
+                data-analytics-target="contact"
+              >
+                {{ world.id === 'difference' ? t().difference.cta : t().header.cta }}
+              </a>
+              <button (click)="process.emit()">{{ t().ascent.see }}</button>
+            </div>
+            <div class="next-links">
+              <button (click)="move(i, false)">↑ {{ t().studio.back }}</button>
+              @if (!last) {
+                <button (click)="navigate.emit(worlds()[i + 1].id)">{{ t().studio.next }} ↓</button>
+              }
+            </div>
+            @if (last) {
+              <footer>
+                <p>{{ t().footer.blurb }}</p>
+                <small>© {{ year }} {{ t().footer.rights }}</small>
+                <button (click)="navigate.emit('preferences')">{{ t().footer.settingsLabel }}</button>
+              </footer>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  }
 </div>
-<footer>
-  <p>{{ t().footer.blurb }}</p>
-  <small>© {{ year }} {{ t().footer.rights }}</small>
-  <button (click)="navigate.emit('preferences')">{{ t().footer.settingsLabel }}</button>
-</footer>

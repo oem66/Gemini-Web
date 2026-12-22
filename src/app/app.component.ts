@@ -14,7 +14,8 @@ import { AnalyticsService } from './core/analytics.service';
 import { LanguageService } from './core/language.service';
 import { ThemeService, THEME_ORDER } from './core/theme.service';
 import { ContactComponent } from './sections/contact/contact.component';
-import { StudioComponent, studioPages } from './sections/studio/studio.component';
+import { StudioComponent } from './sections/studio/studio.component';
+import { studioPages } from './sections/studio/worlds';
 import { LanguageOptionsComponent } from './layout/language-options.component';
 import { earth, last, stops, worlds } from './ascent/geometry';
 import { createJourney } from './ascent/journey';
@@ -37,6 +38,7 @@ export class AppComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly analytics = inject(AnalyticsService);
   private readonly modal = viewChild.required<ElementRef<HTMLDialogElement>>('modal');
+  private readonly studioView = viewChild.required(StudioComponent);
   private journey?: ReturnType<typeof createJourney>;
   private sound?: Soundscape;
   private opener?: HTMLElement;
@@ -63,6 +65,8 @@ export class AppComponent {
     switch (this.panel()) {
       case 'route':
         return this.a().route;
+      case 'shift':
+        return this.t().studio.impact;
       case 'read':
         return this.a().read;
       case 'preferences':
@@ -135,6 +139,7 @@ export class AppComponent {
         history.pushState({ geminiDialog: true }, '', '#' + id);
       }
     }
+    if (this.studio() && !studioPages.includes(id)) this.studioView().stop();
     this.panel.set(id);
     this.analytics.trackSectionViewed(id);
     if (update)
@@ -143,7 +148,15 @@ export class AppComponent {
     this.changes.detectChanges();
     if (!modal.open) modal.showModal();
     modal.scrollTop = 0;
-    modal.querySelector<HTMLElement>('.close')?.focus({ preventScroll: true });
+    if (this.studio()) this.studioView().enter(id);
+    else modal.querySelector<HTMLElement>('.close')?.focus({ preventScroll: true });
+  }
+
+  studioScrolled(id: string) {
+    if (!this.studio() || id === this.panel()) return;
+    this.panel.set(id);
+    this.analytics.trackSectionViewed(id);
+    history.replaceState(history.state, '', '#' + id);
   }
 
   // Returning false from an Angular click binding would cancel the native
@@ -162,6 +175,7 @@ export class AppComponent {
       if (history.state?.geminiDialog) history.back();
       else history.replaceState(null, '', location.pathname + location.search);
     }
+    if (this.studio()) this.studioView().stop();
     modal.close();
     this.panel.set('');
     this.opener?.focus({ preventScroll: true });
@@ -172,7 +186,7 @@ export class AppComponent {
     if (event.key !== 'Tab') return;
     const modal = this.modal().nativeElement;
     const focusable = Array.from(
-      modal.querySelectorAll<HTMLElement>('button:enabled,a[href],input:enabled,textarea,summary')
+      modal.querySelectorAll<HTMLElement>('button:enabled,a[href],input:enabled,textarea,summary,[tabindex="0"]')
     ).filter((el) => el.tabIndex >= 0 && el.getClientRects().length);
     const first = focusable[0],
       last = focusable[focusable.length - 1];
