@@ -457,6 +457,21 @@ export const fr: SiteContent = {
         question: 'Que se passe-t-il après le lancement ?',
         answer:
           'Nous restons à vos côtés pour superviser, mesurer et améliorer. L’IA évolue vite et votre système suit : de meilleurs modèles et de nouvelles automatisations sont intégrés dès qu’ils apportent une vraie valeur.'
+      },
+      {
+        question: 'Notre application doit-elle intégrer de l’IA pour en profiter ?',
+        answer:
+          'Non. Prenons le suivi de commande sur mobile. Pendant qu’un ingénieur vérifie l’API, l’IA peut préparer les écrans pour un retard, une livraison en plusieurs colis ou une perte de connexion. Vous testez les textes et le parcours avant la fin de l’intégration. L’application peut fonctionner sans modèle et sans frais d’IA par commande.'
+      },
+      {
+        question: 'Que peut-on reporter si la date de livraison est fixe ?',
+        answer:
+          'On garde un parcours complet. Pour le suivi de commande, on commence par un statut fiable chez un seul transporteur. Les autres transporteurs, les notifications et les retours peuvent attendre. Le contrôle des accès, la gestion des erreurs et les tests font partie de la première version.'
+      },
+      {
+        question: 'Qui vérifie le code produit par un agent ?',
+        answer:
+          'Un ingénieur compare la modification au comportement convenu. Pour le suivi, on vérifie que les commandes des autres clients restent privées, que les données périmées sont signalées et qu’une requête en échec peut être relancée. Ces tests sont exécutés automatiquement à chaque modification.'
       }
     ]
   },

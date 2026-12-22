@@ -457,6 +457,21 @@ export const de: SiteContent = {
         question: 'Was passiert nach dem Launch?',
         answer:
           'Wir bleiben dabei, überwachen, messen und verbessern. KI entwickelt sich schnell, und Ihr System hält Schritt: Bessere Modelle und neue Automatisierungen kommen hinzu, sobald sie echten Mehrwert schaffen.'
+      },
+      {
+        question: 'Braucht unsere App dafür eine KI-Funktion?',
+        answer:
+          'Nein. Ein Beispiel ist die mobile Sendungsverfolgung. Während ein Entwickler die Bestellschnittstelle prüft, kann KI Ansichten für Verspätungen, Teillieferungen und Verbindungsabbrüche entwerfen. Sie testen Texte und Abläufe schon vor der Integration. Die fertige App kommt ohne Modell und ohne KI-Gebühr pro Bestellung aus.'
+      },
+      {
+        question: 'Was lässt sich bei einem festen Termin weglassen?',
+        answer:
+          'Wir liefern zuerst einen vollständigen Ablauf, etwa eine zuverlässige Statusanzeige für einen Paketdienst. Weitere Anbieter, Push-Nachrichten und Retouren können folgen, sobald Kunden ihre Bestellung verfolgen können. Zugriffsrechte, Fehlerbehandlung und Tests gehören in die erste Version.'
+      },
+      {
+        question: 'Wer prüft den Code eines KI-Agenten?',
+        answer:
+          'Ein Entwickler prüft die Änderung anhand der vereinbarten Anforderungen. Bei der Sendungsverfolgung testen wir, ob fremde Bestellungen gesperrt, veraltete Daten gekennzeichnet und fehlgeschlagene Anfragen wiederholbar sind. Diese Tests laufen bei jeder weiteren Änderung automatisch mit.'
       }
     ]
   },

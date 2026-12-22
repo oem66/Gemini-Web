@@ -457,6 +457,21 @@ export const en: SiteContent = {
         question: 'What happens after launch?',
         answer:
           'We stay on to monitor, measure and improve. AI moves fast, and your system keeps up: better models and new automations are rolled in whenever they create real value.'
+      },
+      {
+        question: 'Does our app need an AI feature to benefit?',
+        answer:
+          'No. Take mobile order tracking. While one engineer checks the order API, AI can draft screens for a delayed shipment, a split delivery and a lost connection. You can test the wording and flow before the integration is ready. The finished app can run without a model or a fee per order.'
+      },
+      {
+        question: 'What can we cut if the deadline is fixed?',
+        answer:
+          'Keep one complete task. For order tracking, ship a reliable status view for one carrier first. Add more carriers, push notifications and returns once customers can check an order. We keep access controls, error handling and tests in the first release.'
+      },
+      {
+        question: 'Who checks the code an agent writes?',
+        answer:
+          'An engineer reviews the change against the agreed behaviour. For order tracking, we test that a customer cannot open another account’s order, that stale data is labelled and that a failed request can be retried. We keep those checks in the build so the next change runs them again.'
       }
     ]
   },

@@ -61,7 +61,7 @@
           <div class="opening">
             <p class="eyeline">
               <span>0{{ i + 1 }} / 0{{ worlds().length }}</span
-              >{{ world.label }}
+              >{{ i === 0 ? t().ascent.chapters[0].tag : world.label }}
             </p>
             <h2 tabindex="-1" [id]="'title-' + world.id">{{ world.title }}<span>.</span></h2>
             <p class="intro">{{ world.intro }}</p>

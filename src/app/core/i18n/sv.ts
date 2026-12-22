@@ -457,6 +457,21 @@ export const sv: SiteContent = {
         question: 'Vad händer efter lanseringen?',
         answer:
           'Vi finns kvar för att övervaka, mäta och förbättra. AI utvecklas snabbt och ert system hänger med: bättre modeller och nya automationer läggs till så fort de ger verkligt värde.'
+      },
+      {
+        question: 'Behöver vår app en AI-funktion för att vi ska få nytta av AI?',
+        answer:
+          'Nej. Ta orderuppföljning i mobilen som exempel. Medan en utvecklare granskar order-API:et kan AI skissa på vyer för förseningar, delleveranser och tappad anslutning. Ni kan testa texter och flöden innan integrationen är klar. Den färdiga appen kan köras utan modell och utan AI-avgift per order.'
+      },
+      {
+        question: 'Vad kan vi skjuta upp om datumet är låst?',
+        answer:
+          'Vi behåller ett helt flöde. För orderuppföljning börjar vi med tillförlitlig status för en transportör. Fler transportörer, notiser och returer kan vänta tills kunderna kan följa sin order. Behörighetskontroller, felhantering och tester ingår i första versionen.'
+      },
+      {
+        question: 'Vem granskar koden som en agent skriver?',
+        answer:
+          'En utvecklare kontrollerar ändringen mot det beteende vi kommit överens om. För orderuppföljning testar vi att kunder inte kan öppna andras ordrar, att gamla uppgifter markeras och att det går att försöka igen efter ett fel. Testerna körs automatiskt vid varje ny ändring.'
       }
     ]
   },

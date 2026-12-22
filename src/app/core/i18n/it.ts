@@ -457,6 +457,21 @@ export const it: SiteContent = {
         question: 'Cosa succede dopo il lancio?',
         answer:
           'Restiamo al vostro fianco per monitorare, misurare e migliorare. L’IA evolve in fretta e il vostro sistema tiene il passo: modelli migliori e nuove automazioni arrivano non appena portano valore reale.'
+      },
+      {
+        question: 'Per avere questi vantaggi serve una funzione di IA nella nostra app?',
+        answer:
+          'No. Prendiamo il monitoraggio degli ordini da cellulare. Mentre un ingegnere verifica le API, l’IA può preparare le schermate per ritardi, consegne frazionate e perdita di connessione. Potete provare testi e percorsi prima che l’integrazione sia pronta. L’app può funzionare senza un modello e senza costi di IA per ordine.'
+      },
+      {
+        question: 'Cosa possiamo rimandare se la scadenza è fissa?',
+        answer:
+          'Manteniamo un percorso completo. Per seguire un ordine, partiamo da uno stato affidabile con un solo corriere. Gli altri corrieri, le notifiche e i resi possono arrivare quando i clienti sono già in grado di controllare l’ordine. Controlli di accesso, gestione degli errori e test restano nella prima versione.'
+      },
+      {
+        question: 'Chi verifica il codice scritto da un agente?',
+        answer:
+          'Un ingegnere confronta la modifica con il comportamento concordato. Per il monitoraggio verifichiamo che i clienti non possano aprire ordini altrui, che i dati obsoleti siano segnalati e che si possa ripetere una richiesta fallita. I test vengono eseguiti automaticamente a ogni modifica successiva.'
       }
     ]
   },

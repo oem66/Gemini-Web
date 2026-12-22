@@ -457,6 +457,21 @@ export const no: SiteContent = {
         question: 'Hva skjer etter lansering?',
         answer:
           'Vi blir med videre for å overvåke, måle og forbedre. AI utvikler seg raskt, og systemet deres holder følge: bedre modeller og nye automatiseringer legges til så snart de gir reell verdi.'
+      },
+      {
+        question: 'Må appen vår ha en KI-funksjon for at vi skal få nytte av KI?',
+        answer:
+          'Nei. Ta ordresporing på mobilen. Mens en utvikler sjekker ordre-API-et, kan KI lage utkast til skjermbilder for forsinkelser, delleveranser og brutt forbindelse. Dere kan teste tekst og flyt før integrasjonen er klar. Den ferdige appen kan kjøre uten en modell og uten KI-kostnader per ordre.'
+      },
+      {
+        question: 'Hva kan vi utsette når fristen er fast?',
+        answer:
+          'Vi beholder én komplett oppgave. For ordresporing starter vi med pålitelig status fra én transportør. Flere transportører, varsler og returer kan vente til kundene kan følge ordren sin. Tilgangskontroll, feilhåndtering og tester er med i første versjon.'
+      },
+      {
+        question: 'Hvem sjekker koden en agent skriver?',
+        answer:
+          'En utvikler sjekker endringen mot det vi har avtalt at løsningen skal gjøre. For ordresporing tester vi at kunder ikke får åpnet andres ordrer, at gamle data merkes og at en mislykket forespørsel kan gjentas. Testene kjøres automatisk ved hver nye endring.'
       }
     ]
   },
