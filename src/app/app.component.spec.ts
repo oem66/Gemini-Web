@@ -135,6 +135,28 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance.index()).toBe(0);
   });
 
+  it('loads only the open Studio world and its neighbors and releases them on exit', () => {
+    const { fixture, element } = render();
+    TestBed.inject(ApplicationRef).tick();
+    const app = fixture.componentInstance;
+    const images = () => element.querySelectorAll('app-studio img');
+    const viewport = element.querySelector<HTMLElement>('app-studio .voyage')!;
+    expect(images().length).toBe(0);
+    app.open('approach', undefined, false);
+    expect(images().length).toBe(6);
+    expect(element.querySelector('#studio img')).toBeNull();
+    expect(element.querySelector('#approach picture img')?.getAttribute('src')).toContain('toi-700-d-life');
+    expect(element.querySelector('app-studio [aria-current]')?.getAttribute('href')).toBe('#approach');
+    expect(document.activeElement).toBe(element.querySelector('#title-approach'));
+    expect(viewport.scrollTop).toBe(element.querySelector<HTMLElement>('#approach')!.offsetTop);
+    app.open('faq', undefined, false);
+    expect(images().length).toBe(4);
+    expect(viewport.scrollTop).toBe(element.querySelector<HTMLElement>('#faq')!.offsetTop);
+    app.open('contact', undefined, false);
+    expect(images().length).toBe(0);
+    app.close(false);
+  });
+
   it('offers the project form', () => {
     const { element } = render();
     expect(element.querySelector('#contact form')).not.toBeNull();
