@@ -117,16 +117,16 @@ button,
 }
 .spark {
   position: absolute;
-  background: #fff8ca;
+  background: #eafff0;
   left: -2px;
   top: -2px;
   width: 4px;
   height: 4px;
   border-radius: 50%;
   box-shadow:
-    0 0 4px 1px #fff5be,
-    0 0 10px 4px #ff681e,
-    0 0 22px 8px #ff3c0066;
+    0 0 4px 1px #c6ffdb,
+    0 0 10px 4px var(--brand),
+    0 0 22px 8px #00ea5666;
   will-change: transform;
 }
 #shading {
@@ -176,17 +176,17 @@ button,
 .dot {
   width: 7px;
   height: 7px;
-  background: #fff9ec;
+  background: #f1fff6;
   box-shadow:
-    0 0 5px 2px #ff8039,
-    0 0 18px 2px #ff5119;
+    0 0 5px 2px var(--brand-light),
+    0 0 18px 2px #00ed61;
   transition: transform 0.35s;
 }
 .dot:after,
 .dot:before {
   content: '';
   inset: -5px;
-  border: 1px solid #fff7e5a1;
+  border: 1px solid #e4ffefa1;
   transition: all 0.4s;
 }
 .dot:after {
@@ -194,9 +194,9 @@ button,
 }
 .stop[data-index='5'] .dot {
   box-shadow:
-    0 0 7px 2px #fff4bd,
-    0 0 16px 5px #ff632b,
-    0 0 32px 11px #fe5e324d;
+    0 0 7px 2px #ccffdc,
+    0 0 16px 5px var(--brand),
+    0 0 32px 11px #0bee654d;
 }
 .stop.active .dot,
 .stop:hover .dot,
@@ -204,19 +204,19 @@ button,
   transform: scale(1.3);
   background: #fff;
   box-shadow:
-    0 0 6px 3px #ff7a30,
-    0 0 17px 6px #ff5009,
-    0 0 32px 11px #fe5e324d;
+    0 0 6px 3px var(--brand),
+    0 0 17px 6px #07e961,
+    0 0 32px 11px #0bee654d;
 }
 .stop.active .dot:before,
 .stop:hover .dot:before,
 .stop:focus-visible .dot:before {
   inset: -6px;
-  border-color: #ffb588;
-  background: #ff5e1826;
+  border-color: var(--brand-light);
+  background: #43ed8526;
 }
 .stop.active .dot:after {
-  border-color: #ffad76;
+  border-color: var(--brand-light);
   animation: pulse 3.2s ease-out infinite;
 }
 @keyframes pulse {

@@ -92,19 +92,19 @@ export function buildTrail(cv: HTMLCanvasElement) {
     distances.push(len);
   }
   pathTable.push(stops[summit]);
-  // A fine, hot core over wider layers of amber light. Narrower at altitude.
+  // A pale mint core over wider layers of green light. Narrower at altitude.
   const widths = [3.35, 2.8, 2.25, 1.92, 1.62, 1.25];
   const layers: [number, number, string][] = [
-    [7.6, 10, '#ff3b0035'],
-    [3.5, 4.5, '#ff430077'],
-    [1.9, 2, '#ff4c00d9'],
-    [1, 0, '#ff7c30'],
-    [0.48, 0, '#ffdf98']
+    [7.6, 10, '#00db5535'],
+    [3.5, 4.5, '#00d75a77'],
+    [1.9, 2, '#00e661d9'],
+    [1, 0, '#43ed85'],
+    [0.48, 0, '#cbffdf']
   ];
   const filters = typeof ctx.filter === 'string';
   for (const [w, blur, c] of layers) {
     if (!filters) {
-      ctx.shadowColor = '#ff5a05';
+      ctx.shadowColor = '#0ee366';
       ctx.shadowBlur = blur * res;
     } else ctx.filter = blur ? 'blur(' + blur * res + 'px)' : 'none';
     corners.forEach((d, i) => {
