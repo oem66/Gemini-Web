@@ -178,6 +178,9 @@ export class AppComponent {
     if (this.studio()) this.studioView().stop();
     modal.close();
     this.panel.set('');
+    // Browser history can close the dialog outside Angular's event loop.
+    // Detach the hidden scenes immediately, even if no input follows.
+    this.changes.detectChanges();
     this.opener?.focus({ preventScroll: true });
     this.zone.runOutsideAngular(() => this.journey?.pause(false));
   }
