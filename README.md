@@ -58,7 +58,7 @@ rebuild.
 | `src/app/sections/contact/` | Three-step `#contact` form, review, local copying, delivery and retry |
 | `src/app/core/i18n/` | English and five on-demand translations with structural tests |
 
-Keep new claims consistent with [the product brief](./PRODUCT.md). The site uses Inter and DM Mono with a navy backdrop and ember orange accents. Keep image crops and route positions tied to the same 1672 × 941 coordinate system when changing artwork.
+Keep new claims consistent with [the product brief](./PRODUCT.md). The site uses Inter and DM Mono with a navy backdrop and bright green accents. Keep image crops and route positions tied to the same 1672 × 941 coordinate system when changing artwork.
 
 ## Website analytics
 

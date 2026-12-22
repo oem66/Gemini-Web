@@ -1,7 +1,6 @@
 :host {
   display: block;
   font-size: var(--base);
-  --orange: #ff6939;
   --ash: #d8deea;
   --edge: clamp(28px, 4.9vw, 120px);
   --base: clamp(16px, 1.19vw, 24px);
@@ -34,7 +33,7 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #ffaf82;
+  outline: 2px solid var(--brand-light);
   outline-offset: 5px;
 }
 button,
@@ -324,7 +323,7 @@ footer button,
   padding-bottom: 4px;
 }
 .logo svg {
-  color: var(--orange);
+  color: var(--brand);
   width: 1.15em;
   height: 0.9em;
   transform: translateY(0.06em);
@@ -353,7 +352,7 @@ nav button:after,
   left: 0;
   right: 0;
   height: 1px;
-  background: var(--orange);
+  background: var(--brand);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.32s;
@@ -380,9 +379,9 @@ nav button:hover:after,
   letter-spacing: -0.035em;
 }
 .primary {
-  color: #140e0b;
+  color: var(--on-flow);
   min-height: clamp(54px, 4vw, 84px);
-  background: var(--orange);
+  background: var(--brand);
   padding: 0 1.72em;
   font-size: clamp(0.97rem, 1.09vw, 1.45rem);
   letter-spacing: -0.03em;
@@ -397,7 +396,7 @@ nav button:hover:after,
   transform: translateY(-2px);
 }
 .project:hover {
-  background: var(--orange);
+  background: var(--brand);
 }
 .pill:active {
   transform: scale(0.97);
@@ -442,7 +441,7 @@ main {
   content: '';
   width: 2.55em;
   height: 2px;
-  background: var(--orange);
+  background: var(--brand);
   flex-shrink: 0;
 }
 h1,
@@ -459,7 +458,7 @@ h1 {
   margin: 0.22em 0 0.27em -0.055em;
 }
 .period {
-  color: var(--orange);
+  color: var(--brand);
 }
 #intro,
 .panel p {
@@ -499,7 +498,7 @@ main .primary {
 #outcome {
   margin-top: 1.3em;
   padding-left: 0.9em;
-  border-left: 2px solid var(--orange);
+  border-left: 2px solid var(--brand);
   font-size: clamp(1rem, 1.1vw, 1.5rem);
   line-height: 1.5;
   letter-spacing: -0.015em;
@@ -511,7 +510,7 @@ footer button {
 footer button:hover,
 #routeButton:hover,
 .text-link:hover {
-  color: #ffa681;
+  color: var(--brand-light);
 }
 #wave {
   display: flex;
@@ -547,7 +546,7 @@ footer button:hover,
   animation-duration: 0.77s;
   animation-direction: alternate;
   animation-iteration-count: infinite;
-  background: var(--orange);
+  background: var(--brand);
 }
 @keyframes wave {
   0% {
@@ -623,7 +622,7 @@ footer button:hover,
 #orbit-nav button:after {
   content: '';
   position: absolute;
-  border: 1px solid var(--orange);
+  border: 1px solid var(--brand);
   border-radius: 50%;
   width: 25px;
   height: 25px;
@@ -790,13 +789,14 @@ dialog.wide {
   transition: transform 0.25s;
 }
 .switch :checked + span {
-  background: var(--orange);
+  background: var(--accent);
 }
 .switch :checked + span:before {
+  background: var(--bg);
   transform: translateX(14px);
 }
 .switch :focus-visible + span {
-  outline: 2px solid white;
+  outline: 2px solid var(--accent);
 }
 @media (max-width: 1080px) {
   :host {
@@ -1228,7 +1228,7 @@ dialog.wide {
 #view {
   color-scheme: dark;
   --ink-muted: #e2e6ed;
-  --flow-2: #ffaf82;
+  --flow-2: var(--brand-light);
   --line-strong: #ffffff47;
 }
 #chapter,
@@ -1295,6 +1295,9 @@ dialog[data-page='contact'] {
 dialog .panel {
   background: radial-gradient(ellipse at top right, #6580ab14, transparent 68%);
 }
+dialog .period {
+  color: var(--accent);
+}
 dialog h2 {
   padding-right: 2rem;
 }
@@ -1344,7 +1347,7 @@ dialog .quick :hover {
   padding: 0.5em 1em;
 }
 .choices [aria-pressed='true'] {
-  background: var(--orange);
+  background: var(--brand);
   color: var(--on-flow);
   border-color: transparent;
 }

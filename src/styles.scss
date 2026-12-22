@@ -19,8 +19,9 @@
 
 :root {
   color-scheme: dark;
-  --orange: #ff6939;
-  --accent: #ff976c;
+  --brand: #43ed85;
+  --brand-light: #91f7b9;
+  --accent: var(--brand-light);
   --bg: #091424;
   --bg-raised: #101f33;
   --line: #ffffff29;
@@ -28,12 +29,12 @@
   --ink: #fff;
   --ink-muted: #d5ddea;
   --ink-faint: #afbed3;
-  --flow-1: #ff9c61;
-  --flow-2: #ff9368;
-  --flow-3: var(--orange);
+  --flow-1: var(--brand-light);
+  --flow-2: var(--accent);
+  --flow-3: var(--brand);
   --flow: linear-gradient(120deg, var(--flow-1), var(--flow-3));
-  --flow-glow: #ff693924;
-  --on-flow: #140e0b;
+  --flow-glow: #43ed8524;
+  --on-flow: #04170e;
   --friction: #ff909a;
   --friction-soft: #ff71831f;
   --text-xs: 0.8125rem;
@@ -52,7 +53,7 @@
   --duration-slow: 600ms;
 }
 :root[data-theme='light'] {
-  --accent: #a93412;
+  --accent: #086639;
   --ink: #0c1729;
   --ink-muted: #344861;
   --ink-faint: #4a5b74;
@@ -60,7 +61,7 @@
   --bg-raised: #fff;
   --line: #12275030;
   --line-strong: #12275060;
-  --flow-2: #a93412;
+  --flow-2: var(--accent);
   --friction: #a61636;
 }
 *,
@@ -116,8 +117,8 @@ app-root #planetStage > img {
   will-change: transform, opacity;
 }
 ::selection {
-  background: var(--orange);
-  color: #140e0b;
+  background: var(--brand);
+  color: var(--on-flow);
 }
 a,
 button,
@@ -195,11 +196,11 @@ ol {
   transform: translateY(-2px);
 }
 .btn-primary {
-  background: var(--orange);
+  background: var(--brand);
   color: var(--on-flow);
 }
 .btn-primary:hover {
-  background: #ff996f;
+  background: var(--brand-light);
 }
 .btn-ghost {
   border: 1px solid var(--line-strong);

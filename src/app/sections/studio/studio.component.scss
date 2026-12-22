@@ -25,7 +25,7 @@ nav a {
   border-bottom: 2px solid transparent;
 }
 nav a[aria-current] {
-  border-color: var(--orange);
+  border-color: var(--accent);
 }
 nav a:hover,
 nav a[aria-current],
@@ -96,7 +96,7 @@ ul {
   font: 0.9rem/1.5 var(--mono);
 }
 .example strong {
-  color: #ff9569;
+  color: var(--brand-light);
   font-weight: 400;
 }
 .example li {
@@ -106,7 +106,7 @@ ul {
 }
 .example li:before {
   content: '✓ ';
-  color: #ff9569;
+  color: var(--brand-light);
 }
 @keyframes appear {
   from {
@@ -120,7 +120,7 @@ ul {
   margin-top: 0.85rem;
 }
 .steps li {
-  border-left: 2px solid var(--orange);
+  border-left: 2px solid var(--accent);
   padding-left: 1.25rem;
 }
 .steps p {
