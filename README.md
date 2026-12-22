@@ -45,7 +45,7 @@ rebuild.
 
 ## Site structure
 
-`src/app/app.component` renders the journey and manages one native dialog. Visitors can scroll, use the route map or chapter controls, or press the arrow keys, Page Up, Page Down, Home and End. The map also links to a continuous reading view. Sound starts off. The scene stays dark in both themes, while the selected theme applies to dialogs.
+`src/app/app.component` renders the journey and manages one native dialog. Visitors can scroll, use the route map or chapter controls, or press the arrow keys, Page Up, Page Down, Home and End. The map also links to a continuous reading view. Sound starts off. The ascent and Studio keep a dark sky in both themes. Other dialogs follow the selected theme.
 
 | Location | Responsibility |
 | --- | --- |
@@ -54,11 +54,18 @@ rebuild.
 | `src/app/ascent/orbits.ts` and `shaders.ts` | Stars, lit planets, rings, texture lifetime and stills on WebGL failure |
 | `src/app/ascent/soundscape.ts` | Opt-in ambience and chapter chimes |
 | `src/assets/ascent/` | Supplied ridge, planets, fallback stills, fonts, licenses and sharing artwork |
-| `src/app/sections/studio/` | Studio overview and existing `#services`, `#approach`, `#difference`, `#shift` and `#faq` links |
+| `src/app/sections/studio/` | Native scrolling across `#studio`, `#services`, `#approach`, `#difference`, `#shift` and `#faq` |
+| `src/assets/studio/` | Illustrated exoplanets, compact and full-size habitats and a shared star field |
 | `src/app/sections/contact/` | Three-step `#contact` form, review, local copying, delivery and retry |
 | `src/app/core/i18n/` | English and five on-demand translations with structural tests |
 
 Keep new claims consistent with [the product brief](./PRODUCT.md). The site uses Inter and DM Mono with a navy backdrop and bright green accents. Keep image crops and route positions tied to the same 1672 × 941 coordinate system when changing artwork.
+
+### Studio artwork and navigation
+
+Each entry in `src/app/sections/studio/worlds.ts` pairs a section with a planet. The planet name determines the [NASA catalog](https://science.nasa.gov/exoplanet-catalog/) link and the WebP filenames. The orbit period is in Earth days. All views of the planets, their surfaces and their inhabitants are artistic interpretations. Keep the translated “Imagined life” label with the habitat descriptions.
+
+The dialog pauses the ascent. Studio renders images for the active section and its immediate neighbors. `descent.ts` maps native scroll position to scale and opacity outside Angular. Reduced motion switches between stills. Scrolling replaces the current hash so Back returns to the ascent in one step after opening Studio from the home page.
 
 ## Website analytics
 
@@ -73,6 +80,7 @@ Run `npm test -- --watch=false --browsers=ChromeHeadless` for one pass through t
 
 - Traverse all stops in both directions on desktop, portrait tablet, narrow phone and landscape. Rotate at the summit and in orbit. Interrupt a move and jump directly to Saturn.
 - Verify reduced motion, sound, keyboard focus, Escape, Back and restoration of the current chapter. Check the legacy links and the reading view.
+- Start at `#studio` and visit each orbit and surface in both directions. Expand a service and a FAQ, rotate on a surface, then check Back and Forward. No Studio images should load on a fresh home visit.
 - Try a missing texture and WebGL context loss. Confirm the contact flow remains usable and inspect form validation, clipboard denial and a mocked delivery retry.
 - Profile the built app at the target display refresh rate. Check the initial network requests, summit transition and frame intervals during orbital motion.
 
