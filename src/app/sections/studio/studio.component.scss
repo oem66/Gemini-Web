@@ -262,6 +262,13 @@ aside {
   justify-self: end;
   max-width: 25rem;
   text-shadow: 0 1px 5px #040b16;
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -3rem -3vw;
+    background: radial-gradient(ellipse closest-side, #040b16a6 30%, transparent);
+  }
 }
 aside p {
   margin-top: 0.5rem;
@@ -426,6 +433,17 @@ footer p {
   }
 }
 @media (max-height: 540px) and (orientation: landscape) {
+  aside::before {
+    display: none;
+  }
+  .surface {
+    display: block;
+    padding-right: 52vw;
+  }
+  aside {
+    position: static;
+    margin-bottom: 2.2rem;
+  }
   .mast {
     flex-wrap: nowrap;
     padding-left: 1rem;
@@ -484,7 +502,7 @@ footer p {
     left: 50%;
     width: var(--disc);
     top: calc(var(--disc) / 2 + 1cqh);
-    transform-origin: 50% 42%;
+    transform-origin: 50% 15%;
   }
   .planet-label {
     width: 100%;
@@ -542,6 +560,10 @@ footer p {
   aside {
     position: relative;
     top: auto;
+    &::before {
+      display: none;
+    }
+    justify-self: stretch;
     padding: 1rem var(--gutter) 2rem;
     max-width: none;
     font-size: 0.95rem;
