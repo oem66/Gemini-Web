@@ -1,5 +1,9 @@
 <header class="mast">
-  <button class="wordmark" (click)="navigate.emit('studio')" [attr.aria-label]="t().ascent.about">
+  <button
+    class="wordmark"
+    (click)="navigate.emit('studio')"
+    [attr.aria-label]="'Gemini · ' + t().ascent.about"
+  >
     <svg viewBox="0 0 49 36" aria-hidden="true"><use href="#brand" /></svg>gemini
   </button>
   <nav #nav [attr.aria-label]="t().footer.exploreLabel">
@@ -22,7 +26,7 @@
     {{ t().header.cta }}
   </button>
 </header>
-<div class="voyage" #viewport tabindex="0" role="region" [attr.aria-label]="t().ascent.about">
+<div class="voyage" #viewport tabindex="-1" role="region" [attr.aria-label]="t().ascent.about">
   @for (world of worlds(); track world.id; let i = $index; let last = $last) {
     <section
       class="world"
@@ -143,12 +147,10 @@
                   <h4>{{ row.aspect }}</h4>
                   <div class="compare">
                     <p>
-                      <small>{{ t().difference.traditionalLabel }}</small
-                      >{{ row.traditional }}
+                      <small>{{ t().difference.traditionalLabel }}</small>{{ row.traditional }}
                     </p>
                     <p>
-                      <small>{{ t().difference.geminiLabel }}</small
-                      >{{ row.gemini }}
+                      <small>{{ t().difference.geminiLabel }}</small>{{ row.gemini }}
                     </p>
                   </div>
                 }
@@ -158,12 +160,10 @@
                 @for (row of t().shift.rows; track $index) {
                   <div class="compare">
                     <p>
-                      <small>{{ t().shift.problemLabel }}</small
-                      >{{ row.problem }}
+                      <small>{{ t().shift.problemLabel }}</small>{{ row.problem }}
                     </p>
                     <p>
-                      <small>{{ t().shift.outcomeLabel }}</small
-                      >{{ row.outcome }}
+                      <small>{{ t().shift.outcomeLabel }}</small>{{ row.outcome }}
                     </p>
                   </div>
                 }

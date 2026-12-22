@@ -186,7 +186,7 @@ export class AppComponent {
     if (event.key !== 'Tab') return;
     const modal = this.modal().nativeElement;
     const focusable = Array.from(
-      modal.querySelectorAll<HTMLElement>('button:enabled,a[href],input:enabled,textarea,summary,[tabindex="0"]')
+      modal.querySelectorAll<HTMLElement>('button:enabled,a[href],input:enabled,textarea,summary')
     ).filter((el) => el.tabIndex >= 0 && el.getClientRects().length);
     const first = focusable[0],
       last = focusable[focusable.length - 1];

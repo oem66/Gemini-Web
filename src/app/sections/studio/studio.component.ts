@@ -72,7 +72,7 @@ export class StudioComponent {
   // Called once the native dialog has dimensions, including on deep links.
   enter(id: string) {
     const index = studioPages.indexOf(id);
-    this.viewport().nativeElement.focus({ preventScroll: true });
+    this.focusTitle(index, false);
     this.zone.runOutsideAngular(() => {
       this.director ??= createDescent(this.viewport().nativeElement, this.reduced, (i) => {
         this.centerLink(i);
@@ -96,6 +96,10 @@ export class StudioComponent {
 
   move(index: number, surface: boolean) {
     this.director?.move(index, surface);
+    this.focusTitle(index, surface);
+  }
+
+  private focusTitle(index: number, surface: boolean) {
     const world = this.viewport().nativeElement.querySelectorAll('.world')[index];
     world.querySelector<HTMLElement>(surface ? '.field-notes' : 'h2')?.focus({ preventScroll: true });
   }
